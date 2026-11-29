@@ -8,15 +8,10 @@ async function bootstrap() {
 
   app.enableCors({
     origin: process.env.ORIGIN,
-    methods: process.env.METHODS?.split(",") ?? [
-      "GET",
-      "POST",
-      "PUT",
-      "DELETE",
-    ],
+    methods: process.env.METHODS?.split(",") ?? ["GET"],
     credentials: true,
   });
 
-  await app.listen(process.env.PORT ?? 8080);
+  await app.listen(process.env.PORT ?? 8000);
 }
 await bootstrap();
