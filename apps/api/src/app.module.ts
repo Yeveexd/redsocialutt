@@ -1,5 +1,6 @@
 import { Module } from "@nestjs/common";
 import { createObserveModule } from "@nestjs/observe";
+import { AuthModule } from "./auth/auth.module.js";
 import { ConfigModule } from "@nestjs/config";
 import { AnnouncementsModule } from "./announcements/announcements.module.js";
 import { BlocksModule } from "./blocks/blocks.module.js";
@@ -31,6 +32,7 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
     PrismaModule,
     FriendshipsModule,
     StorageModule,
+    AuthModule,
     AnnouncementsModule,
     BlocksModule,
     CareersModule,
