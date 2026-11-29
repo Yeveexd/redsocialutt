@@ -6,6 +6,8 @@ import bcrypt from "bcrypt";
 const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL });
 const prisma = new PrismaClient({ adapter });
 
+const DOMINIO = "uttcampus.edu.mx";
+
 const admins = [
   { matricula: "24170110", nombre: "Javier", apellidos: "Cabrales" },
   { matricula: "24330030", nombre: "Santiago", apellidos: "Yeverino" },
@@ -26,19 +28,36 @@ async function main() {
   );
 
   for (const { matricula, nombre, apellidos } of admins) {
-    const correo_institucional = `${matricula}@utt.edu.mx`;
-    await prisma.uSUARIOS.upsert({
-      where: { correo_institucional },
-      update: { rol_id: rolAdmin.id },
-      create: {
-        nombre,
-        apellidos,
-        correo_institucional,
-        password_hash,
-        estado: "activo",
-        rol_id: rolAdmin.id,
+    const correo_institucional = `${matricula}@${DOMINIO}`;
+
+    const existente = await prisma.uSUARIOS.findFirst({
+      where: {
+        OR: [
+          { correo_institucional: { startsWith: `${matricula}@` } },
+          { nombre, apellidos },
+        ],
       },
     });
+
+    if (existente) {
+      await prisma.uSUARIOS.update({
+        where: { id: existente.id },
+        data: { correo_institucional, rol_id: rolAdmin.id },
+      });
+      console.log(`Actualizado: ${existente.correo_institucional} -> ${correo_institucional}`);
+    } else {
+      await prisma.uSUARIOS.create({
+        data: {
+          nombre,
+          apellidos,
+          correo_institucional,
+          password_hash,
+          estado: "activo",
+          rol_id: rolAdmin.id,
+        },
+      });
+      console.log(`Creado: ${correo_institucional}`);
+    }
   }
 }
 
