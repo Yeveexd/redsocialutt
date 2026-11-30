@@ -1,5 +1,6 @@
 import { Module } from "@nestjs/common";
 import { createObserveModule } from "@nestjs/observe";
+import { AuthModule } from "./auth/auth.module.js";
 import { ConfigModule } from "@nestjs/config";
 import { AnnouncementsModule } from "./announcements/announcements.module.js";
 import { BlocksModule } from "./blocks/blocks.module.js";
@@ -18,7 +19,7 @@ import { ReactionsModule } from "./reactions/reactions.module.js";
 import { ReportsModule } from "./reports/reports.module.js";
 import { RolesModule } from "./roles/roles.module.js";
 import { SanctionsModule } from "./sanctions/sanctions.module.js";
-import { UsersModule } from "./users/users.module.js";
+import { UserModule } from "./users/user.module.js";
 import { FriendshipsController } from "./friendships/friendships.controller.js";
 import { FriendshipsModule } from "./friendships/friendships.module.js";
 import { StorageModule } from "./storage/storage.module.js";
@@ -27,10 +28,11 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
 @Module({
   imports: [
-    ConfigModule.forRoot(),
+    ConfigModule.forRoot({ isGlobal: true }),
     PrismaModule,
     FriendshipsModule,
     StorageModule,
+    AuthModule,
     AnnouncementsModule,
     BlocksModule,
     CareersModule,
@@ -48,7 +50,7 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
     ReportsModule,
     RolesModule,
     SanctionsModule,
-    UsersModule,
+    UserModule,
   ],
   controllers: [],
   providers: [],
