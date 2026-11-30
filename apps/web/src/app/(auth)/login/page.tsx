@@ -1,8 +1,10 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 
 export default function LoginPage() {
+  const router = useRouter();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
@@ -12,8 +14,8 @@ export default function LoginPage() {
 
     setTimeout(() => {
       setLoading(false);
-      setError("Correo institucional requerido");
-    }, 1500);
+      router.push("/home");
+    }, 1000);
   };
 
   return (
