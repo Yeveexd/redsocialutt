@@ -2,70 +2,48 @@
 
 import { useState, useEffect, useRef } from "react";
 import type { Chat, Mensaje } from "../types";
-import MessageBubble from "./MessageBubble";
 
 interface Props {
   chat: Chat;
   onVolver: () => void;
+  onEnviarMensaje: (chatId: string, texto: string) => void;
 }
 
-export default function ChatWindow({ chat, onVolver }: Props) {
+export default function ChatWindow({ chat, onVolver, onEnviarMensaje }: Props) {
   const [nuevoMensaje, setNuevoMensaje] = useState("");
-  const [mensajes, setMensajes] = useState<Mensaje[]>([]);
   const scrollRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    console.log("Chat seleccionado:", chat.nombre);
-    console.log("Mensajes recibidos:", chat.mensajes);
-    setMensajes(chat.mensajes || []);
-  }, [chat.id]);
+  const getRealUserId = (): string => {
+    if (typeof window === "undefined") return "";
+    const user = localStorage.getItem("user");
+    return user ? JSON.parse(user).id : "";
+  };
 
   useEffect(() => {
     if (scrollRef.current) {
       scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
     }
-  }, [mensajes]);
+  }, [chat.mensajes]);
 
   const handleEnviar = (e: React.FormEvent) => {
     e.preventDefault();
     if (!nuevoMensaje.trim()) return;
 
-    const mensaje: Mensaje = {
-      id: `m-${Date.now()}`,
-      texto: nuevoMensaje.trim(),
-      hora: new Date().toLocaleTimeString("es-MX", {
-        hour: "2-digit",
-        minute: "2-digit",
-      }),
-      esPropio: true,
-      estado: "enviado",
-    };
-
-    setMensajes((prev) => [...prev, mensaje]);
+    // Llamar al callback del padre (que actualiza el estado global)
+    onEnviarMensaje(chat.id, nuevoMensaje.trim());
     setNuevoMensaje("");
-
-    setTimeout(() => {
-      const respuesta: Mensaje = {
-        id: `m-${Date.now()}-r`,
-        texto: "👍",
-        hora: new Date().toLocaleTimeString("es-MX", {
-          hour: "2-digit",
-          minute: "2-digit",
-        }),
-        esPropio: false,
-      };
-      setMensajes((prev) => [...prev, respuesta]);
-    }, 1500);
   };
 
-  const iniciales = chat.nombre
+  const iniciales = chat.nombreMostrar
     .split(" ")
     .map((n) => n[0])
     .join("")
-    .toUpperCase();
+    .toUpperCase()
+    .slice(0, 2);
 
   return (
     <div className="flex flex-col h-full w-full bg-gray-50">
+      {/* Header */}
       <div className="bg-white border-b border-gray-200 px-4 py-3 flex items-center gap-3">
         <button
           onClick={onVolver}
@@ -87,25 +65,24 @@ export default function ChatWindow({ chat, onVolver }: Props) {
         </button>
 
         <div className="relative shrink-0">
-          <div className="w-10 h-10 rounded-full bg-[#1B4D3E] flex items-center justify-center text-white font-bold text-sm">
-            {iniciales}
-          </div>
-          {chat.enLinea && (
-            <div className="absolute bottom-0 right-0 w-3 h-3 bg-green-500 rounded-full border-2 border-white"></div>
+          {chat.avatarMostrar ? (
+            <img
+              src={chat.avatarMostrar}
+              alt={chat.nombreMostrar}
+              className="w-10 h-10 rounded-full object-cover"
+            />
+          ) : (
+            <div className="w-10 h-10 rounded-full bg-[#1B4D3E] flex items-center justify-center text-white font-bold text-sm">
+              {iniciales}
+            </div>
           )}
         </div>
 
         <div className="flex-1 min-w-0">
           <p className="text-sm font-semibold text-gray-800 truncate">
-            {chat.nombre}
+            {chat.nombreMostrar}
           </p>
-          <p className="text-xs text-gray-500">
-            {chat.enLinea ? (
-              <span className="text-green-600">En línea</span>
-            ) : (
-              `@${chat.username}`
-            )}
-          </p>
+          <p className="text-xs text-gray-500">En línea</p>
         </div>
 
         <button className="text-gray-500 hover:text-gray-700">
@@ -125,18 +102,48 @@ export default function ChatWindow({ chat, onVolver }: Props) {
         </button>
       </div>
 
-      {/* Área de mensajes */}
       <div ref={scrollRef} className="flex-1 overflow-y-auto p-4">
-        {mensajes.length === 0 ? (
+        {chat.mensajes.length === 0 ? (
           <div className="flex items-center justify-center h-full text-gray-400 text-sm">
             No hay mensajes aún. ¡Inicia la conversación!
           </div>
         ) : (
-          mensajes.map((m) => <MessageBubble key={m.id} mensaje={m} />)
+          chat.mensajes.map((m: Mensaje) => {
+            const esPropio = m.remitente_id === getRealUserId();
+            return (
+              <div
+                key={m.id}
+                className={`flex ${esPropio ? "justify-end" : "justify-start"} mb-2`}
+              >
+                <div
+                  className={`max-w-[70%] px-4 py-2 rounded-2xl text-sm shadow-sm ${
+                    esPropio
+                      ? "bg-[#1B4D3E] text-white rounded-br-sm"
+                      : "bg-white text-gray-800 rounded-bl-sm border border-gray-200"
+                  }`}
+                >
+                  <p className="break-words whitespace-pre-wrap">
+                    {m.contenido}
+                  </p>
+                  <div
+                    className={`flex items-center gap-1 mt-1 ${esPropio ? "justify-end" : ""}`}
+                  >
+                    <span
+                      className={`text-[10px] ${esPropio ? "text-white/60" : "text-gray-400"}`}
+                    >
+                      {new Date(m.enviado_en).toLocaleTimeString("es-MX", {
+                        hour: "2-digit",
+                        minute: "2-digit",
+                      })}
+                    </span>
+                  </div>
+                </div>
+              </div>
+            );
+          })
         )}
       </div>
 
-      {/* Input de mensaje */}
       <form
         onSubmit={handleEnviar}
         className="bg-white border-t border-gray-200 p-3 flex items-center gap-2"
