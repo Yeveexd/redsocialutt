@@ -11,12 +11,14 @@ import { PrismaService } from "../prisma/prisma.service.js";
 import { hashPassword } from "../common/utils/bcrypt/hash.util.js";
 import { Create, Login } from "./dto/user.dto.js";
 import { UserService } from "./user.service.js";
+import { JwtService } from "@nestjs/jwt";
 
 @Controller("user")
 export class UserController {
   constructor(
     private readonly prisma: PrismaService,
     private readonly userService: UserService,
+    private readonly jwtService: JwtService,
   ) {}
 
   @Get()
@@ -61,4 +63,9 @@ export class UserController {
   async login(@Body() login: Login) {
     return this.userService.login(login);
   }
+
+  // @Get("email/Get-Code")
+  // async verifyEmail() {
+  //   this.jwtService.verify();
+  // }
 }

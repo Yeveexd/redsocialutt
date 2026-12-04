@@ -8,7 +8,7 @@ async function bootstrap() {
 
   app.enableCors({
     origin: process.env.ORIGIN,
-    methods: process.env.METHODS?.split(",") ?? ["GET"],
+    methods: process.env.METHODS?.split(",") ?? ["GET", "POST"],
     credentials: true,
   });
 
