@@ -24,7 +24,17 @@ interface Perfil {
     siguiendo: number;
   };
   esAdmin: boolean;
-  publicaciones: { id: number; titulo: string }[];
+  publicaciones: {
+    id: string;
+    contenido: string;
+    titulo: string;
+    tipo: string;
+    creado_en: string;
+    multimedia: any[];
+    reacciones: number;
+    comentarios: number;
+    autor: any;
+  }[];
 }
 
 export default function ProfilePage() {
@@ -55,42 +65,63 @@ export default function ProfilePage() {
           return;
         }
 
-        const res = await fetch(`${API_URL}/profiles/${userId}`);
+        const token = localStorage.getItem("token");
+        const headers: HeadersInit = token
+          ? { Authorization: `Bearer ${token}` }
+          : {};
 
-        if (!res.ok) {
-          const data = await res.json();
+        const profileRes = await fetch(`${API_URL}/profiles/${userId}`);
+
+        if (!profileRes.ok) {
+          const data = await profileRes.json();
           throw new Error(data.message || "Perfil no encontrado");
         }
 
-        const data = await res.json();
+        const profileData = await profileRes.json();
+
+        let publicaciones = [];
+        try {
+          const postsRes = await fetch(`${API_URL}/posts?autor_id=${userId}`, {
+            headers,
+          });
+
+          if (postsRes.ok) {
+            const postsData = await postsRes.json();
+            publicaciones = postsData.data || [];
+          }
+        } catch (err) {
+          console.warn("No se pudieron cargar las publicaciones:", err);
+        }
 
         setProfile({
-          id: data.usuario_id,
-          nombre: data.nombre,
-          apellidos: data.apellidos,
-          username: data.correo_institucional?.split("@")[0] || "",
-          matricula: data.matricula || "Sin matrícula",
-          carrera: data.CARRERAS?.nombre || "Sin carrera asignada",
-          cuatrimestre: data.cuatrimestre || 0,
+          id: profileData.usuario_id,
+          nombre: profileData.nombre,
+          apellidos: profileData.apellidos,
+          username: profileData.correo_institucional?.split("@")[0] || "",
+          matricula: profileData.matricula || "Sin matrícula",
+          carrera: profileData.CARRERAS?.nombre || "Sin carrera asignada",
+          cuatrimestre: profileData.cuatrimestre || 0,
           universidad: "Universidad Tecnológica de Torreón",
-          biografia: data.biografia || "",
-          avatar: data.avatar_url,
-          colorFondo: data.color_fondo_perfil,
-          esPrivado: data.perfil_privado,
+          biografia: profileData.biografia || "",
+          avatar: profileData.avatar_url,
+          colorFondo: profileData.color_fondo_perfil,
+          esPrivado: profileData.perfil_privado,
           stats: {
-            publicaciones: 0,
+            publicaciones: publicaciones.length,
             seguidores: 0,
             siguiendo: 0,
           },
-          esAdmin: data.rol_id === 1,
-          publicaciones: [
-            { id: 1, titulo: "Proyecto final" },
-            { id: 2, titulo: "Equipo UTT" },
-            { id: 3, titulo: "Laboratorio" },
-            { id: 4, titulo: "Código y café" },
-            { id: 5, titulo: "Feria UTT" },
-            { id: 6, titulo: "Vida universitaria" },
-          ],
+          esAdmin: profileData.rol_id === 1,
+          publicaciones: publicaciones.map((p: any) => ({
+            id: p.id,
+            contenido: p.contenido || "",
+            tipo: p.tipo,
+            creado_en: p.creado_en,
+            multimedia: p.multimedia || [],
+            reacciones: p.reacciones || 0,
+            comentarios: p.comentarios || 0,
+            autor: p.autor || null,
+          })),
         });
       } catch (err: any) {
         setError(err.message);
@@ -168,12 +199,20 @@ export default function ProfilePage() {
           <div className="space-y-6">
             <div className="bg-white rounded-2xl shadow-sm p-6">
               <div className="flex items-start gap-4 mb-4">
-                <div className="w-20 h-20 rounded-full bg-[#1B4D3E] flex items-center justify-center text-white text-2xl font-bold shrink-0">
-                  {profile.nombre
-                    .split(" ")
-                    .map((n) => n[0])
-                    .join("")
-                    .toUpperCase()}
+                <div className="w-20 h-20 rounded-full bg-[#1B4D3E] flex items-center justify-center text-white text-2xl font-bold shrink-0 overflow-hidden">
+                  {profile.avatar ? (
+                    <img
+                      src={profile.avatar}
+                      alt={profile.nombre}
+                      className="w-full h-full object-cover"
+                    />
+                  ) : (
+                    profile.nombre
+                      .split(" ")
+                      .map((n) => n[0])
+                      .join("")
+                      .toUpperCase()
+                  )}
                 </div>
 
                 <div className="flex-1 min-w-0">
@@ -318,31 +357,121 @@ export default function ProfilePage() {
 
               <div className="p-6">
                 {activeTab === "publicaciones" ? (
-                  <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
-                    {profile.publicaciones.map((pub) => (
-                      <div
-                        key={pub.id}
-                        className="aspect-square bg-gray-100 rounded-lg border-2 border-dashed border-gray-300 flex flex-col items-center justify-center cursor-pointer hover:border-[#1B4D3E] transition group"
-                      >
-                        <svg
-                          className="w-8 h-8 text-gray-400 group-hover:text-[#1B4D3E] transition"
-                          fill="none"
-                          stroke="currentColor"
-                          viewBox="0 0 24 24"
+                  profile.publicaciones.length > 0 ? (
+                    <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+                      {profile.publicaciones.map((pub) => (
+                        <div
+                          key={pub.id}
+                          className="bg-white rounded-lg border border-gray-200 overflow-hidden hover:shadow-md transition"
                         >
-                          <path
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            strokeWidth={1.5}
-                            d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"
-                          />
-                        </svg>
-                        <p className="text-xs text-gray-500 mt-2 text-center px-2">
-                          {pub.titulo}
-                        </p>
-                      </div>
-                    ))}
-                  </div>
+                          {/* Si tiene multimedia, mostrar primera imagen */}
+                          {pub.multimedia.length > 0 && (
+                            <div className="aspect-square bg-gray-100">
+                              <img
+                                src={pub.multimedia[0].url}
+                                alt="Post"
+                                className="w-full h-full object-cover"
+                              />
+                            </div>
+                          )}
+
+                          {/* Contenido */}
+                          <div className="p-3">
+                            {/* Avatar + nombre del autor */}
+                            {pub.autor && (
+                              <div className="flex items-center gap-2 mb-2">
+                                {pub.autor.avatar_url ? (
+                                  <img
+                                    src={pub.autor.avatar_url}
+                                    alt={pub.autor.nombre}
+                                    className="w-6 h-6 rounded-full object-cover"
+                                  />
+                                ) : (
+                                  <div className="w-6 h-6 rounded-full bg-[#1B4D3E] flex items-center justify-center text-white text-[10px] font-bold">
+                                    {pub.autor.nombre[0]}
+                                  </div>
+                                )}
+                                <span className="text-xs font-semibold text-gray-700 truncate">
+                                  {pub.autor.nombre} {pub.autor.apellidos}
+                                </span>
+                              </div>
+                            )}
+
+                            {/* Texto del post */}
+                            <p className="text-xs text-gray-700 line-clamp-3 mb-2">
+                              {pub.contenido}
+                            </p>
+
+                            {/* Stats */}
+                            <div className="flex items-center justify-between text-[10px] text-gray-400">
+                              <span>
+                                {new Date(pub.creado_en).toLocaleDateString(
+                                  "es-MX",
+                                  {
+                                    day: "numeric",
+                                    month: "short",
+                                  },
+                                )}
+                              </span>
+                              <div className="flex items-center gap-2">
+                                {pub.reacciones > 0 && (
+                                  <span className="flex items-center gap-1">
+                                    <svg
+                                      className="w-3 h-3"
+                                      fill="currentColor"
+                                      viewBox="0 0 24 24"
+                                    >
+                                      <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+                                    </svg>
+                                    {pub.reacciones}
+                                  </span>
+                                )}
+                                {pub.comentarios > 0 && (
+                                  <span className="flex items-center gap-1">
+                                    <svg
+                                      className="w-3 h-3"
+                                      fill="none"
+                                      stroke="currentColor"
+                                      viewBox="0 0 24 24"
+                                    >
+                                      <path
+                                        strokeLinecap="round"
+                                        strokeLinejoin="round"
+                                        strokeWidth={2}
+                                        d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"
+                                      />
+                                    </svg>
+                                    {pub.comentarios}
+                                  </span>
+                                )}
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  ) : (
+                    <div className="text-center py-12 text-gray-500">
+                      <svg
+                        className="w-16 h-16 mx-auto mb-4 text-gray-300"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                      >
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth={1.5}
+                          d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"
+                        />
+                      </svg>
+                      <p className="text-sm font-medium">
+                        {esMiPerfil
+                          ? "Sube tu primera publicación"
+                          : "Este usuario aún no tiene publicaciones"}
+                      </p>
+                    </div>
+                  )
                 ) : (
                   <div className="text-center py-12 text-gray-500">
                     <svg
