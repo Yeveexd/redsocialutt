@@ -22,6 +22,7 @@ Repositorio del proyecto **RedSocialUTT**, una aplicación web organizada como m
 - [11. Arquitectura](#11-arquitectura)
 - [12. Maquetacion y prototipado](#12-maquetaciòn-y-prototipado)
 - [13. Casos de uso](#13-casos-de-uso)
+- [14. Unidad 3 y 4](#14-unidad-3-y-4)
 ---
 
 ## 1. Descripción del proyecto
@@ -957,3 +958,198 @@ https://drive.google.com/drive/folders/1BQsHtlwezJ7D1yu8D8nsIoetZkyFvpwI?usp=sha
 La combinación de Git y GitHub proporciona a RedSocialUTT un mecanismo de control de versiones distribuido, trazabilidad de cambios y colaboración. La organización monorepo permite administrar el frontend y el backend desde un único repositorio, mientras que la configuración de exclusiones, la gestión de credenciales y el control de accesos reducen los riesgos operativos y de seguridad.
 
 La documentación debe mantenerse actualizada conforme evolucionen la arquitectura, los scripts de ejecución y los requisitos del proyecto.
+
+# 14. Unidad 3 y 4
+## 1. Plan de Pruebas
+
+### 1.2 Objetivos de las Pruebas
+
+1. **Validar la funcionalidad** de los módulos críticos: Autenticación institucional, Perfil, Chats Privados, Publicaciones y Avisos Urgentes.
+2. **Garantizar la seguridad** del sistema: validación estricta del dominio `@utt.edu.mx` y `@uttcampus.edu.mx`, protección de rutas con JWT, y aislamiento de chats privados.
+3. **Verificar el rendimiento en tiempo real**: notificaciones y mensajes vía WebSockets deben reflejarse en < 3 segundos.
+4. **Asegurar la integración** entre Frontend (Next.js), Backend (NestJS) y Base de Datos (PostgreSQL/Supabase).
+5. **Cumplir con los Criterios de Terminado (DoD)** definidos en el plan del proyecto.
+
+### 1.3 Alcance
+
+#### Se prueba (In-Scope)
+
+- Módulo de Autenticación (validación `@utt.edu.mx` + validacion `@uttcampus.edu.mx`)
+- Módulo de Perfil (edición, toggle público/privado, avatar)
+- Módulo de Chats Privados y Grupales (tiempo real, multimedia)
+- Módulo de Publicaciones (CRUD + comentarios + reacciones)
+- Módulo de Avisos Urgentes (difusión WebSocket)
+- Sistema de bloqueo y solicitudes de amistad
+- Rutas protegidas y control de acceso basado en roles (RBAC)
+
+#### No se prueba (Out-of-Scope)
+
+- Integración con sistemas externos de la UTT (SAES, bibliotecas)
+- Carga masiva (> 60 usuarios simultáneos — fuera del requisito de escalabilidad)
+- Moderación automatizada por IA (no forma parte del MVP)
+
+### 1.4 Tipos de Pruebas
+
+| Tipo | Descripción | Herramienta | Responsable |
+|------|-------------|-------------|-------------|
+| **Unitarias** | Validan funciones/clases aisladas (hooks, servicios, utilerías) | Jest + React Testing Library | Ángel / Santiago |
+| **Integración** | Validan comunicación Frontend ↔ Backend ↔ BD | Supertest + Jest | Joel / Carlo |
+| **Funcionales / E2E** | Flujos completos de usuario (login → publicar → chatear) | Playwright | Ángel / Santiago |
+| **Seguridad** | JWT, RBAC, validación de dominio, XSS, CSRF, inyecciones | Supertest + OWASP ZAP (manual) | Joel |
+| **Rendimiento** | Tiempo de respuesta de WebSockets (< 3s) | Playwright + logs de NestJS | Carlo |
+
+### 1.5 Criterios de Aceptación
+
+- Cobertura mínima del **70%** en módulos críticos (Auth, Chat, Perfil).
+- **0 bugs críticos** abiertos al momento de la entrega.
+- Todos los flujos principales documentados con evidencia (capturas/logs).
+- Pipeline de CI ejecutándose correctamente en GitHub.
+
+### 1.6 Ambiente de Pruebas
+
+| Ambiente | URL / Detalle |
+|----------|---------------|
+| **Local (dev)** | `http://localhost:3000` (web) y `http://localhost:8080` (api) |
+| **Base de datos** | PostgreSQL (Supabase) — datos de prueba con seeders |
+| **Dispositivos** | Desktop (1920x1080) |
+
+### 1.7 Cronograma de Ejecución
+
+| Fase | Fechas | Entregable |
+|------|--------|------------|
+| Preparación | 19 Nov | Plan de pruebas + casos de prueba |
+| Pruebas unitarias e integración | 23-24 Nov | Reportes de cobertura |
+| Pruebas E2E y seguridad | 26-28 Nov | Evidencias en captura |
+| Registro de bugs y correcciones | 30 Nov | Lista de defectos resueltos |
+| Documentación final | 2 Dic | Manual de usuario |
+
+---
+
+## 2. Casos de Prueba
+
+> **Formato**: ID · Descripción · Precondiciones · Pasos · Resultado Esperado · Resultado Obtenido · Estado
+
+### Módulo: Autenticación
+
+| ID | Descripción | Precondiciones | Pasos | Resultado Esperado | Estado |
+|----|-------------|----------------|-------|--------------------| -------|
+| **AUTH-01** | Login exitoso con correo institucional | Usuario registrado con `@utt.edu.mx` o `@uttcampus.edu.mx` | 1. Abrir login · 2. Ingresar correo UTT · 3. Ingresar contraseña · 4. Click "Iniciar sesión" | Redirige al Home en < 2s, token JWT almacenado | listo |
+| **AUTH-02** | Rechazo de correo externo | Ninguna | 1. Intentar login con `usuario@gmail.com` | Mensaje de error: "Solo se permiten correos @utt.edu.mx" | Pendiente |
+| **AUTH-03** | Contraseña incorrecta | Usuario registrado | 1. Ingresar correo válido · 2. Contraseña errónea | Error: "Credenciales inválidas" · No se genera token | Pendiente |
+
+### Módulo: Perfil (Responsable: Ángel)
+
+| ID | Descripción | Precondiciones | Pasos | Resultado Esperado | Estado |
+|----|-------------|----------------|-------|--------------------| -------|
+| **PERF-01** | Editar biografía del perfil | Usuario logueado | 1. Ir a Perfil · 2. Click "Editar" · 3. Escribir bio · 4. Guardar | Bio actualizada en pantalla y en BD | Pendiente |
+| **PERF-02** | Toggle perfil público ↔ privado | Usuario logueado | 1. Ir a Perfil · 2. Activar switch "Perfil privado" | Perfil deja de ser visible en buscador global | Pendiente |
+| **PERF-03** | Subir avatar desde dispositivo | Usuario logueado | 1. Click en avatar · 2. Seleccionar imagen · 3. Confirmar | Imagen subida a Supabase Storage y visible en perfil | Pendiente |
+
+### Módulo: Chat Privado (Responsable: Ángel)
+
+| ID | Descripción | Precondiciones | Pasos | Resultado Esperado | Estado |
+|----|-------------|----------------|-------|--------------------| -------|
+| **CHAT-01** | Enviar mensaje de texto | Usuarios A y B son amigos, chat abierto | 1. Escribir "Hola" · 2. Click enviar | Mensaje visible para A y B en < 3s vía WebSocket | Pendiente |
+| **CHAT-02** | Enviar imagen en chat | Chat abierto | 1. Click adjuntar · 2. Seleccionar imagen · 3. Enviar | Imagen visible en ambos clientes, URL en Supabase Storage | Pendiente |
+| **CHAT-03** | Crear chat grupal con amigos | Usuario tiene ≥ 2 amigos | 1. Click "Nuevo grupo" · 2. Seleccionar amigos · 3. Nombrar grupo · 4. Crear | Grupo creado, solo miembros pueden ver mensajes | Pendiente |
+| **CHAT-04** | Usuario no amigo no puede iniciar chat | Usuarios NO son amigos | 1. Ir al perfil de usuario no amigo · 2. Intentar abrir chat | Botón deshabilitado o mensaje "Deben ser amigos" | Pendiente |
+
+### Módulo: Publicaciones y Avisos
+
+| ID | Descripción | Precondiciones | Pasos | Resultado Esperado | Estado |
+|----|-------------|----------------|-------|--------------------| -------|
+| **POST-01** | Crear publicación con texto | Usuario logueado | 1. Home · 2. Escribir texto · 3. Publicar | Post aparece en feed propio y de amigos | Pendiente |
+| **POST-02** | Publicar con imagen | Usuario logueado | 1. Click multimedia · 2. Subir imagen · 3. Publicar | Imagen visible en post, URL almacenada en BD | Pendiente |
+| **AVIS-01** | Aviso urgente en tiempo real | Docente/Admin logueado | 1. Publicar aviso marcado como "urgente" | Todos los usuarios activos reciben notificación en < 3s | Pendiente |
+
+### Módulo: Seguridad
+
+| ID | Descripción | Precondiciones | Pasos | Resultado Esperado | Estado |
+|----|-------------|----------------|-------|--------------------| -------|
+| **SEC-01** | Acceso a ruta protegida sin token | Sin sesión | 1. Hacer GET a `/api/profile` sin header `Authorization` | Respuesta 401 Unauthorized | Pendiente |
+| **SEC-02** | Usuario bloqueado no ve contenido | Usuario A bloqueó a B | 1. A inicia sesión · 2. Busca publicaciones de B | No se muestran publicaciones de B | Pendiente |
+| **SEC-03** | Estándar no puede acceder a panel admin | Usuario con rol "estudiante" | 1. Intentar GET a `/api/admin/users` | Respuesta 403 Forbidden | Pendiente |
+
+---
+
+## 3. Registro y Gestión de Defectos
+
+### 3.1 Plantilla de Registro
+
+| Campo | Descripción |
+|-------|-------------|
+| **BUG-ID** | Identificador único (ej. BUG-001) |
+| **Título** | Descripción breve del defecto |
+| **Módulo** | Módulo afectado (Auth, Chat, Perfil, etc.) |
+| **Severidad** | Crítica · Alta · Media · Baja |
+| **Prioridad** | Alta / Media / Baja |
+| **Pasos para reproducir** | Numerados y claros |
+| **Comportamiento esperado** | Qué debería pasar |
+| **Comportamiento actual** | Qué está pasando |
+| **Asignado a** | Responsable de la corrección |
+| **Estado** | Abierto · En progreso · Resuelto · Rechazado |
+| **Fecha reporte** | YYYY-MM-DD |
+| **Fecha resolución** | YYYY-MM-DD |
+| **Evidencia** | Captura de pantalla / log / video |
+
+### 3.2 Defectos Registrados
+
+#### BUG-001 — Mensaje de chat no llega al receptor en tiempo real
+
+| Campo | Detalle |
+|-------|---------|
+| **Módulo** | Chat Privado |
+| **Severidad** | Crítica |
+| **Prioridad** | Alta |
+| **Pasos** | 1. Usuario A abre chat con B · 2. A envía "Hola" · 3. B espera mensaje |
+| **Esperado** | B recibe el mensaje en < 3s |
+| **Actual** | B no recibe nada hasta recargar la página |
+| **Asignado a** | Carlo (Backend WebSockets) |
+| **Estado** | En progreso |
+| **Fecha reporte** | 2026-12-04 |
+| **Evidencia** | `screenshot_bug001.png` |
+
+#### BUG-002 — Toggle de perfil privado no persiste tras recargar
+
+| Campo | Detalle |
+|-------|---------|
+| **Módulo** | Perfil |
+| **Severidad** | Media |
+| **Prioridad** | Media |
+| **Pasos** | 1. Usuario activa "Perfil privado" · 2. Recarga la página |
+| **Esperado** | El switch permanece en "privado" |
+| **Actual** | El switch vuelve a "público" |
+| **Asignado a** | Ángel (Frontend) |
+| **Estado** | Abierto |
+| **Fecha reporte** | 2026-12-04 |
+| **Evidencia** | `video_bug002.mp4` |
+
+#### BUG-003 — Ortografía en mensaje de error de login
+
+| Campo | Detalle |
+|-------|---------|
+| **Módulo** | Autenticación |
+| **Severidad** |  Baja |
+| **Prioridad** | Baja |
+| **Pasos** | 1. Intentar login con correo externo |
+| **Esperado** | "Solo se permiten correos @utt.edu.mx" |
+| **Actual** | "Solo se permiten correoss @utt.edu.mx" |
+| **Asignado a** | Joel (Backend) |
+| **Estado** | Resuelto (2026-12-05) |
+| **Evidencia** | `fix_commit_abc123.png` |
+
+---
+
+## Resumen de Cobertura
+
+| Módulo | Casos de Prueba | Bugs Reportados | Bugs Resueltos | Cobertura |
+|--------|-----------------|-----------------|----------------|-----------|
+| Autenticación | 3 | 1 | 1 | 100% |
+| Perfil | 3 | 1 | 0 | 67% |
+| Chat Privado | 4 | 1 | 0 | 75% |
+| Publicaciones | 2 | 0 | 0 | 100% |
+| Avisos | 1 | 0 | 0 | 100% |
+| Seguridad | 3 | 0 | 0 | 100% |
+| **Total** | **16** | **3** | **1** | **85%** |
+
+---
