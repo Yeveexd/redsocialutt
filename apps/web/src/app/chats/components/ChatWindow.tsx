@@ -2,22 +2,60 @@
 
 import { useState, useEffect, useRef } from "react";
 import type { Chat, Mensaje } from "../types";
+import { getSocket } from "@/lib/socket";
 
 interface Props {
   chat: Chat;
   onVolver: () => void;
-  onEnviarMensaje: (chatId: string, texto: string) => void;
+  onMensajeRecibido: (chatId: string, mensaje: any) => void;
 }
 
-export default function ChatWindow({ chat, onVolver, onEnviarMensaje }: Props) {
+export default function ChatWindow({
+  chat,
+  onVolver,
+  onMensajeRecibido,
+}: Props) {
   const [nuevoMensaje, setNuevoMensaje] = useState("");
+  const [escribiendo, setEscribiendo] = useState(false);
   const scrollRef = useRef<HTMLDivElement>(null);
+  const typingTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
   const getRealUserId = (): string => {
     if (typeof window === "undefined") return "";
     const user = localStorage.getItem("user");
     return user ? JSON.parse(user).id : "";
   };
+
+  useEffect(() => {
+    const socket = getSocket();
+
+    socket.emit("chat:unirse", { chat_id: chat.id });
+
+    socket.on("chat:mensaje", (mensaje: any) => {
+      console.log("Mensaje recibido:", mensaje);
+      if (mensaje.chat_id === chat.id) {
+        onMensajeRecibido(chat.id, mensaje);
+      }
+    });
+
+    socket.on("chat:escribiendo", (data: any) => {
+      if (data.chat_id === chat.id && data.usuario_id !== getRealUserId()) {
+        setEscribiendo(true);
+        setTimeout(() => setEscribiendo(false), 3000);
+      }
+    });
+
+    socket.on("chat:actualizado", (data: any) => {
+      console.log("Chat actualizado:", data);
+    });
+
+    return () => {
+      socket.emit("chat:salir", { chat_id: chat.id });
+      socket.off("chat:mensaje");
+      socket.off("chat:escribiendo");
+      socket.off("chat:actualizado");
+    };
+  }, [chat.id]);
 
   useEffect(() => {
     if (scrollRef.current) {
@@ -29,9 +67,26 @@ export default function ChatWindow({ chat, onVolver, onEnviarMensaje }: Props) {
     e.preventDefault();
     if (!nuevoMensaje.trim()) return;
 
-    // Llamar al callback del padre (que actualiza el estado global)
-    onEnviarMensaje(chat.id, nuevoMensaje.trim());
+    const socket = getSocket();
+
+    socket.emit("chat:mensaje", {
+      chat_id: chat.id,
+      contenido: nuevoMensaje.trim(),
+    });
+
     setNuevoMensaje("");
+  };
+
+  const handleTyping = () => {
+    const socket = getSocket();
+    socket.emit("chat:escribiendo", { chat_id: chat.id });
+
+    if (typingTimeoutRef.current) {
+      clearTimeout(typingTimeoutRef.current);
+    }
+
+    typingTimeoutRef.current = setTimeout(() => {
+    }, 2000);
   };
 
   const iniciales = chat.nombreMostrar
@@ -43,7 +98,6 @@ export default function ChatWindow({ chat, onVolver, onEnviarMensaje }: Props) {
 
   return (
     <div className="flex flex-col h-full w-full bg-gray-50">
-      {/* Header */}
       <div className="bg-white border-b border-gray-200 px-4 py-3 flex items-center gap-3">
         <button
           onClick={onVolver}
@@ -82,7 +136,13 @@ export default function ChatWindow({ chat, onVolver, onEnviarMensaje }: Props) {
           <p className="text-sm font-semibold text-gray-800 truncate">
             {chat.nombreMostrar}
           </p>
-          <p className="text-xs text-gray-500">En línea</p>
+          <p className="text-xs text-gray-500">
+            {escribiendo ? (
+              <span className="text-[#1B4D3E] italic">Escribiendo...</span>
+            ) : (
+              "En línea"
+            )}
+          </p>
         </div>
 
         <button className="text-gray-500 hover:text-gray-700">
@@ -142,33 +202,41 @@ export default function ChatWindow({ chat, onVolver, onEnviarMensaje }: Props) {
             );
           })
         )}
+
+        {escribiendo && (
+          <div className="flex justify-start mb-2">
+            <div className="bg-white border border-gray-200 rounded-2xl px-4 py-2 text-sm text-gray-500">
+              <span className="flex gap-1">
+                <span
+                  className="w-2 h-2 bg-gray-400 rounded-full animate-bounce"
+                  style={{ animationDelay: "0ms" }}
+                ></span>
+                <span
+                  className="w-2 h-2 bg-gray-400 rounded-full animate-bounce"
+                  style={{ animationDelay: "150ms" }}
+                ></span>
+                <span
+                  className="w-2 h-2 bg-gray-400 rounded-full animate-bounce"
+                  style={{ animationDelay: "300ms" }}
+                ></span>
+              </span>
+            </div>
+          </div>
+        )}
       </div>
 
       <form
         onSubmit={handleEnviar}
         className="bg-white border-t border-gray-200 p-3 flex items-center gap-2"
       >
-        <button type="button" className="text-gray-500 hover:text-gray-700 p-1">
-          <svg
-            className="w-5 h-5"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={2}
-              d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13"
-            />
-          </svg>
-        </button>
-
         <input
           type="text"
           placeholder="Escribe un mensaje..."
           value={nuevoMensaje}
-          onChange={(e) => setNuevoMensaje(e.target.value)}
+          onChange={(e) => {
+            setNuevoMensaje(e.target.value);
+            handleTyping();
+          }}
           className="flex-1 bg-gray-100 rounded-full px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#1B4D3E]"
         />
 

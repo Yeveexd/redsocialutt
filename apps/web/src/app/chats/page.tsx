@@ -76,10 +76,7 @@ export default function ChatsPage() {
           const horaUltimoMensaje = chat.ultimo_mensaje
             ? new Date(chat.ultimo_mensaje.enviado_en).toLocaleTimeString(
                 "es-MX",
-                {
-                  hour: "2-digit",
-                  minute: "2-digit",
-                },
+                { hour: "2-digit", minute: "2-digit" },
               )
             : new Date(chat.creado_en).toLocaleTimeString("es-MX", {
                 hour: "2-digit",
@@ -136,42 +133,24 @@ export default function ChatsPage() {
     setVistaMovil("lista");
   };
 
-  const handleEnviarMensaje = async (chatId: string, texto: string) => {
-    try {
-      const token = localStorage.getItem("token");
-      const res = await fetch(`${API_URL}/messages/chat/${chatId}`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${token}`,
-        },
-        body: JSON.stringify({ contenido: texto }),
-      });
-
-      if (res.ok) {
-        const nuevoMensaje = await res.json();
-
-        setChats((prev) =>
-          prev.map((c) =>
-            c.id === chatId
-              ? {
-                  ...c,
-                  mensajes: [...c.mensajes, nuevoMensaje],
-                  ultimoMensajeTexto: nuevoMensaje.contenido,
-                  horaUltimoMensaje: new Date(
-                    nuevoMensaje.enviado_en,
-                  ).toLocaleTimeString("es-MX", {
-                    hour: "2-digit",
-                    minute: "2-digit",
-                  }),
-                }
-              : c,
-          ),
-        );
-      }
-    } catch (err) {
-      console.error("Error al enviar mensaje:", err);
-    }
+  const handleMensajeRecibido = (chatId: string, mensaje: any) => {
+    setChats((prev) =>
+      prev.map((c) =>
+        c.id === chatId
+          ? {
+              ...c,
+              mensajes: [...c.mensajes, mensaje],
+              ultimoMensajeTexto: mensaje.contenido || "Nuevo mensaje",
+              horaUltimoMensaje: new Date(
+                mensaje.enviado_en || Date.now(),
+              ).toLocaleTimeString("es-MX", {
+                hour: "2-digit",
+                minute: "2-digit",
+              }),
+            }
+          : c,
+      ),
+    );
   };
 
   const handleCrearGrupo = async (e: React.FormEvent) => {
@@ -224,10 +203,7 @@ export default function ChatsPage() {
         ultimoMensajeTexto: "Grupo creado",
         horaUltimoMensaje: new Date(nuevoChat.creado_en).toLocaleTimeString(
           "es-MX",
-          {
-            hour: "2-digit",
-            minute: "2-digit",
-          },
+          { hour: "2-digit", minute: "2-digit" },
         ),
         noLeidos: 0,
         mensajes: [],
@@ -269,6 +245,13 @@ export default function ChatsPage() {
     } catch (err) {
       console.warn("Error buscando usuarios:", err);
     }
+  };
+
+  const cerrarModal = () => {
+    setShowModalCrearGrupo(false);
+    setFormGrupo({ nombre: "", descripcion: "", miembros: [] });
+    setBusquedaMiembros("");
+    setUsuariosEncontrados([]);
   };
 
   const chatsFiltrados = chats.filter((c) => {
@@ -331,7 +314,9 @@ export default function ChatsPage() {
       <div className="flex-1 max-w-6xl w-full mx-auto px-0 md:px-6 py-0 md:py-6">
         <div className="bg-white md:rounded-2xl md:shadow-sm h-[calc(100vh-80px)] md:h-[calc(100vh-128px)] overflow-hidden flex">
           <div
-            className={`w-full md:w-96 lg:w-[420px] shrink-0 border-r border-gray-200 ${vistaMovil === "chat" ? "hidden md:block" : "block"}`}
+            className={`w-full md:w-96 lg:w-[420px] shrink-0 border-r border-gray-200 ${
+              vistaMovil === "chat" ? "hidden md:block" : "block"
+            }`}
           >
             <div className="flex flex-col h-full">
               <div className="p-4 border-b border-gray-200">
@@ -437,13 +422,15 @@ export default function ChatsPage() {
           </div>
 
           <div
-            className={`flex-1 ${vistaMovil === "lista" ? "hidden md:flex" : "flex"}`}
+            className={`flex-1 ${
+              vistaMovil === "lista" ? "hidden md:flex" : "flex"
+            }`}
           >
             {chatActivo ? (
               <ChatWindow
                 chat={chatActivo}
                 onVolver={handleVolver}
-                onEnviarMensaje={handleEnviarMensaje}
+                onMensajeRecibido={handleMensajeRecibido}
               />
             ) : (
               <div className="flex-1 flex flex-col items-center justify-center bg-gray-50 text-gray-400 p-8">
@@ -478,12 +465,7 @@ export default function ChatsPage() {
             <div className="flex items-center justify-between mb-4 p-6 pb-0">
               <h3 className="text-lg font-bold text-gray-800">Crear grupo</h3>
               <button
-                onClick={() => {
-                  setShowModalCrearGrupo(false);
-                  setFormGrupo({ nombre: "", descripcion: "", miembros: [] });
-                  setBusquedaMiembros("");
-                  setUsuariosEncontrados([]);
-                }}
+                onClick={cerrarModal}
                 className="text-gray-500 hover:text-gray-700"
               >
                 <svg
@@ -511,7 +493,10 @@ export default function ChatsPage() {
                   type="text"
                   value={formGrupo.nombre}
                   onChange={(e) =>
-                    setFormGrupo({ ...formGrupo, nombre: e.target.value })
+                    setFormGrupo({
+                      ...formGrupo,
+                      nombre: e.target.value,
+                    })
                   }
                   placeholder="Ej. Proyecto Final TIEID"
                   className="w-full border border-gray-300 rounded-lg px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#1B4D3E]"
@@ -527,7 +512,10 @@ export default function ChatsPage() {
                 <textarea
                   value={formGrupo.descripcion}
                   onChange={(e) =>
-                    setFormGrupo({ ...formGrupo, descripcion: e.target.value })
+                    setFormGrupo({
+                      ...formGrupo,
+                      descripcion: e.target.value,
+                    })
                   }
                   placeholder="¿De qué trata este grupo?"
                   rows={2}
@@ -668,12 +656,7 @@ export default function ChatsPage() {
               <div className="flex gap-3 pt-2">
                 <button
                   type="button"
-                  onClick={() => {
-                    setShowModalCrearGrupo(false);
-                    setFormGrupo({ nombre: "", descripcion: "", miembros: [] });
-                    setBusquedaMiembros("");
-                    setUsuariosEncontrados([]);
-                  }}
+                  onClick={cerrarModal}
                   className="flex-1 bg-white border-2 border-gray-300 text-gray-700 font-semibold py-2.5 rounded-lg hover:bg-gray-50 transition"
                 >
                   Cancelar
