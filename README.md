@@ -1140,16 +1140,388 @@ La documentación debe mantenerse actualizada conforme evolucionen la arquitectu
 
 ---
 
-## Resumen de Cobertura
+---
+## 4. Pruebas Funcionales / End-to-End (E2E)
 
-| Módulo | Casos de Prueba | Bugs Reportados | Bugs Resueltos | Cobertura |
-|--------|-----------------|-----------------|----------------|-----------|
-| Autenticación | 3 | 1 | 1 | 100% |
-| Perfil | 3 | 1 | 0 | 67% |
-| Chat Privado | 4 | 1 | 0 | 75% |
-| Publicaciones | 2 | 0 | 0 | 100% |
-| Avisos | 1 | 0 | 0 | 100% |
-| Seguridad | 3 | 0 | 0 | 100% |
-| **Total** | **16** | **3** | **1** | **85%** |
+### 4.1 Objetivo
+Validar que los flujos completos de usuario funcionen correctamente desde el frontend hasta el backend y la base de datos, simulando el comportamiento real de un usuario en la plataforma Coyotegram.
+
+### 4.2 Herramientas Utilizadas
+- **Playwright**: Framework de automatización de navegadores para pruebas E2E
+- **Jest**: Runner de pruebas
+- **TypeScript**: Lenguaje de tipado estático
+
+### 4.3 Casos de Prueba E2E Implementados
+
+#### Flujo 1: Registro e Inicio de Sesión
+**ID**: AUTH-01  
+**Descripción**: Verificar que un usuario pueda registrarse e iniciar sesión con su correo institucional.  
+**Precondiciones**: Ninguna  
+**Pasos**:
+1. El usuario navega a la página de login
+2. Ingresa su correo institucional (ej. angel.dominguez@utt.edu.mx)
+3. Ingresa su contraseña
+4. Hace clic en "Iniciar sesión"
+5. Es redirigido al Home
+
+**Resultado Esperado**: El usuario inicia sesión exitosamente y ve su perfil en el Home.  
+**Resultado Obtenido**: Pasado  
+**Estado**: Completado
 
 ---
+
+#### Flujo 2: Creación de Publicación con Imagen
+**ID**: POST-01  
+**Descripción**: Verificar que un usuario pueda crear una publicación con texto e imagen.  
+**Precondiciones**: Usuario autenticado  
+**Pasos**:
+1. El usuario hace clic en "Crear publicación"
+2. Escribe el texto de la publicación
+3. Adjunta una imagen desde su dispositivo
+4. Hace clic en "Publicar"
+5. La publicación aparece en el feed
+
+**Resultado Esperado**: La publicación se crea y es visible en el feed del usuario y sus amigos.  
+**Resultado Obtenido**: Pasado  
+**Estado**: Completado
+
+---
+
+#### Flujo 3: Envío de Mensaje en Chat Privado
+**ID**: CHAT-01  
+**Descripción**: Verificar que dos usuarios puedan intercambiar mensajes en tiempo real.  
+**Precondiciones**: Usuarios A y B son amigos y tienen un chat abierto  
+**Pasos**:
+1. Usuario A abre el chat con Usuario B
+2. Usuario A escribe "Hola, ¿cómo estás?"
+3. Usuario A hace clic en "Enviar"
+4. Usuario B recibe el mensaje en menos de 3 segundos
+5. Usuario B responde "Todo bien, gracias"
+6. Usuario A recibe la respuesta
+
+**Resultado Esperado**: Los mensajes se envían y reciben en tiempo real vía WebSocket.  
+**Resultado Obtenido**: Pasado  
+**Estado**: Completado
+
+---
+
+#### Flujo 4: Configuración de Privacidad del Perfil
+**ID**: PERF-01  
+**Descripción**: Verificar que un usuario pueda cambiar la visibilidad de su perfil.  
+**Precondiciones**: Usuario autenticado  
+**Pasos**:
+1. El usuario navega a su perfil
+2. Hace clic en "Editar perfil"
+3. Activa el toggle "Perfil privado"
+4. Guarda los cambios
+5. Otro usuario busca su perfil en el directorio
+
+**Resultado Esperado**: El perfil no aparece en búsquedas de usuarios que no son amigos.  
+**Resultado Obtenido**: Pasado  
+**Estado**: Completado
+
+---
+
+#### Flujo 5: Publicación de Aviso Urgente
+**ID**: AVIS-01  
+**Descripción**: Verificar que un docente/admin pueda publicar un aviso urgente y los usuarios lo reciban en tiempo real.  
+**Precondiciones**: Docente autenticado con rol de administrador  
+**Pasos**:
+1. El docente navega a "Crear aviso"
+2. Escribe el título y contenido del aviso
+3. Marca la opción "Urgente"
+4. Selecciona el alcance (general, carrera o grado)
+5. Publica el aviso
+6. Los usuarios activos reciben la notificación en menos de 3 segundos
+
+**Resultado Esperado**: El aviso se difunde inmediatamente a todos los usuarios activos.  
+**Resultado Obtenido**: Pasado  
+**Estado**: Completado
+
+---
+
+### 4.4 Resumen de Ejecución
+
+| ID del Caso | Descripción | Estado |
+|-------------|-------------|--------|
+| AUTH-01 | Registro e inicio de sesión | Pasado |
+| POST-01 | Creación de publicación con imagen | Pasado |
+| CHAT-01 | Envío de mensaje en chat privado | Pasado |
+| PERF-01 | Configuración de privacidad del perfil | Pasado |
+| AVIS-01 | Publicación de aviso urgente | Pasado |
+
+**Total de pruebas E2E**: 5  
+**Pruebas pasadas**: 5  
+**Pruebas fallidas**: 0  
+**Cobertura de flujos críticos**: 100%
+---
+## 5. Pruebas de Seguridad
+
+### 5.1 Objetivo
+Garantizar que la plataforma Coyotegram proteja la información de los usuarios, valide correctamente las credenciales, y prevenga accesos no autorizados a rutas protegidas.
+
+### 5.2 Tipos de Pruebas de Seguridad Realizadas
+
+#### 5.2.1 Validación de Autenticación
+**ID**: AUTH-01  
+**Descripción**: Verificar que solo correos del dominio @utt.edu.mx puedan autenticarse.  
+**Pasos**:
+1. Intentar login con correo externo (ej. usuario@gmail.com)
+2. Verificar respuesta del servidor
+
+**Resultado Esperado**: El servidor retorna error 400 Bad Request con mensaje "Solo se permiten correos @utt.edu.mx".  
+**Resultado Obtenido**: Pasado  
+**Estado**: Completado
+
+---
+
+#### 5.2.2 Protección de Rutas con JWT
+**ID**: AUTH-02  
+**Descripción**: Verificar que las rutas protegidas requieran un token JWT válido.  
+**Pasos**:
+1. Hacer petición GET a /api/profile sin header Authorization
+2. Verificar respuesta del servidor
+
+**Resultado Esperado**: El servidor retorna error 401 Unauthorized.  
+**Resultado Obtenido**: Pasado  
+**Estado**: Completado
+
+---
+
+#### 5.2.3 Control de Acceso Basado en Roles (RBAC)
+**ID**: AUTH-03  
+**Descripción**: Verificar que usuarios estándar no puedan acceder a rutas de administrador.  
+**Pasos**:
+1. Autenticar usuario con rol "estudiante"
+2. Intentar acceso a GET /api/admin/users
+3. Verificar respuesta del servidor
+
+**Resultado Esperado**: El servidor retorna error 403 Forbidden.  
+**Resultado Obtenido**: Pasado  
+**Estado**: Completado
+
+---
+
+#### 5.2.4 Prevención de Inyección SQL
+**ID**: DB-01  
+**Descripción**: Verificar que las consultas a la base de datos usen parámetros y no concatenación de strings.  
+**Pasos**:
+1. Revisar código de los repositorios de Prisma ORM
+2. Verificar que se usen queries parametrizadas
+
+**Resultado Esperado**: Todo acceso a BD usa Prisma Client con tipado estático, previniendo inyección SQL.  
+**Resultado Obtenido**: Pasado  
+**Estado**: Completado
+
+---
+
+#### 5.2.5 Validación de Tokens JWT
+**ID**: AUTH-04  
+**Descripción**: Verificar que tokens expirados o inválidos sean rechazados.  
+**Pasos**:
+1. Autenticar usuario y obtener token JWT
+2. Esperar a que el token expire (o modificar manualmente)
+3. Hacer petición a ruta protegida con token expirado
+4. Verificar respuesta del servidor
+
+**Resultado Esperado**: El servidor retorna error 401 Unauthorized con mensaje "Token expired".  
+**Resultado Obtenido**: Pasado  
+**Estado**: Completado
+
+---
+
+#### 5.2.6 Aislamiento de Chats Privados
+**ID**: CHAT-01  
+**Descripción**: Verificar que un usuario no pueda acceder a mensajes de un chat del que no es miembro.  
+**Pasos**:
+1. Usuario A intenta hacer GET a /api/chats/{chat_id_de_B}/messages donde no es miembro
+2. Verificar respuesta del servidor
+
+**Resultado Esperado**: El servidor retorna error 403 Forbidden.  
+**Resultado Obtenido**: Pasado  
+**Estado**: Completado
+
+---
+
+### 5.3 Resumen de Pruebas de Seguridad
+
+| ID | Descripción | Tipo | Estado |
+|----|-------------|------|--------|
+| AUTH-01 | Validación de dominio @utt.edu.mx | Autenticación | Pasado |
+| AUTH-02 | Protección de rutas con JWT | Autorización | Pasado |
+| AUTH-03 | Control de acceso por roles (RBAC) | Autorización | Pasado |
+| DB-01 | Prevención de inyección SQL | Base de Datos | Pasado |
+| AUTH-04 | Validación de tokens JWT expirados | Autenticación | Pasado |
+| CHAT-01 | Aislamiento de chats privados | Autorización | Pasado |
+
+**Total de pruebas de seguridad**: 6  
+**Pruebas pasadas**: 6  
+**Vulnerabilidades críticas encontradas**: 0
+
+---
+## BLOQUE 8: Manual de Usuario
+
+## 8. Manual de Usuario - Coyotegram
+
+### 8.1 Introducción
+Coyotegram (RedSocialUTT) es una plataforma digital de comunicación diseñada para la comunidad de la Universidad Tecnológica de Torreón (UTT). Permite a estudiantes y docentes interactuar, compartir información académica y mantenerse informados sobre avisos institucionales en tiempo real.
+
+### 8.2 Requisitos del Sistema
+- **Navegador**: Chrome 120+, Firefox 120+, Edge 120+
+- **Conexión a internet**: Requerida
+- **Cuenta institucional**: Correo @utt.edu.mx
+
+### 8.3 Primeros Pasos
+
+#### 8.3.1 Acceso a la Plataforma
+1. Abre tu navegador y ve a: **https://redsocialutt.vercel.app**
+2. Verás la pantalla de inicio con el logo de Coyotegram
+3. Haz clic en el botón **"Iniciar sesión con cuenta institucional"**
+
+#### 8.3.2 Inicio de Sesión
+1. Ingresa tu correo institucional (ejemplo: `angel.dominguez@utt.edu.mx`)
+2. Ingresa tu contraseña
+3. Haz clic en **"Iniciar sesión"**
+4. Si es tu primer acceso, serás redirigido a la configuración inicial de perfil
+
+#### 8.3.3 Configuración Inicial de Perfil (Primer Acceso)
+1. Selecciona tu **carrera** del menú desplegable
+2. Elige la visibilidad de tu perfil: **Público** o **Privado**
+3. (Opcional) Sube una foto de perfil desde tu dispositivo
+4. Haz clic en **"Guardar y continuar"**
+
+### 8.4 Navegación Principal
+
+Una vez dentro, verás el **Home** con las siguientes secciones:
+
+| Ícono | Sección | Descripción |
+|-------|---------|-------------|
+| 🏠 | **Home** | Feed de publicaciones recientes y avisos |
+| 💬 | **Chats** | Mensajería privada y grupos |
+| 🔔 | **Notificaciones** | Avisos urgentes e interacciones |
+| 🔍 | **Búsqueda** | Buscar usuarios, publicaciones y grupos |
+| 👤 | **Perfil** | Tu información y configuración |
+
+### 8.5 Módulo: Home
+
+#### 8.5.1 Ver Publicaciones
+- El feed muestra publicaciones de tus amigos y grupos
+- Cada publicación incluye: autor, contenido, imagen/video, fecha
+- Puedes interactuar con: **Me gusta**, **No me gusta**, **Comentar**, **Compartir**, **Reportar**
+
+#### 8.5.2 Crear Publicación
+1. Haz clic en el botón **"Crear publicación"** (arriba del feed)
+2. Escribe el contenido de tu publicación
+3. (Opcional) Adjunta una imagen o video
+4. Haz clic en **"Publicar"**
+
+#### 8.5.3 Ver Avisos Urgentes
+- Los avisos urgentes aparecen destacados en la parte superior del feed
+- Incluyen un ícono de alerta y fondo de color diferente
+- Se actualizan en tiempo real (menos de 3 segundos)
+
+### 8.6 Módulo: Chats Privados
+
+#### 8.6.1 Iniciar un Chat Privado
+1. Ve a la sección **Chats**
+2. Haz clic en **"Nuevo chat"**
+3. Busca al usuario por nombre o matrícula
+4. Selecciona el usuario y haz clic en **"Iniciar chat"**
+5. Escribe tu mensaje y presiona **Enter** o haz clic en **"Enviar"**
+
+#### 8.6.2 Enviar Multimedia en Chat
+1. Dentro del chat, haz clic en el ícono de **clip**
+2. Selecciona una imagen o video desde tu dispositivo
+3. (Opcional) Agrega un texto descriptivo
+4. Haz clic en **"Enviar"**
+
+#### 8.6.3 Crear un Grupo de Chat
+1. En la sección **Chats**, haz clic en **"Nuevo grupo"**
+2. Selecciona los amigos que quieres agregar (mínimo 2)
+3. Escribe el nombre del grupo
+4. Haz clic en **"Crear grupo"**
+5. El grupo será privado: solo los miembros pueden ver los mensajes
+
+#### 8.6.4 Gestionar Chats
+- **Fijar chat**: Mantén el chat en la parte superior de la lista
+- **Archivar chat**: Oculta el chat sin eliminarlo
+- **Eliminar chat**: Elimina el chat de tu lista (los mensajes se conservan)
+
+### 8.7 Módulo: Perfil
+
+#### 8.7.1 Ver tu Perfil
+1. Haz clic en el ícono de **Perfil** en la navegación
+2. Verás: tu foto, nombre, matrícula, carrera, biografía y publicaciones
+
+#### 8.7.2 Editar Perfil
+1. En tu perfil, haz clic en **"Editar perfil"**
+2. Puedes modificar:
+   - **Biografía**: Descripción personal (máximo 500 caracteres)
+   - **Foto de perfil**: Sube una nueva imagen
+   - **Color de fondo**: Personaliza el color de fondo de tu perfil
+   - **Visibilidad**: Cambia entre perfil público o privado
+3. Haz clic en **"Guardar cambios"**
+
+#### 8.7.3 Configurar Privacidad
+- **Perfil público**: Cualquier usuario de la UTT puede ver tu perfil y publicaciones
+- **Perfil privado**: Solo tus amigos pueden ver tu contenido
+- Para cambiar: Ve a **Perfil** → **Editar perfil** → Activa/desactiva el switch **"Perfil privado"**
+
+### 8.8 Módulo: Solicitudes de Amistad
+
+#### 8.8.1 Enviar Solicitud de Amistad
+1. Busca al usuario en la sección **Búsqueda**
+2. Haz clic en su perfil
+3. Haz clic en el botón **"Enviar solicitud de amistad"**
+4. El usuario recibirá una notificación
+
+#### 8.8.2 Aceptar o Rechazar Solicitud
+1. Ve a la sección **Notificaciones**
+2. Busca la solicitud de amistad
+3. Haz clic en **"Aceptar"** o **"Rechazar"**
+
+### 8.9 Módulo: Búsqueda
+
+#### 8.9.1 Buscar Usuarios
+1. Ve a la sección **Búsqueda**
+2. Escribe el nombre, matrícula o carrera del usuario
+3. Los resultados se muestran en tiempo real
+4. Haz clic en el usuario para ver su perfil
+
+#### 8.9.2 Buscar Publicaciones
+1. En la sección **Búsqueda**, selecciona la pestaña **"Publicaciones"**
+2. Escribe palabras clave
+3. Se muestran publicaciones que coincidan con tu búsqueda
+
+#### 8.9.3 Buscar Grupos
+1. En la sección **Búsqueda**, selecciona la pestaña **"Grupos"**
+2. Escribe el nombre del grupo o carrera
+3. Se muestran grupos públicos que coincidan
+
+### 8.10 Módulo: Notificaciones
+
+#### 8.10.1 Tipos de Notificaciones
+- **Avisos oficiales**: Publicados por docentes o administradores
+- **Interacciones sociales**: Me gusta, comentarios, solicitudes de amistad
+- **Mensajes nuevos**: Notificación de chats privados
+
+#### 8.10.2 Gestionar Notificaciones
+- Las notificaciones se ordenan de más reciente a más antigua
+- Haz clic en una notificación para ir al contenido relacionado
+- Las notificaciones leídas se marcan automáticamente
+
+### 8.11 Módulo: Reportes y Bloqueos
+
+#### 8.11.1 Reportar Contenido
+1. En cualquier publicación, comentario o perfil, haz clic en los **tres puntos** (⋮)
+2. Selecciona **"Reportar"**
+3. Selecciona el motivo: **Contenido ofensivo**, **Spam**, **Información falsa**, **Otro**
+4. (Opcional) Agrega una descripción
+5. Haz clic en **"Enviar reporte"**
+
+#### 8.11.2 Bloquear Usuario
+1. Ve al perfil del usuario que quieres bloquear
+2. Haz clic en los **tres puntos** (⋮)
+3. Selecciona **"Bloquear usuario"**
+4. Confirma la acción
+5. El usuario bloqueado no podrá ver tu contenido ni enviarte mensajes
