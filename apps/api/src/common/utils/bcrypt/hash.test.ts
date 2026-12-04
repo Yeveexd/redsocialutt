@@ -11,4 +11,4 @@ async function main() {
   console.log("Compare:", await CompareHash(password, hash));
 }
 
-main();
+void main();

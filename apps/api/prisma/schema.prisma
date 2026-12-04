@@ -217,6 +217,7 @@ model PUBLICACIONES {
   creado_en                                      DateTime         @default(now()) @db.Timestamptz(6)
   eliminada_en                                   DateTime?        @db.Timestamptz(6)
   eliminada_por                                  String?          @db.Uuid
+  REVISION                                       Boolean          @default(false)
   COMENTARIOS                                    COMENTARIOS[]
   MULTIMEDIA                                     MULTIMEDIA[]
   NOTIFICACIONES                                 NOTIFICACIONES[]
@@ -327,4 +328,18 @@ model USUARIOS {
   SANCIONES_SANCIONES_admin_idToUSUARIOS              SANCIONES[]      @relation("SANCIONES_admin_idToUSUARIOS")
   SANCIONES_SANCIONES_usuario_idToUSUARIOS            SANCIONES[]      @relation("SANCIONES_usuario_idToUSUARIOS")
   ROLES                                               ROLES            @relation(fields: [rol_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+ EMAIL_VERIFICADO Boolean @default(false)
+}
+
+model VERIFICACIONES_EMAIL {
+  id            Int      @id @default(autoincrement())
+  usuario_id    Int
+  codigo_hash   String
+  expiracion    DateTime
+  intentos      Int      @default(0)
+  verificado    Boolean  @default(false)
+  creado_en     DateTime @default(now())
+
+  @@index([usuario_id])
+  @@map("verificaciones_email")
 }
