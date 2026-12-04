@@ -1,41 +1,125 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useParams } from "next/navigation";
 
-const mockProfile = {
-  id: "1",
-  nombre: "Angel Dominguez",
-  username: "angel.dominguez",
-  matricula: "24330010",
-  carrera: "Ingeniería en TIEID",
-  cuatrimestre: 7,
-  universidad: "Universidad Tecnológica de Torreón",
-  biografia:
-    "404 NOT FOUND - Creando soluciones, una línea de código a la vez. Me gustan los videojuegos, las novelas graficas y la tecnologia",
-  avatar: null,
+const API_URL = "http://localhost:8080";
+
+interface Perfil {
+  id: string;
+  nombre: string;
+  apellidos: string;
+  username: string;
+  matricula: string;
+  carrera: string;
+  cuatrimestre: number;
+  universidad: string;
+  biografia: string;
+  avatar: string | null;
+  colorFondo: string | null;
+  esPrivado: boolean;
   stats: {
-    publicaciones: 12,
-    seguidores: 248,
-    siguiendo: 180,
-  },
-  esAdmin: true,
-  publicaciones: [
-    { id: 1, titulo: "Proyecto final", imagen: null },
-    { id: 2, titulo: "Equipo UTT", imagen: null },
-    { id: 3, titulo: "Laboratorio", imagen: null },
-    { id: 4, titulo: "Código y café", imagen: null },
-    { id: 5, titulo: "Feria UTT", imagen: null },
-    { id: 6, titulo: "Vida universitaria", imagen: null },
-  ],
-};
+    publicaciones: number;
+    seguidores: number;
+    siguiendo: number;
+  };
+  esAdmin: boolean;
+  publicaciones: { id: number; titulo: string }[];
+}
 
 export default function ProfilePage() {
   const params = useParams();
   const [activeTab, setActiveTab] = useState<"publicaciones" | "guardados">(
     "publicaciones",
   );
+  const [profile, setProfile] = useState<Perfil | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
   const esMiPerfil = params.userId === "me";
+
+  const getRealUserId = (): string => {
+    if (typeof window === "undefined") return "";
+    const user = localStorage.getItem("user");
+    return user ? JSON.parse(user).id : "";
+  };
+
+  useEffect(() => {
+    const fetchProfile = async () => {
+      try {
+        const userId = esMiPerfil ? getRealUserId() : (params.userId as string);
+
+        if (!userId) {
+          setError("No hay sesión activa. Inicia sesión primero.");
+          setLoading(false);
+          return;
+        }
+
+        const res = await fetch(`${API_URL}/profiles/${userId}`);
+
+        if (!res.ok) {
+          const data = await res.json();
+          throw new Error(data.message || "Perfil no encontrado");
+        }
+
+        const data = await res.json();
+
+        setProfile({
+          id: data.usuario_id,
+          nombre: data.nombre,
+          apellidos: data.apellidos,
+          username: data.correo_institucional?.split("@")[0] || "",
+          matricula: data.matricula || "Sin matrícula",
+          carrera: data.CARRERAS?.nombre || "Sin carrera asignada",
+          cuatrimestre: data.cuatrimestre || 0,
+          universidad: "Universidad Tecnológica de Torreón",
+          biografia: data.biografia || "",
+          avatar: data.avatar_url,
+          colorFondo: data.color_fondo_perfil,
+          esPrivado: data.perfil_privado,
+          stats: {
+            publicaciones: 0,
+            seguidores: 0,
+            siguiendo: 0,
+          },
+          esAdmin: data.rol_id === 1,
+          publicaciones: [
+            { id: 1, titulo: "Proyecto final" },
+            { id: 2, titulo: "Equipo UTT" },
+            { id: 3, titulo: "Laboratorio" },
+            { id: 4, titulo: "Código y café" },
+            { id: 5, titulo: "Feria UTT" },
+            { id: 6, titulo: "Vida universitaria" },
+          ],
+        });
+      } catch (err: any) {
+        setError(err.message);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchProfile();
+  }, [params.userId, esMiPerfil]);
+
+  if (loading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-gray-50">
+        <p className="text-gray-500">Cargando perfil...</p>
+      </div>
+    );
+  }
+
+  if (error || !profile) {
+    return (
+      <div className="min-h-screen flex flex-col items-center justify-center bg-gray-50 gap-4">
+        <p className="text-red-500">{error || "Perfil no disponible"}</p>
+        <a href="/login" className="text-[#1B4D3E] font-bold hover:underline">
+          Ir a login
+        </a>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-gray-50">
@@ -85,29 +169,27 @@ export default function ProfilePage() {
             <div className="bg-white rounded-2xl shadow-sm p-6">
               <div className="flex items-start gap-4 mb-4">
                 <div className="w-20 h-20 rounded-full bg-[#1B4D3E] flex items-center justify-center text-white text-2xl font-bold shrink-0">
-                  {mockProfile.nombre
+                  {profile.nombre
                     .split(" ")
                     .map((n) => n[0])
-                    .join("")}
+                    .join("")
+                    .toUpperCase()}
                 </div>
 
                 <div className="flex-1 min-w-0">
                   <h2 className="text-xl font-bold text-gray-800 truncate">
-                    {mockProfile.nombre}
+                    {profile.nombre} {profile.apellidos}
                   </h2>
                   <p className="text-sm text-gray-500 truncate">
-                    @{mockProfile.username}
+                    @{profile.username}
                   </p>
                   <p className="text-sm text-[#1B4D3E] font-medium mt-1">
-                    {mockProfile.carrera} • {mockProfile.cuatrimestre}°
-                    Cuatrimestre
+                    {profile.carrera} • {profile.cuatrimestre}° Cuatrimestre
                   </p>
                 </div>
               </div>
 
-              <p className="text-sm text-gray-700 mb-3">
-                {mockProfile.biografia}
-              </p>
+              <p className="text-sm text-gray-700 mb-3">{profile.biografia}</p>
 
               <div className="flex items-center gap-2 text-xs text-gray-500">
                 <svg
@@ -129,7 +211,7 @@ export default function ProfilePage() {
                     d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"
                   />
                 </svg>
-                <span>{mockProfile.universidad}</span>
+                <span>{profile.universidad}</span>
               </div>
             </div>
 
@@ -137,19 +219,19 @@ export default function ProfilePage() {
               <div className="grid grid-cols-3 gap-4 text-center">
                 <div>
                   <p className="text-2xl font-bold text-gray-800">
-                    {mockProfile.stats.publicaciones}
+                    {profile.stats.publicaciones}
                   </p>
                   <p className="text-xs text-gray-500">Publicaciones</p>
                 </div>
                 <div>
                   <p className="text-2xl font-bold text-gray-800">
-                    {mockProfile.stats.seguidores}
+                    {profile.stats.seguidores}
                   </p>
                   <p className="text-xs text-gray-500">Seguidores</p>
                 </div>
                 <div>
                   <p className="text-2xl font-bold text-gray-800">
-                    {mockProfile.stats.siguiendo}
+                    {profile.stats.siguiendo}
                   </p>
                   <p className="text-xs text-gray-500">Siguiendo</p>
                 </div>
@@ -159,10 +241,13 @@ export default function ProfilePage() {
             <div className="space-y-3">
               {esMiPerfil ? (
                 <>
-                  <button className="w-full bg-white border-2 border-[#1B4D3E] text-[#1B4D3E] font-semibold py-2.5 rounded-lg hover:bg-green-50 transition">
+                  <a
+                    href="/setup-profile"
+                    className="block w-full bg-white border-2 border-[#1B4D3E] text-[#1B4D3E] font-semibold py-2.5 rounded-lg hover:bg-green-50 transition text-center"
+                  >
                     Editar perfil
-                  </button>
-                  {mockProfile.esAdmin && (
+                  </a>
+                  {profile.esAdmin && (
                     <button className="w-full bg-white border-2 border-gray-300 text-gray-700 font-semibold py-2.5 rounded-lg hover:bg-gray-50 transition">
                       Cambiarse al dashboard administrativo
                     </button>
@@ -177,7 +262,6 @@ export default function ProfilePage() {
           </div>
 
           <div className="space-y-6">
-            {/* Tabs */}
             <div className="bg-white rounded-2xl shadow-sm">
               <div className="flex border-b border-gray-200">
                 <button
@@ -235,7 +319,7 @@ export default function ProfilePage() {
               <div className="p-6">
                 {activeTab === "publicaciones" ? (
                   <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
-                    {mockProfile.publicaciones.map((pub) => (
+                    {profile.publicaciones.map((pub) => (
                       <div
                         key={pub.id}
                         className="aspect-square bg-gray-100 rounded-lg border-2 border-dashed border-gray-300 flex flex-col items-center justify-center cursor-pointer hover:border-[#1B4D3E] transition group"
