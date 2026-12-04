@@ -19,8 +19,8 @@ import { ReactionsModule } from "./reactions/reactions.module.js";
 import { ReportsModule } from "./reports/reports.module.js";
 import { RolesModule } from "./roles/roles.module.js";
 import { SanctionsModule } from "./sanctions/sanctions.module.js";
+import { SearchModule } from "./search/search.module.js";
 import { UserModule } from "./users/user.module.js";
-import { FriendshipsController } from "./friendships/friendships.controller.js";
 import { FriendshipsModule } from "./friendships/friendships.module.js";
 import { StorageModule } from "./storage/storage.module.js";
 import { PrismaModule } from "./prisma/prisma.module.js";
@@ -50,6 +50,7 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
     ReportsModule,
     RolesModule,
     SanctionsModule,
+    SearchModule,
     UserModule,
   ],
   controllers: [],

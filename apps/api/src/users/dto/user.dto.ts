@@ -5,7 +5,6 @@ import {
   MinLength,
   MaxLength,
   Matches,
-  isString,
 } from "class-validator";
 
 export class Create {
@@ -20,7 +19,7 @@ export class Create {
   @IsNotEmpty()
   @IsEmail({})
   @MaxLength(254)
-  @Matches(/^[a-zA-Z0-9._%+-]+@utt\.edu\.mx$/)
+  @Matches(/^[a-zA-Z0-9._%+-]+@(uttcampus\.edu\.mx|utt\.edu\.mx)$/)
   correo_institucional: string;
 
   @IsString()
@@ -43,13 +42,11 @@ export class Login {
   @IsNotEmpty()
   @IsEmail({})
   @MaxLength(254)
-  @Matches(/^[a-zA-Z0-9._%+-]+@utt\.edu\.mx$/)
+  @Matches(/^[a-zA-Z0-9._%+-]+@(uttcampus\.edu\.mx|utt\.edu\.mx)$/)
   correo_institucional: string;
 
   @IsString()
   @IsNotEmpty()
-  @MinLength(12)
   @MaxLength(128)
-  @Matches(/\S/)
   password_hash: string;
 }
