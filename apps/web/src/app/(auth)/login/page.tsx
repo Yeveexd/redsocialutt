@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
+import { API_URL, saveSession } from "@/lib/api";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -9,39 +11,58 @@ export default function LoginPage() {
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const [noAccount, setNoAccount] = useState(false);
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     setError("");
+    setNoAccount(false);
 
-    if (!correo.endsWith("@uttcampus.edu.mx") && !correo.endsWith("@utt.edu.mx")) {
+    const email = correo.trim().toLowerCase();
+    if (!/^[^\s@]+@(uttcampus\.edu\.mx|utt\.edu\.mx)$/.test(email)) {
       setError("Solo se permiten correos @uttcampus.edu.mx o @utt.edu.mx");
+      return;
+    }
+    if (!password) {
+      setError("Escribe tu contraseña");
       return;
     }
 
     setLoading(true);
 
     try {
-      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8080"}/user/login`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          correo_institucional: correo.toLowerCase(),
-          password_hash: password,
-        }),
-      });
-
-      if (!res.ok) {
-        const data = await res.json();
-        throw new Error(data.message || "Credenciales incorrectas");
+      let res: Response;
+      try {
+        res = await fetch(`${API_URL}/user/login`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            correo_institucional: email,
+            password_hash: password,
+          }),
+        });
+      } catch {
+        throw new Error(
+          "No se pudo conectar con el servidor. Revisa tu conexión e intenta de nuevo.",
+        );
       }
 
-      const data = await res.json();
-      localStorage.setItem("token", data.access_token);
-      localStorage.setItem("user", JSON.stringify(data.user));
+      const data = await res.json().catch(() => ({}));
+
+      if (!res.ok) {
+        const msg = Array.isArray(data.message)
+          ? data.message.join(", ")
+          : data.message;
+        if (typeof msg === "string" && msg.includes("No existe una cuenta")) {
+          setNoAccount(true);
+        }
+        throw new Error(msg || "No se pudo iniciar sesión");
+      }
+
+      saveSession(data.access_token, data.user);
       router.push("/home");
-    } catch (err: any) {
-      setError(err.message);
+    } catch (err: unknown) {
+      setError(err instanceof Error ? err.message : "No se pudo iniciar sesión");
     } finally {
       setLoading(false);
     }
@@ -72,10 +93,18 @@ export default function LoginPage() {
           onChange={(e) => setPassword(e.target.value)}
           className="w-full border border-gray-300 rounded-lg px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#1B4D3E]"
           required
-          minLength={12}
         />
 
-        {error && <p className="text-red-500 text-xs text-center">{error}</p>}
+        {error && (
+          <div className="text-red-600 text-xs text-center bg-red-50 border border-red-100 rounded-lg p-2">
+            <p>{error}</p>
+            {noAccount && (
+              <Link href="/register" className="font-bold underline">
+                Crear una cuenta con este correo
+              </Link>
+            )}
+          </div>
+        )}
 
         <button
           type="submit"

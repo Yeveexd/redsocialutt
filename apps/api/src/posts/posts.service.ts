@@ -10,6 +10,7 @@ import type { Prisma } from "../../generated/prisma/client.js";
 import type { AuthenticatedUser } from "../auth/authenticated-user.js";
 import { PrismaService } from "../prisma/prisma.service.js";
 import { StorageService } from "../storage/storage.services.js";
+import { NotificationsService } from "../notifications/notifications.service.js";
 import {
   CreatePostDto,
   QueryPostsDto,
@@ -35,7 +36,7 @@ const postInclude = {
   MULTIMEDIA: true,
   _count: {
     select: {
-      COMENTARIOS: true,
+      COMENTARIOS: { where: { eliminado_en: null } },
       REACCIONES: true,
     },
   },
@@ -59,13 +60,18 @@ const postInclude = {
       MULTIMEDIA: true,
       _count: {
         select: {
-          COMENTARIOS: true,
+          COMENTARIOS: { where: { eliminado_en: null } },
           REACCIONES: true,
         },
       },
     },
   },
 } satisfies Prisma.PUBLICACIONESInclude;
+
+interface ReactionContext {
+  counts: Map<string, { me_gusta: number; no_me_gusta: number }>;
+  mine: Map<string, string>;
+}
 
 interface MediaInput {
   tipo: string;
@@ -79,6 +85,7 @@ export class PostsService {
   constructor(
     private readonly prisma: PrismaService,
     private readonly storage: StorageService,
+    private readonly notifications: NotificationsService,
   ) {}
 
   async create(
@@ -140,10 +147,11 @@ export class PostsService {
       );
     }
 
+    let origenAutorId: string | null = null;
     if (dto.publicacion_origen_id) {
       const origen = await this.prisma.pUBLICACIONES.findFirst({
         where: { id: dto.publicacion_origen_id, eliminada_en: null },
-        select: { id: true },
+        select: { id: true, autor_id: true },
       });
 
       if (!origen) {
@@ -151,6 +159,7 @@ export class PostsService {
           "La publicación original no existe o fue eliminada",
         );
       }
+      origenAutorId = origen.autor_id;
     }
 
     const publicacion = await this.prisma.pUBLICACIONES.create({
@@ -174,7 +183,16 @@ export class PostsService {
       include: postInclude,
     });
 
-    return this.mapPost(publicacion);
+    if (origenAutorId && dto.publicacion_origen_id) {
+      await this.notifications.notify({
+        usuarioId: origenAutorId,
+        actorId: user.id,
+        tipo: "compartido",
+        publicacionId: dto.publicacion_origen_id,
+      });
+    }
+
+    return this.mapPost(publicacion, await this.reactionContext([publicacion], user.id));
   }
 
   async findAll(query: QueryPostsDto, user: AuthenticatedUser) {
@@ -212,9 +230,11 @@ export class PostsService {
       }),
     ]);
 
+    const ctx = await this.reactionContext(publicaciones, user.id);
+
     return {
       data: await Promise.all(
-        publicaciones.map((publicacion) => this.mapPost(publicacion)),
+        publicaciones.map((publicacion) => this.mapPost(publicacion, ctx)),
       ),
       meta: {
         pagina,
@@ -240,7 +260,7 @@ export class PostsService {
       throw new NotFoundException("Publicación no encontrada");
     }
 
-    return this.mapPost(publicacion);
+    return this.mapPost(publicacion, await this.reactionContext([publicacion], user.id));
   }
 
   async remove(id: string, user: AuthenticatedUser) {
@@ -326,7 +346,51 @@ export class PostsService {
     return user?.ROLES.nombre;
   }
 
-  private async mapPost(publicacion: any): Promise<any> {
+  private async reactionContext(
+    publicaciones: any[],
+    userId: string,
+  ): Promise<ReactionContext> {
+    const ids = new Set<string>();
+    for (const publicacion of publicaciones) {
+      ids.add(publicacion.id);
+      if (publicacion.PUBLICACIONES?.id) ids.add(publicacion.PUBLICACIONES.id);
+    }
+
+    const counts: ReactionContext["counts"] = new Map();
+    const mine: ReactionContext["mine"] = new Map();
+    if (ids.size === 0) return { counts, mine };
+
+    const [grupos, propias] = await Promise.all([
+      this.prisma.rEACCIONES.groupBy({
+        by: ["publicacion_id", "tipo"],
+        where: { publicacion_id: { in: [...ids] } },
+        _count: { _all: true },
+      }),
+      this.prisma.rEACCIONES.findMany({
+        where: { usuario_id: userId, publicacion_id: { in: [...ids] } },
+        select: { publicacion_id: true, tipo: true },
+      }),
+    ]);
+
+    for (const grupo of grupos) {
+      const actual = counts.get(grupo.publicacion_id) ?? {
+        me_gusta: 0,
+        no_me_gusta: 0,
+      };
+      if (grupo.tipo === "me_gusta" || grupo.tipo === "no_me_gusta") {
+        actual[grupo.tipo] = grupo._count._all;
+      }
+      counts.set(grupo.publicacion_id, actual);
+    }
+
+    for (const reaccion of propias) {
+      mine.set(reaccion.publicacion_id, reaccion.tipo);
+    }
+
+    return { counts, mine };
+  }
+
+  private async mapPost(publicacion: any, ctx?: ReactionContext): Promise<any> {
     const autor = publicacion.USUARIOS_PUBLICACIONES_autor_idToUSUARIOS;
     const origen = publicacion.PUBLICACIONES;
 
@@ -352,10 +416,13 @@ export class PostsService {
         ),
       ),
       reacciones: publicacion._count?.REACCIONES ?? 0,
+      me_gusta: ctx?.counts.get(publicacion.id)?.me_gusta ?? 0,
+      no_me_gusta: ctx?.counts.get(publicacion.id)?.no_me_gusta ?? 0,
+      mi_reaccion: ctx?.mine.get(publicacion.id) ?? null,
       comentarios: publicacion._count?.COMENTARIOS ?? 0,
       publicacion_origen:
         origen && !origen.eliminada_en
-          ? await this.mapPost(origen)
+          ? await this.mapPost(origen, ctx)
           : null,
     };
   }

@@ -4,8 +4,8 @@ import { useState, useEffect } from "react";
 import ChatList from "./components/ChatList";
 import ChatWindow from "./components/ChatWindow";
 import type { Chat } from "./types";
-
-const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8080";
+import Navbar from "@/components/Navbar";
+import { API_URL } from "@/lib/api";
 
 export default function ChatsPage() {
   const [chats, setChats] = useState<Chat[]>([]);
@@ -96,6 +96,24 @@ export default function ChatsPage() {
         });
 
         setChats(chatsMapeados);
+
+        // Abrir el chat indicado en ?chat=<id> (desde un perfil o la lista de amigos)
+        const chatParam = new URLSearchParams(window.location.search).get("chat");
+        if (chatParam && chatsMapeados.some((c) => c.id === chatParam)) {
+          setChatActivoId(chatParam);
+          setVistaMovil("chat");
+          const msgRes = await fetch(`${API_URL}/messages/chat/${chatParam}`, {
+            headers: { Authorization: `Bearer ${token}` },
+          });
+          if (msgRes.ok) {
+            const msgData = await msgRes.json();
+            setChats((prev) =>
+              prev.map((c) =>
+                c.id === chatParam ? { ...c, mensajes: msgData.data || [] } : c,
+              ),
+            );
+          }
+        }
       } catch (err: any) {
         setError(err.message);
       } finally {
@@ -277,42 +295,19 @@ export default function ChatsPage() {
         <a href="/login" className="text-[#1B4D3E] font-bold hover:underline">
           Ir a login
         </a>
+        <a href="/home" className="text-[#1B4D3E] font-bold hover:underline">
+          Volver al inicio
+        </a>
       </div>
     );
   }
 
   return (
     <div className="min-h-screen bg-gray-50 flex flex-col">
-      <header className="bg-white border-b border-gray-200 sticky top-0 z-10">
-        <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
-          <div className="flex items-center gap-4">
-            <button className="text-gray-700 hover:text-gray-900">
-              <svg
-                className="w-6 h-6"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M15 19l-7-7 7-7"
-                />
-              </svg>
-            </button>
-            <h1 className="text-xl font-bold text-gray-800">Mensajes</h1>
-          </div>
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-full bg-[#1B4D3E] flex items-center justify-center text-white font-bold text-sm">
-              AD
-            </div>
-          </div>
-        </div>
-      </header>
+      <Navbar />
 
       <div className="flex-1 max-w-6xl w-full mx-auto px-0 md:px-6 py-0 md:py-6">
-        <div className="bg-white md:rounded-2xl md:shadow-sm h-[calc(100vh-80px)] md:h-[calc(100vh-128px)] overflow-hidden flex">
+        <div className="bg-white md:rounded-2xl md:shadow-sm h-[calc(100vh-117px)] md:h-[calc(100vh-112px)] overflow-hidden flex">
           <div
             className={`w-full md:w-96 lg:w-[420px] shrink-0 border-r border-gray-200 ${
               vistaMovil === "chat" ? "hidden md:block" : "block"

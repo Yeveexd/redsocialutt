@@ -1,18 +1,24 @@
-import { Test, TestingModule } from '@nestjs/testing';
-import { CommentsService } from './comments.service.js';
+import { Test, TestingModule } from "@nestjs/testing";
+import { PrismaService } from "../prisma/prisma.service.js";
+import { NotificationsService } from "../notifications/notifications.service.js";
+import { CommentsService } from "./comments.service.js";
 
-describe('CommentsService', () => {
+describe("CommentsService", () => {
   let service: CommentsService;
 
   beforeEach(async () => {
     const module: TestingModule = await Test.createTestingModule({
-      providers: [CommentsService],
+      providers: [
+        CommentsService,
+        { provide: PrismaService, useValue: {} },
+        { provide: NotificationsService, useValue: {} },
+      ],
     }).compile();
 
     service = module.get<CommentsService>(CommentsService);
   });
 
-  it('should be defined', () => {
+  it("should be defined", () => {
     expect(service).toBeDefined();
   });
 });
