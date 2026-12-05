@@ -44,7 +44,7 @@ export default function RegisterPage() {
     setLoading(true);
 
     try {
-      const res = await fetch("http://localhost:8080/user", {
+      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8080"}/user`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -60,7 +60,7 @@ export default function RegisterPage() {
         throw new Error(data.message || "Error al registrar");
       }
 
-      const loginRes = await fetch("http://localhost:8080/user/login", {
+      const loginRes = await fetch(`${process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8080"}/user/login`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
