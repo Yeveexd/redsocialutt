@@ -1,5 +1,9 @@
 import { Test, TestingModule } from "@nestjs/testing";
-import { UnauthorizedException } from "@nestjs/common";
+import {
+  BadRequestException,
+  ForbiddenException,
+  UnauthorizedException,
+} from "@nestjs/common";
 import { JwtService } from "@nestjs/jwt";
 import { PrismaService } from "../prisma/prisma.service.js";
 import { hashPassword } from "../common/utils/bcrypt/hash.util.js";
@@ -106,6 +110,66 @@ describe("UserService", () => {
       }),
     ).rejects.toBeInstanceOf(UnauthorizedException);
     expect(jwtService.signAsync).not.toHaveBeenCalled();
+  });
+
+  it("explains when the account does not exist", async () => {
+    prisma.uSUARIOS.findUnique.mockResolvedValue(null);
+
+    await expect(
+      service.login({
+        correo_institucional: "missing@utt.edu.mx",
+        password_hash: "StrongPassword123",
+      }),
+    ).rejects.toThrow("No existe una cuenta registrada con este correo");
+  });
+
+  it("explains when the password is wrong", async () => {
+    prisma.uSUARIOS.findUnique.mockResolvedValue({
+      id: "user-id",
+      correo_institucional: "student@utt.edu.mx",
+      password_hash: await hashPassword("DifferentPassword123"),
+      estado: "activo",
+      rol_id: 1,
+      nombre: "Estudiante",
+      apellidos: "UTT",
+    });
+
+    await expect(
+      service.login({
+        correo_institucional: "student@utt.edu.mx",
+        password_hash: "StrongPassword123",
+      }),
+    ).rejects.toThrow("La contraseña es incorrecta");
+  });
+
+  it("rejects a suspended account with the right password", async () => {
+    prisma.uSUARIOS.findUnique.mockResolvedValue({
+      id: "user-id",
+      correo_institucional: "student@utt.edu.mx",
+      password_hash: await hashPassword("StrongPassword123"),
+      estado: "suspendido",
+      rol_id: 1,
+      nombre: "Estudiante",
+      apellidos: "UTT",
+    });
+
+    await expect(
+      service.login({
+        correo_institucional: "student@utt.edu.mx",
+        password_hash: "StrongPassword123",
+      }),
+    ).rejects.toBeInstanceOf(ForbiddenException);
+    expect(jwtService.signAsync).not.toHaveBeenCalled();
+  });
+
+  it("rejects emails outside the institutional domains", async () => {
+    await expect(
+      service.login({
+        correo_institucional: "someone@gmail.com",
+        password_hash: "StrongPassword123",
+      }),
+    ).rejects.toBeInstanceOf(BadRequestException);
+    expect(prisma.uSUARIOS.findUnique).not.toHaveBeenCalled();
   });
 
   it("is defined", () => {

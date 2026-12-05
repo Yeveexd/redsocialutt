@@ -1,10 +1,15 @@
 import "dotenv/config";
 import { ValidationPipe } from "@nestjs/common";
 import { NestFactory } from "@nestjs/core";
+import type { NestExpressApplication } from "@nestjs/platform-express";
 import { AppModule, ObserveInstrument } from "./app.module.js";
+import {
+  LOCAL_UPLOADS_DIR,
+  LOCAL_UPLOADS_PREFIX,
+} from "./storage/storage.services.js";
 
 async function bootstrap() {
-  const app = await NestFactory.create(AppModule, {
+  const app = await NestFactory.create<NestExpressApplication>(AppModule, {
     instrument: ObserveInstrument,
   });
 
@@ -28,6 +33,13 @@ async function bootstrap() {
       transformOptions: { enableImplicitConversion: false },
     }),
   );
+
+  // Archivos subidos cuando no hay S3 configurado (ver StorageService)
+  app.useStaticAssets(LOCAL_UPLOADS_DIR, {
+    prefix: `${LOCAL_UPLOADS_PREFIX}/`,
+    index: false,
+    dotfiles: "deny",
+  });
 
   app.enableShutdownHooks();
 

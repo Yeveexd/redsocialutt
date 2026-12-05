@@ -1,5 +1,6 @@
 import {
   BadRequestException,
+  ForbiddenException,
   Injectable,
   UnauthorizedException,
 } from "@nestjs/common";
@@ -21,16 +22,30 @@ export class UserService {
     }
 
     const email = login.correo_institucional.trim().toLowerCase();
+    if (!/^[^\s@]+@(uttcampus\.edu\.mx|utt\.edu\.mx)$/.test(email)) {
+      throw new BadRequestException(
+        "Solo se permiten correos @uttcampus.edu.mx o @utt.edu.mx",
+      );
+    }
+
     const user = await this.prisma.uSUARIOS.findUnique({
       where: { correo_institucional: email },
     });
 
-    if (
-      !user ||
-      user.estado !== "activo" ||
-      !(await CompareHash(login.password_hash, user.password_hash))
-    ) {
-      throw new UnauthorizedException("Credenciales inválidas");
+    if (!user) {
+      throw new UnauthorizedException(
+        "No existe una cuenta registrada con este correo",
+      );
+    }
+
+    if (!(await CompareHash(login.password_hash, user.password_hash))) {
+      throw new UnauthorizedException("La contraseña es incorrecta");
+    }
+
+    if (user.estado !== "activo") {
+      throw new ForbiddenException(
+        "Tu cuenta está suspendida o desactivada. Contacta a un administrador",
+      );
     }
 
     await this.prisma.uSUARIOS.update({

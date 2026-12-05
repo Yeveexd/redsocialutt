@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import { API_URL, saveSession } from "@/lib/api";
 
 export default function RegisterPage() {
   const router = useRouter();
@@ -44,7 +45,7 @@ export default function RegisterPage() {
     setLoading(true);
 
     try {
-      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8080"}/user`, {
+      const res = await fetch(`${API_URL}/user`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -60,7 +61,7 @@ export default function RegisterPage() {
         throw new Error(data.message || "Error al registrar");
       }
 
-      const loginRes = await fetch(`${process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8080"}/user/login`, {
+      const loginRes = await fetch(`${API_URL}/user/login`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -71,8 +72,7 @@ export default function RegisterPage() {
 
       if (loginRes.ok) {
         const data = await loginRes.json();
-        localStorage.setItem("token", data.access_token);
-        localStorage.setItem("user", JSON.stringify(data.user));
+        saveSession(data.access_token, data.user);
         router.push("/setup-profile");
       } else {
         router.push("/login?registered=true");

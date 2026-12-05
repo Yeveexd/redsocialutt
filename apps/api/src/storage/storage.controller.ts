@@ -20,7 +20,7 @@ export class StorageController {
     if (!permitido) throw new BadRequestException('Solo imágenes o videos')
 
     const key = await this.storage.subir(
-      `pruebas/${Date.now()}-${file.originalname}`,
+      `pruebas/${Date.now()}-${file.originalname.replace(/[^\w.-]/g, '_').slice(-80)}`,
       file.buffer,
       file.mimetype,
     )
