@@ -1,6 +1,7 @@
 import { Test, TestingModule } from "@nestjs/testing";
 import { PrismaService } from "../prisma/prisma.service.js";
 import { StorageService } from "../storage/storage.services.js";
+import { NotificationsService } from "../notifications/notifications.service.js";
 import { PostsService } from "./posts.service.js";
 
 describe("PostsService", () => {
@@ -12,6 +13,7 @@ describe("PostsService", () => {
         PostsService,
         { provide: PrismaService, useValue: {} },
         { provide: StorageService, useValue: {} },
+        { provide: NotificationsService, useValue: {} },
       ],
     }).compile();
 

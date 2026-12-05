@@ -32,9 +32,9 @@ export class SearchService {
     const pagina = query.pagina ?? 1;
     const limite = query.limite ?? 20;
 
-    const perfilBase: Prisma.PERFILESWhereInput = {
-      perfil_privado: false,
-    };
+    // Los perfiles privados también aparecen (para poder enviarles solicitud),
+    // pero no se expone su biografía.
+    const perfilBase: Prisma.PERFILESWhereInput = {};
 
     if (query.carrera_id) {
       perfilBase.carrera_id = query.carrera_id;
@@ -57,12 +57,16 @@ export class SearchService {
       where.OR = [
         { nombre: { contains: q, mode: "insensitive" } },
         { apellidos: { contains: q, mode: "insensitive" } },
+        { correo_institucional: { contains: q, mode: "insensitive" } },
         {
           PERFILES: {
             is: {
               ...perfilBase,
               OR: [
-                { biografia: { contains: q, mode: "insensitive" } },
+                {
+                  perfil_privado: false,
+                  biografia: { contains: q, mode: "insensitive" },
+                },
                 { matricula: { contains: q, mode: "insensitive" } },
                 {
                   CARRERAS: {
@@ -101,8 +105,11 @@ export class SearchService {
             }
           : null,
         cuatrimestre: usuario.PERFILES?.cuatrimestre ?? null,
-        biografia: usuario.PERFILES?.biografia ?? null,
+        biografia: usuario.PERFILES?.perfil_privado
+          ? null
+          : (usuario.PERFILES?.biografia ?? null),
         avatar_url: usuario.PERFILES?.avatar_url ?? null,
+        perfil_privado: usuario.PERFILES?.perfil_privado ?? false,
       })),
       meta: {
         pagina,
