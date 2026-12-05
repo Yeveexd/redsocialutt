@@ -62,7 +62,7 @@ export default function SetupProfilePage() {
   };
 
   const handleSkip = () => {
-    router.push("/profile/me");
+    router.push("/home");
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -147,7 +147,7 @@ export default function SetupProfilePage() {
         }
       }
 
-      router.push("/profile/me");
+      router.push("/home");
     } catch (err: any) {
       setError(err.message);
     } finally {
