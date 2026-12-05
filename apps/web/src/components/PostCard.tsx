@@ -14,7 +14,6 @@ import {
   type Media,
   type Paginated,
   type Post,
-  type ReactionType,
 } from "@/lib/api";
 
 const COMMENTS_PAGE = 10;
@@ -61,8 +60,6 @@ function Icon({ d, filled = false }: { d: string; filled?: boolean }) {
 
 const THUMB_UP =
   "M14 10h4.764a2 2 0 011.789 2.894l-3.5 7A2 2 0 0115.263 21h-4.017c-.163 0-.326-.02-.485-.06L7 20m7-10V5a2 2 0 00-2-2h-.095c-.5 0-.905.405-.905.905 0 .714-.211 1.412-.608 2.006L7 11v9m7-10h-2M7 20H5a2 2 0 01-2-2v-6a2 2 0 012-2h2.5";
-const THUMB_DOWN =
-  "M10 14H5.236a2 2 0 01-1.789-2.894l3.5-7A2 2 0 018.736 3h4.018a2 2 0 01.485.06l3.76.94m-7 10v5a2 2 0 002 2h.096c.5 0 .905-.405.905-.904 0-.715.211-1.413.608-2.008L17 13V4m-7 10h2m5-10h2a2 2 0 012 2v6a2 2 0 01-2 2h-2.5";
 const COMMENT =
   "M7 8h10M7 12h4m1 8l-4-4H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-3l-4 4z";
 const SHARE =
@@ -101,28 +98,28 @@ export default function PostCard({
   const isShare = !!post.publicacion_origen_id;
   const isMine = post.autor.id === currentUserId;
 
-  const react = async (tipo: ReactionType) => {
+  const liked = post.mi_reaccion === "me_gusta";
+
+  const toggleLike = async () => {
     if (reacting) return;
     setReacting(true);
     setActionError("");
 
     // Actualización optimista
     const prev = post;
-    const quitar = post.mi_reaccion === tipo;
-    const next: Post = { ...post, mi_reaccion: quitar ? null : tipo };
-    if (post.mi_reaccion) next[post.mi_reaccion] = Math.max(0, post[post.mi_reaccion] - 1);
-    if (!quitar) next[tipo] = next[tipo] + 1;
-    next.reacciones = next.me_gusta + next.no_me_gusta;
+    const next: Post = {
+      ...post,
+      mi_reaccion: liked ? null : "me_gusta",
+      me_gusta: Math.max(0, post.me_gusta + (liked ? -1 : 1)),
+    };
     onChange?.(next);
 
     try {
-      const res = await apiFetch<{
-        mi_reaccion: ReactionType | null;
-        me_gusta: number;
-        no_me_gusta: number;
-        reacciones: number;
-      }>(`/reactions/${post.id}`, { method: "PUT", json: { tipo } });
-      onChange?.({ ...next, ...res });
+      const res = await apiFetch<{ mi_reaccion: Post["mi_reaccion"]; me_gusta: number }>(
+        `/reactions/${post.id}`,
+        { method: liked ? "DELETE" : "PUT", json: liked ? undefined : { tipo: "me_gusta" } },
+      );
+      onChange?.({ ...next, mi_reaccion: res.mi_reaccion, me_gusta: res.me_gusta });
     } catch (err) {
       onChange?.(prev);
       setActionError(errorMessage(err));
@@ -331,33 +328,21 @@ export default function PostCard({
             </span>
             {post.me_gusta} aullidos
           </span>
-          {post.no_me_gusta > 0 && <span>{post.no_me_gusta} no me gusta</span>}
         </div>
         <button onClick={toggleComments} className="hover:underline">
           {post.comentarios} comentarios
         </button>
       </div>
 
-      <div className="px-2 py-1 border-t border-gray-100 grid grid-cols-4 gap-1">
+      <div className="px-2 py-1 border-t border-gray-100 grid grid-cols-3 gap-1">
         <button
-          onClick={() => react("me_gusta")}
+          onClick={toggleLike}
           disabled={reacting}
-          className={actionBtn(post.mi_reaccion === "me_gusta")}
-          aria-pressed={post.mi_reaccion === "me_gusta"}
+          className={actionBtn(liked)}
+          aria-pressed={liked}
         >
-          <Icon d={THUMB_UP} filled={post.mi_reaccion === "me_gusta"} />
-          <span className="hidden sm:inline">Aullar</span>
-        </button>
-        <button
-          onClick={() => react("no_me_gusta")}
-          disabled={reacting}
-          className={`${actionBtn(false)} ${
-            post.mi_reaccion === "no_me_gusta" ? "!text-red-700 !bg-red-50" : ""
-          }`}
-          aria-pressed={post.mi_reaccion === "no_me_gusta"}
-        >
-          <Icon d={THUMB_DOWN} filled={post.mi_reaccion === "no_me_gusta"} />
-          <span className="hidden sm:inline">No me gusta</span>
+          <Icon d={THUMB_UP} filled={liked} />
+          <span className="hidden sm:inline">{liked ? "¡Aullido dado!" : "Aullar"}</span>
         </button>
         <button onClick={toggleComments} className={actionBtn(showComments)}>
           <Icon d={COMMENT} />

@@ -32,7 +32,7 @@ export interface Media {
   mime_type: string;
 }
 
-export type ReactionType = "me_gusta" | "no_me_gusta";
+export type ReactionType = "me_gusta";
 
 export interface Post {
   id: string;
@@ -43,7 +43,6 @@ export interface Post {
   multimedia: Media[];
   reacciones: number;
   me_gusta: number;
-  no_me_gusta: number;
   mi_reaccion: ReactionType | null;
   comentarios: number;
   publicacion_origen: Post | null;
