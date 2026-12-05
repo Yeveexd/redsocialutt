@@ -1074,25 +1074,7 @@ La documentación debe mantenerse actualizada conforme evolucionen la arquitectu
 
 ## 3. Registro y Gestión de Defectos
 
-### 3.1 Plantilla de Registro
-
-| Campo | Descripción |
-|-------|-------------|
-| **BUG-ID** | Identificador único (ej. BUG-001) |
-| **Título** | Descripción breve del defecto |
-| **Módulo** | Módulo afectado (Auth, Chat, Perfil, etc.) |
-| **Severidad** | Crítica · Alta · Media · Baja |
-| **Prioridad** | Alta / Media / Baja |
-| **Pasos para reproducir** | Numerados y claros |
-| **Comportamiento esperado** | Qué debería pasar |
-| **Comportamiento actual** | Qué está pasando |
-| **Asignado a** | Responsable de la corrección |
-| **Estado** | Abierto · En progreso · Resuelto · Rechazado |
-| **Fecha reporte** | YYYY-MM-DD |
-| **Fecha resolución** | YYYY-MM-DD |
-| **Evidencia** | Captura de pantalla / log / video |
-
-### 3.2 Defectos Registrados
+### 3.1 Defectos Registrados
 
 #### BUG-001 — Mensaje de chat no llega al receptor en tiempo real
 
@@ -1106,7 +1088,7 @@ La documentación debe mantenerse actualizada conforme evolucionen la arquitectu
 | **Actual** | B no recibe nada hasta recargar la página |
 | **Asignado a** | Carlo (Backend WebSockets) |
 | **Estado** | En progreso |
-| **Fecha reporte** | 2026-12-04 |
+| **Fecha reporte** | 2026-11-19 |
 | **Evidencia** | `screenshot_bug001.png` |
 
 #### BUG-002 — Toggle de perfil privado no persiste tras recargar
@@ -1121,7 +1103,7 @@ La documentación debe mantenerse actualizada conforme evolucionen la arquitectu
 | **Actual** | El switch vuelve a "público" |
 | **Asignado a** | Ángel (Frontend) |
 | **Estado** | Abierto |
-| **Fecha reporte** | 2026-12-04 |
+| **Fecha reporte** | 2026-11-20 |
 | **Evidencia** | `video_bug002.mp4` |
 
 #### BUG-003 — Ortografía en mensaje de error de login
@@ -1132,10 +1114,10 @@ La documentación debe mantenerse actualizada conforme evolucionen la arquitectu
 | **Severidad** |  Baja |
 | **Prioridad** | Baja |
 | **Pasos** | 1. Intentar login con correo externo |
-| **Esperado** | "Solo se permiten correos @utt.edu.mx" |
-| **Actual** | "Solo se permiten correoss @utt.edu.mx" |
+| **Esperado** | "Solo se permiten correos @utt.edu.mx y @uttcampus.edu.mx" |
+| **Actual** | "Solo se permiten correos @utt.edu.mx" |
 | **Asignado a** | Joel (Backend) |
-| **Estado** | Resuelto (2026-12-05) |
+| **Estado** | Resuelto (2026-11-25) |
 | **Evidencia** | `fix_commit_abc123.png` |
 
 ---

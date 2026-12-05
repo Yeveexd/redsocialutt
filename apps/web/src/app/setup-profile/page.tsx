@@ -20,10 +20,13 @@ const PALETA_COLORES = [
   "#8338EC",
 ];
 
+const API_URL = "http://localhost:8080";
+
 export default function SetupProfilePage() {
   const router = useRouter();
 
   const [form, setForm] = useState({
+    matricula: "",
     cuatrimestre: "",
     biografia: "",
     perfil_privado: false,
@@ -59,7 +62,7 @@ export default function SetupProfilePage() {
   };
 
   const handleSkip = () => {
-    router.push("/home");
+    router.push("/profile/me");
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -68,11 +71,13 @@ export default function SetupProfilePage() {
     setLoading(true);
 
     try {
-      const token = localStorage.getItem("token");
-      if (!token) {
-        router.push("/home");
+      const userStr = localStorage.getItem("user");
+      if (!userStr) {
+        setError("No hay sesión activa. Inicia sesión primero.");
+        setLoading(false);
         return;
       }
+      const user = JSON.parse(userStr);
 
       let avatarUrl = "";
       if (avatarFile) {
@@ -80,15 +85,14 @@ export default function SetupProfilePage() {
           const formData = new FormData();
           formData.append("file", avatarFile);
 
-          const uploadRes = await fetch("/api/storage/upload", {
+          const uploadRes = await fetch(`${API_URL}/storage/upload`, {
             method: "POST",
-            headers: { Authorization: `Bearer ${token}` },
             body: formData,
           });
 
           if (uploadRes.ok) {
             const uploadData = await uploadRes.json();
-            avatarUrl = uploadData.url;
+            avatarUrl = uploadData.url || uploadData.avatar_url || "";
           } else {
             console.warn("Avatar upload falló, continuando sin imagen");
           }
@@ -97,31 +101,53 @@ export default function SetupProfilePage() {
         }
       }
 
-      const body: any = {};
-      if (form.biografia.trim()) body.biografia = form.biografia.trim();
-      if (form.cuatrimestre) body.cuatrimestre = Number(form.cuatrimestre);
-      body.perfil_privado = form.perfil_privado;
-      body.color_fondo_perfil = form.color_fondo_perfil;
+      const body: any = {
+        usuario_id: user.id,
+        matricula:
+          form.matricula.trim() ||
+          user.correo_institucional?.split("@")[0] ||
+          "sin-matricula",
+        cuatrimestre: form.cuatrimestre ? Number(form.cuatrimestre) : undefined,
+        biografia: form.biografia.trim() || undefined,
+        perfil_privado: form.perfil_privado,
+        color_fondo_perfil: form.color_fondo_perfil,
+      };
+
       if (avatarUrl) body.avatar_url = avatarUrl;
 
-      try {
-        const profileRes = await fetch("/api/profiles", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${token}`,
-          },
-          body: JSON.stringify(body),
-        });
+      const profileRes = await fetch(`${API_URL}/profiles`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(body),
+      });
 
-        if (!profileRes.ok) {
-          console.warn("Perfil no creado aún, pero continuamos al home");
+      if (!profileRes.ok) {
+        const data = await profileRes.json();
+        if (data.message?.includes("ya tiene")) {
+          const updateRes = await fetch(`${API_URL}/profiles/${user.id}`, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              matricula: body.matricula,
+              cuatrimestre: body.cuatrimestre,
+              biografia: body.biografia,
+              perfil_privado: body.perfil_privado,
+              color_fondo_perfil: body.color_fondo_perfil,
+              avatar_url: avatarUrl || undefined,
+            }),
+          });
+
+          if (!updateRes.ok) {
+            throw new Error("No se pudo actualizar el perfil");
+          }
+        } else {
+          throw new Error(data.message || "Error al crear perfil");
         }
-      } catch (err) {
-        console.warn("Error creando perfil:", err);
       }
 
-      router.push("/home");
+      router.push("/profile/me");
     } catch (err: any) {
       setError(err.message);
     } finally {
@@ -241,6 +267,21 @@ export default function SetupProfilePage() {
             <div className="flex-1 space-y-6 min-w-0">
               <div>
                 <label className="block text-sm font-semibold text-gray-700 mb-2">
+                  Matrícula{" "}
+                  <span className="text-gray-400 font-normal">(opcional)</span>
+                </label>
+                <input
+                  type="text"
+                  name="matricula"
+                  value={form.matricula}
+                  onChange={handleChange}
+                  placeholder="Ej. 24330014"
+                  className="w-full border border-gray-300 rounded-lg px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#1B4D3E]"
+                />
+              </div>
+
+              <div>
+                <label className="block text-sm font-semibold text-gray-700 mb-2">
                   Cuatrimestre{" "}
                   <span className="text-gray-400 font-normal">(opcional)</span>
                 </label>
@@ -248,10 +289,10 @@ export default function SetupProfilePage() {
                   name="cuatrimestre"
                   value={form.cuatrimestre}
                   onChange={handleChange}
-                  className="w-full border border-gray-300 rounded-lg px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#1B4D3E]"
+                  className="w-full border border-gray-300 rounded-lg px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#1B4D3E] bg-white"
                 >
                   <option value="">Selecciona tu cuatrimestre</option>
-                  {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((c) => (
+                  {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((c) => (
                     <option key={c} value={c}>
                       {c}° Cuatrimestre
                     </option>
