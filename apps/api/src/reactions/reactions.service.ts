@@ -4,7 +4,7 @@ import { NotificationsService } from "../notifications/notifications.service.js"
 import { PrismaService } from "../prisma/prisma.service.js";
 import { findVisiblePost } from "../common/utils/blocks.util.js";
 
-export const REACTION_TYPES = ["me_gusta", "no_me_gusta"] as const;
+export const REACTION_TYPES = ["me_gusta"] as const;
 export type ReactionType = (typeof REACTION_TYPES)[number];
 
 @Injectable()
@@ -15,37 +15,32 @@ export class ReactionsService {
   ) {}
 
   /**
-   * Reacciona a una publicación. Si ya tenía la misma reacción la quita
-   * (toggle); si tenía la contraria la reemplaza.
+   * Da "me gusta" (aullido) a una publicación. Es idempotente: si ya lo
+   * tenía, no hace nada. Para quitarlo se usa DELETE.
    */
   async react(postId: string, tipo: ReactionType, user: AuthenticatedUser) {
     const publicacion = await this.findVisiblePost(postId, user.id);
+
     const key = {
       usuario_id_publicacion_id: { usuario_id: user.id, publicacion_id: postId },
     };
+    const existente = await this.prisma.rEACCIONES.findUnique({ where: key });
 
-    const actual = await this.prisma.rEACCIONES.findUnique({ where: key });
-
-    let miReaccion: ReactionType | null = tipo;
-    if (actual?.tipo === tipo) {
-      await this.prisma.rEACCIONES.delete({ where: key });
-      miReaccion = null;
-    } else if (actual) {
-      await this.prisma.rEACCIONES.update({ where: key, data: { tipo } });
-    } else {
+    if (!existente) {
       await this.prisma.rEACCIONES.create({
         data: { usuario_id: user.id, publicacion_id: postId, tipo },
       });
-    }
-
-    if (miReaccion) {
       await this.notifications.notify({
         usuarioId: publicacion.autor_id,
         actorId: user.id,
-        tipo: miReaccion,
+        tipo,
         publicacionId: postId,
       });
+    } else if (existente.tipo !== tipo) {
+      await this.prisma.rEACCIONES.update({ where: key, data: { tipo } });
     }
+
+    const miReaccion: ReactionType = tipo;
 
     return { publicacion_id: postId, mi_reaccion: miReaccion, ...(await this.counts(postId)) };
   }
@@ -96,13 +91,8 @@ export class ReactionsService {
       where: { publicacion_id: postId },
       _count: { _all: true },
     });
-    const result = { me_gusta: 0, no_me_gusta: 0 };
-    for (const g of grupos) {
-      if (g.tipo === "me_gusta" || g.tipo === "no_me_gusta") {
-        result[g.tipo] = g._count._all;
-      }
-    }
-    return { ...result, reacciones: result.me_gusta + result.no_me_gusta };
+    const meGusta = grupos.find((g) => g.tipo === "me_gusta")?._count._all ?? 0;
+    return { me_gusta: meGusta, reacciones: meGusta };
   }
 
   private async findVisiblePost(postId: string, userId: string) {

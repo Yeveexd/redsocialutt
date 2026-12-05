@@ -26,7 +26,6 @@ interface Notificacion {
 const NOTIF_TEXT: Record<string, string> = {
   comentario: "comentó tu publicación",
   me_gusta: "le dio aullido a tu publicación",
-  no_me_gusta: "reaccionó con no me gusta a tu publicación",
   compartido: "compartió tu publicación",
   solicitud_amistad: "te envió una solicitud de amistad",
   aviso: "publicó un aviso",

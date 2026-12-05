@@ -8,7 +8,7 @@ import {
   Put,
   UseGuards,
 } from "@nestjs/common";
-import { IsIn } from "class-validator";
+import { IsIn, IsOptional } from "class-validator";
 import { CurrentUser } from "../auth/current-user.decorator.js";
 import { JwtAuthGuard } from "../auth/jwt-auth.guard.js";
 import type { AuthenticatedUser } from "../auth/authenticated-user.js";
@@ -19,8 +19,9 @@ import {
 } from "./reactions.service.js";
 
 export class ReactDto {
+  @IsOptional()
   @IsIn(REACTION_TYPES)
-  tipo: ReactionType;
+  tipo?: ReactionType;
 }
 
 @Controller("reactions")
@@ -28,14 +29,14 @@ export class ReactDto {
 export class ReactionsController {
   constructor(private readonly reactions: ReactionsService) {}
 
-  /** PUT /reactions/:postId { tipo } — reacciona o quita la reacción (toggle) */
+  /** PUT /reactions/:postId — da aullido (me gusta). DELETE lo quita. */
   @Put(":postId")
   react(
     @Param("postId", ParseUUIDPipe) postId: string,
     @Body() dto: ReactDto,
     @CurrentUser() user: AuthenticatedUser,
   ) {
-    return this.reactions.react(postId, dto.tipo, user);
+    return this.reactions.react(postId, dto.tipo ?? "me_gusta", user);
   }
 
   @Delete(":postId")

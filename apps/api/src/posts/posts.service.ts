@@ -69,7 +69,7 @@ const postInclude = {
 } satisfies Prisma.PUBLICACIONESInclude;
 
 interface ReactionContext {
-  counts: Map<string, { me_gusta: number; no_me_gusta: number }>;
+  counts: Map<string, number>;
   mine: Map<string, string>;
 }
 
@@ -373,14 +373,9 @@ export class PostsService {
     ]);
 
     for (const grupo of grupos) {
-      const actual = counts.get(grupo.publicacion_id) ?? {
-        me_gusta: 0,
-        no_me_gusta: 0,
-      };
-      if (grupo.tipo === "me_gusta" || grupo.tipo === "no_me_gusta") {
-        actual[grupo.tipo] = grupo._count._all;
+      if (grupo.tipo === "me_gusta") {
+        counts.set(grupo.publicacion_id, grupo._count._all);
       }
-      counts.set(grupo.publicacion_id, actual);
     }
 
     for (const reaccion of propias) {
@@ -416,8 +411,7 @@ export class PostsService {
         ),
       ),
       reacciones: publicacion._count?.REACCIONES ?? 0,
-      me_gusta: ctx?.counts.get(publicacion.id)?.me_gusta ?? 0,
-      no_me_gusta: ctx?.counts.get(publicacion.id)?.no_me_gusta ?? 0,
+      me_gusta: ctx?.counts.get(publicacion.id) ?? 0,
       mi_reaccion: ctx?.mine.get(publicacion.id) ?? null,
       comentarios: publicacion._count?.COMENTARIOS ?? 0,
       publicacion_origen:
