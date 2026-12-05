@@ -5,7 +5,7 @@ import ChatList from "./components/ChatList";
 import ChatWindow from "./components/ChatWindow";
 import type { Chat } from "./types";
 
-const API_URL = "http://localhost:8080";
+const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8080";
 
 export default function ChatsPage() {
   const [chats, setChats] = useState<Chat[]>([]);

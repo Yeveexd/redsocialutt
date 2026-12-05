@@ -20,7 +20,7 @@ const PALETA_COLORES = [
   "#8338EC",
 ];
 
-const API_URL = "http://localhost:8080";
+const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8080";
 
 export default function SetupProfilePage() {
   const router = useRouter();
@@ -62,7 +62,7 @@ export default function SetupProfilePage() {
   };
 
   const handleSkip = () => {
-    router.push("/profile/me");
+    router.push("/home");
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -147,7 +147,7 @@ export default function SetupProfilePage() {
         }
       }
 
-      router.push("/profile/me");
+      router.push("/home");
     } catch (err: any) {
       setError(err.message);
     } finally {
