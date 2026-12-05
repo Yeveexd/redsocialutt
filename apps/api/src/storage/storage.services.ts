@@ -74,6 +74,12 @@ export class StorageService {
     return `${this.publicBaseUrl}${LOCAL_UPLOADS_PREFIX}/${ruta}`
   }
 
+  /** URL que no caduca: la API la resuelve en GET /storage/file/<key>. */
+  urlPermanente(key: string) {
+    const ruta = key.split('/').map(encodeURIComponent).join('/')
+    return `${this.publicBaseUrl}/storage/file/${ruta}`
+  }
+
   async borrar(key: string) {
     if (this.s3) {
       await this.s3.send(new DeleteObjectCommand({ Bucket: this.bucket, Key: key }))
