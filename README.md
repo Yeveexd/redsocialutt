@@ -1445,20 +1445,6 @@ Red social de la Universidad Tecnológica de Torreón (UTT)
 - Versión del manual: **diciembre de 2026**
 - Capturas reales de la plataforma, tomadas en diciembre de 2026
 
-## Contenido
-
-1. [Requisitos y reglas de la cuenta](#11.1-requisitos-y-reglas-de-la-cuenta)
-2. [Crear una cuenta (registro)](#11.2-crear-una-cuenta-registro)
-3. [Configurar tu perfil por primera vez](#11.3-configurar-tu-perfil-por-primera-vez)
-4. [Iniciar sesión](#11.4-iniciar-sesión)
-5. [Pantalla principal (Inicio)](#11.5-pantalla-principal-inicio)
-6. [Crear una publicación](#11.6-crear-una-publicación)
-7. [Mi perfil](#11.7-mi-perfil)
-8. [Notificaciones](#11.8-notificaciones)
-9. [Mensajes](#11.9-mensajes)
-10. [Cerrar sesión](#11.10-cerrar-sesión)
-11. [Problemas comunes y preguntas frecuentes](#11.11-problemas-comunes-y-preguntas-frecuentes)
-
 ## 11.1. Requisitos y reglas de la cuenta
 
 Antes de registrarte, revisa que cumples con lo siguiente:
