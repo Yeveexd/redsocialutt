@@ -23,6 +23,7 @@ Repositorio del proyecto **RedSocialUTT**, una aplicación web organizada como m
 - [12. Maquetacion y prototipado](#12-maquetaciòn-y-prototipado)
 - [13. Casos de uso](#13-casos-de-uso)
 - [14. Unidad 3 y 4](#14-unidad-3-y-4)
+
 ---
 
 ## 1. Descripción del proyecto
@@ -52,6 +53,7 @@ El repositorio utiliza una estructura monorepo para centralizar el código fuent
 ## 1.1 Unidad 1
 
 ## Problemática
+
 En el entorno universitario actual, existe una notable fragmentación en la comunicación entre estudiantes de diferentes carreras y facultades. Esta falta de interacción interdisciplinaria limita significativamente el desarrollo de habilidades sociales en los alumnos, las cuales son igual o más importantes que el conocimiento técnico para su futuro crecimiento profesional.
 
 Aunado a esto, cuando surge la necesidad de colaborar, tanto alumnos como profesores suelen sentirse inseguros al tener que compartir información de contacto personal con personas ajenas a su círculo cercano. Esta falta de privacidad frena la creación de redes de apoyo puramente académicas.
@@ -61,9 +63,11 @@ Finalmente, los canales de comunicación vigentes resultan ineficientes para la 
 En nuestra institución existe una realidad innegable: ocurren cambios muy repentinos en la agenda académica. Aunado a esto, es evidente el aislamiento social por parte de los estudiantes; un fenómeno que en la carrera de TI se acentúa aún más. Los alumnos de otras disciplinas lo notan, lo cual en ocasiones resulta en motivos de burla. Esta situación se hace todavía más evidente durante los eventos universitarios, a los cuales asiste la mayoría de las carreras, con excepción de TI.
 
 ## Objetivo general
+
 Desarrollar e implementar una plataforma digital integral de comunicación para la comunidad universitaria, diseñada para centralizar la difusión de avisos oficiales en tiempo real y proveer espacios virtuales seguros de colaboración. Este sistema tiene como propósito principal mitigar el aislamiento y la fragmentación social entre facultades con especial énfasis en contrarrestar el rezago de interacción en carreras tecnológicas, fomentando así el trabajo interdisciplinario, el desarrollo de habilidades blandas y la creación de redes de apoyo académico, garantizando en todo momento la privacidad de los datos personales de alumnos y docentes.
 
 ## Objetivos específicos
+
 1. Desarrollar una plataforma digital que permita la comunicación entre estudiantes de diferentes carreras y facultades de la universidad, facilitando la interacción interdisciplinaria.
 2. Implementar un sistema de notificaciones en tiempo real para difundir avisos críticos, cambios de última hora, anuncios administrativos y eventos del campus, reduciendo la desinformación en la comunidad estudiantil.
 3. Diseñar un mecanismo de privacidad que permita a los usuarios compartir información de contacto de manera segura y controlada, fomentando la creación de redes de apoyo académico sin comprometer la seguridad personal.
@@ -71,6 +75,7 @@ Desarrollar e implementar una plataforma digital integral de comunicación para 
 5. Realizar pruebas de usabilidad con al menos 50 estudiantes de diferentes carreras para validar la funcionalidad de la plataforma antes de implementarla.
 
 ## Justificación
+
 El presente proyecto surge de la necesidad imperante de fortalecer el tejido social y la comunicación interna en la Universidad Tecnológica de Torreón (UTT). En la actualidad, el aislamiento interdisciplinario particularmente notable en las carreras del área de TI representa un obstáculo para el desarrollo integral de los alumnos. En el ámbito profesional moderno, las habilidades blandas (soft skills), como la comunicación asertiva, el trabajo en equipo y la creación de redes de contacto (networking), son tan determinantes como el conocimiento técnico. Por lo tanto, proveer una herramienta que rompa las barreras entre facultades es fundamental para formar egresados más competitivos y socialmente integrados.
 
 Además de la integración social, el proyecto se justifica por la necesidad de salvaguardar la privacidad de la comunidad universitaria. Los medios de comunicación actuales, como aplicaciones de mensajería instantánea, obligan a estudiantes y profesores a exponer sus números telefónicos o perfiles personales para asuntos netamente académicos. Esta plataforma elimina dicha vulnerabilidad al ofrecer un canal institucional, seguro y delimitado, donde la colaboración no exige el sacrificio de la privacidad personal.
@@ -78,7 +83,9 @@ Además de la integración social, el proyecto se justifica por la necesidad de 
 Por otro lado, a nivel logístico e institucional, la falta de un canal directo y centralizado genera constantes ineficiencias. La implementación de este sistema de notificaciones en tiempo real beneficiará directamente el aprovechamiento del tiempo en el campus. Permitirá que tanto el cuerpo docente como el estudiantado gestionen mejor sus horarios ante eventualidades, ausencias, cambios de aula o emergencias institucionales, mitigando la desinformación y el rezago de avisos críticos.
 
 ## Alcances y limitaciones
+
 **Cómo alcances de la aplicación, se han fijado lo siguiente:**
+
 1. **Módulo de Autenticación y Control de Acceso:** Sistema de inicio de sesión seguro restringido exclusivamente a la comunidad universitaria mediante validación de correo institucional y contraseña.
 2. **Módulo de Roles y Permisos de Usuario:** Sistema de gestión de roles (usuario estándar y administrador) que define los niveles de acceso dentro de la plataforma, permitiendo a los administradores moderar publicaciones, gestionar reportes de contenido inapropiado y supervisar la actividad en los espacios de colaboración.
 3. **Módulo de Avisos y Difusión Institucional:** Sistema de publicación para avisos críticos, eventos y cambios de agenda con notificaciones inmediatas a los usuarios.
@@ -90,6 +97,7 @@ Por otro lado, a nivel logístico e institucional, la falta de un canal directo 
 9. **Base de datos:** Uso de una base de datos relacional SQL mediante PostgreSQL para gestionar las distintas entidades del proyecto, sus relaciones y el almacenamiento de la información asociada a cada una de ellas. Asimismo, permitirá gestionar las referencias a los archivos multimedia utilizados en la plataforma, como imágenes y vídeos.
 
 **Para las limitaciones:**
+
 1. **Recursos técnicos:** El desarrollo dependerá de la infraestructura tecnológica disponible en la institución y de las limitaciones presupuestales del proyecto académico, lo que podría restringir funcionalidades avanzadas como inteligencia artificial o analítica de datos compleja.
 2. **Cobertura inicial:** La implementación piloto se limitará a un grupo controlado de usuarios, por lo que no estará disponible para toda la población estudiantil de la UTT durante la fase de validación.
 3. **Integración con sistemas existentes:** La plataforma no se integrará inicialmente con otros sistemas institucionales (como plataformas de gestión académica o bibliotecas digitales), funcionando como un sistema independiente.
@@ -97,7 +105,9 @@ Por otro lado, a nivel logístico e institucional, la falta de un canal directo 
 5. **Moderación de contenido:** Debido a las limitaciones de tiempo, personal y recursos del proyecto, no se implementará un sistema automatizado de moderación de contenido (basado en IA o filtros avanzados). El control de publicaciones dependerá de un sistema básico de reportes por parte de los usuarios y revisión manual por administradores, así como del reglamento de uso aceptado al registrarse, sin garantizar cobertura total contra contenido inapropiado.
 
 ## Requisitos funcionales y no funcionales
+
 **Requisitos funcionales:**
+
 1. **Autenticación:** El sistema debe permitir el registro e inicio de sesión de usuarios utilizando su correo institucional asignando roles específicos (estudiante, docente, administrador).
 2. **Privacidad:** El sistema debe permitir a los usuarios configurar qué información académica es pública en su perfil, ocultando por defecto datos de contacto (teléfono y correo personal).
 3. **Gestión de avisos:** Los docentes y administradores deben poder publicar avisos institucionales (cambios de horario, ausencias, eventos) clasificándolos por grado, carrera o alcance general.
@@ -111,6 +121,7 @@ Por otro lado, a nivel logístico e institucional, la falta de un canal directo 
 11. **Bloquear:** El sistema permitirá bloquear a otros usuarios, lo que automáticamente evitará mostrar el contenido del usuario bloqueado al que lo bloqueo.
 
 **Requisitos no funcionales:**
+
 1. **Usabilidad:** La interfaz debe de ser intuitiva para que el usuario nuevo pueda publicar o leer un aviso en un máximo de 3 clicks tras iniciar sesión.
 2. **Desempeño:** Las notificaciones de avisos urgentes deben distribuirse mediante tecnologías de websockets, reflejándose en las pantallas de los usuarios activos en menos de 3 segundos.
 3. **Arquitectura de datos:** La persistencia de datos debe gestionarse mediante una base de datos relacional (postgresql) para garantizar la integridad referencial entre usuarios, carreras y publicaciones.
@@ -121,18 +132,19 @@ Por otro lado, a nivel logístico e institucional, la falta de un canal directo 
 8. **Escalabilidad:** La plataforma deberá albergar 60 usuarios activos simultáneamente sin ralentizar el rendimiento de la plataforma.
 
 ## Tabla de riesgos
-| ID | RIESGO | CONSECUENCIA | VALOR | SOLUCIÓN | R |
-|---|---|---|---|---|---|
-| R1 | Tiempo de entrega fijo | Entregar un proyecto incompleto o que no cumpla con lo establecido | Crítico | Es un riesgo a aceptar | Aceptar |
-| R2 | Difusion de informacion sensible | Usuarios tienen acceso a información de otros usuarios sin su consentimiento | Medio | Cada usuario tendrá la capacidad de elegir qué información mostrar | Evitar |
-| R3 | Falta de organización | No cumplir con objetivos específicos o tiempos de entrega | Crítico | Reuniones para revisión de progreso | Evitar |
-| R4 | Falta de respaldo durante el desarrollo | Pérdida del progreso | Alto | Buena práctica y uso de git | Evitar |
-| R5 | Falta de familiaridad con el stack tecnológico | Pérdida de tiempo excesiva en aprender las herramientas | Medio | Organizar la información aprendida en vez de leer sin rumbo | Mitigar |
-| R6 | Contenido indebido | Difusión de material multimedia inapropiado | Medio | Gestión por parte de usuarios administrativos en la plataforma | Mitigar |
-| R7 | Alcance desmedido | No planificar bien y desviarse del desarrollo planeado | Alto | Definir un mvp estricto, priorizando módulos | Evitar |
-| R8 | Inconsistencia relacional en la base de datos | Errores severos al cruzar información de usuarios, avisos y facultades, obligando a reescribir el backend a mitad del cuatrimestre. | Bajo | Diseñar y validar minuciosamente el diagrama entidad-relación de postgresql antes de programar los modelos o controladores. | Mitigar |
-| R9 | Costos de alojamiento e infraestructura | Imposibilidad de presentar el proyecto en vivo por falta de presupuesto para pagar servidores o la base de datos. | Medio | Aprovechar exclusivamente capas gratuitas: desplegar el frontend de next.js en vercel, usar servicios como supabase para alojar postgresql sin costo. | Transferir |
-| R10 | Baja participación en la validación | No alcanzar la meta de 50 estudiantes utilizando la plataforma, debilitando la fase de pruebas del proyecto. | Bajo | Realizar pruebas por fases controladas, comenzando directamente con los compañeros de semestre, y utilizar conexiones personales en otras carreras para asegurar el número mínimo. | Mitigar |
+
+| ID  | RIESGO                                         | CONSECUENCIA                                                                                                                        | VALOR   | SOLUCIÓN                                                                                                                                                                           | R          |
+| --- | ---------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- |
+| R1  | Tiempo de entrega fijo                         | Entregar un proyecto incompleto o que no cumpla con lo establecido                                                                  | Crítico | Es un riesgo a aceptar                                                                                                                                                             | Aceptar    |
+| R2  | Difusion de informacion sensible               | Usuarios tienen acceso a información de otros usuarios sin su consentimiento                                                        | Medio   | Cada usuario tendrá la capacidad de elegir qué información mostrar                                                                                                                 | Evitar     |
+| R3  | Falta de organización                          | No cumplir con objetivos específicos o tiempos de entrega                                                                           | Crítico | Reuniones para revisión de progreso                                                                                                                                                | Evitar     |
+| R4  | Falta de respaldo durante el desarrollo        | Pérdida del progreso                                                                                                                | Alto    | Buena práctica y uso de git                                                                                                                                                        | Evitar     |
+| R5  | Falta de familiaridad con el stack tecnológico | Pérdida de tiempo excesiva en aprender las herramientas                                                                             | Medio   | Organizar la información aprendida en vez de leer sin rumbo                                                                                                                        | Mitigar    |
+| R6  | Contenido indebido                             | Difusión de material multimedia inapropiado                                                                                         | Medio   | Gestión por parte de usuarios administrativos en la plataforma                                                                                                                     | Mitigar    |
+| R7  | Alcance desmedido                              | No planificar bien y desviarse del desarrollo planeado                                                                              | Alto    | Definir un mvp estricto, priorizando módulos                                                                                                                                       | Evitar     |
+| R8  | Inconsistencia relacional en la base de datos  | Errores severos al cruzar información de usuarios, avisos y facultades, obligando a reescribir el backend a mitad del cuatrimestre. | Bajo    | Diseñar y validar minuciosamente el diagrama entidad-relación de postgresql antes de programar los modelos o controladores.                                                        | Mitigar    |
+| R9  | Costos de alojamiento e infraestructura        | Imposibilidad de presentar el proyecto en vivo por falta de presupuesto para pagar servidores o la base de datos.                   | Medio   | Aprovechar exclusivamente capas gratuitas: desplegar el frontend de next.js en vercel, usar servicios como supabase para alojar postgresql sin costo.                              | Transferir |
+| R10 | Baja participación en la validación            | No alcanzar la meta de 50 estudiantes utilizando la plataforma, debilitando la fase de pruebas del proyecto.                        | Bajo    | Realizar pruebas por fases controladas, comenzando directamente con los compañeros de semestre, y utilizar conexiones personales en otras carreras para asegurar el número mínimo. | Mitigar    |
 
 ## Justificación de la metodología de trabajo, Roles de equipo, tecnologías y herramientas
 
@@ -140,12 +152,14 @@ Por otro lado, a nivel logístico e institucional, la falta de un canal directo 
 Permite desarrollar el proyecto en iteraciones cortas (Sprints), facilitando la adaptación a cambios, la entrega continua de funcionalidades y la mejora constante del producto. Es una metodología ideal para proyectos ágiles como una red social.
 
 **Roles y tareas de equipo:**
+
 1. **Santiago Torres Yeverino:** Desarrollo Frontend. Responsable de los módulos de Foros de Interacción Académica, Sistema de Publicación de Avisos y Búsqueda y Home.
 2. **Ángel Domínguez López:** Desarrollo Frontend. Responsable de los módulos de Chats Privados y Perfil, así como de la experiencia de usuario en la navegación principal de la plataforma.
 3. **Joel Javier Cabrales González:** Desarrollo Backend. Responsable de la autenticación de usuarios, validación de credenciales y asignación de roles, así como del diseño de middlewares para la seguridad y control de acceso de la plataforma. Encargado también de los módulos de Notificaciones, Avisos e Interacciones y Home, garantizando que la información crítica llegue en tiempo real a los usuarios correspondientes.
 4. **Carlo Dávila Prado:** Desarrollo Backend y Base de Datos. Responsable del diseño e implementación de la base de datos relacional, definiendo las entidades, relaciones y estructuras necesarias para el almacenamiento de información y contenido multimedia. Encargado también de los módulos de Chats Privados, Interacción de Usuarios, Motor de Búsqueda.
 
 **Plan de contingencia**
+
 1. Si un integrante no puede avanzar en su módulo por carga académica o imprevistos, el equipo reasignará temporalmente sus tareas más críticas entre los demás miembros, priorizando siempre los módulos del MVP.
 2. Todo el código se mantendrá en ramas independientes por integrante dentro del repositorio de GitHub, con documentación mínima por función, de modo que cualquier miembro pueda retomar el trabajo de otro sin depender de una sola persona (mitiga R4).
 3. Se realizarán reuniones de seguimiento semanales (vía Discord) para detectar retrasos de forma temprana y ajustar el alcance del sprint en curso antes de que el atraso se vuelva crítico (mitiga R3).
@@ -154,32 +168,40 @@ Permite desarrollar el proyecto en iteraciones cortas (Sprints), facilitando la 
 **Tecnologías:**
 
 **Frontend: React-NextJS-TailwindCSS**
+
 1. **React:** Es una biblioteca para el diseño moderno de plataformas web con componentes reutilizables.
 2. **NextJS:** Framework que ofrece SSR para mejorar el posicionamiento del SEO, routing fácil y optimización automática, todo esto para que el servidor procese lo más pesado y sea más rápido.
 3. **TailwindCSS:** CSS utilitario que acelera el desarrollo y mantiene consistencia en el diseño, entre páginas, para tener una paleta de colores amigable al usuario.
 
 **Backend: NestJS-PrismaORM**
+
 1. **NestJS:** Es un framework estructurado con TypeScript, escalable y con arquitectura modular, ya que al ser una plataforma medianamente grande, necesitamos una buena base en donde empezar y terminar.
 2. **PrismaORM:** ORM moderno con tipado automático, migraciones fáciles y query builder intuitivo, nos sirve para hacer menos código SQL, una mayor rapidez y un mantenimiento sencillo, perfecto para el contexto de una red social, donde todo está relacionado y sobre todo hay varios módulos con bastante código.
 
 **DB: PostgreSQL-S3 storage**
+
 1. **PostgreSQL:** Es una base de datos relacional (SQL) robusta, gratuita y con mucha facilidad para hacer hacer las relaciones.
 2. **S3 storage:** Almacenamiento escalable y económico para archivos multimedia, en la red social se podrán subir imágenes, video cortos y publicaciones de texto, el S3 storage nos dará una facilidad para a la hora de guardar dichos archivos.
 
 **Administrador de tareas: Notion**
+
 1. Es un software gratuito, flexible que permite organizar roles e incluso tareas de una manera fácil e intuitiva.
 
 **Reuniones: Discord**
+
 1. Es un software gratuito de igual manera, permite llamadas para las reuniones que hagamos y crear servidores con canales organizados por temas variados.
 
 **Control de versiones:**
+
 1. **Git:** Es un software de versionamiento local, un estándar en la industria del desarrollo de software y que facilita el trabajo que tiene varias versiones.
 2. **Github:** Plataforma web que facilita el desarrollo de software en equipo, tiene herramientas para hacer branching y que cada miembro pueda trabajar en ciertos módulos diferente al mismo tiempo, evitando errores en una rama principal y testeando componentes antes de usarlos en la principal.
 
 **Maquetación:**
+
 1. **Figma:** Software de diseño y prototipado que permite crear y maquetar interfaces de manera sencilla y flexible. Ofrece diversos recursos y herramientas nativas, además de una amplia variedad de componentes y recursos creados y compartidos por su comunidad.
 
 **Herramientas de Trabajo:**
+
 1. **Visual Studio Code y Antigravity:** Entornos de desarrollo versátiles que proporcionan las herramientas necesarias para la programación y gestión del código del proyecto. Permiten ampliar sus funcionalidades mediante extensiones y herramientas adicionales, facilitando el desarrollo con tecnologías como React y TypeScript. Antigravity también incorpora herramientas de desarrollo asistidas por inteligencia artificial.
 2. **Supabase:** Plataforma que se utilizará para la implementación y gestión de la base de datos mediante PostgreSQL. Además, proporciona herramientas complementarias para la gestión del proyecto, como almacenamiento de archivos y APIs. Su plan gratuito ofrece recursos suficientes para las etapas iniciales de desarrollo y pruebas, incluyendo actualmente 500 MB de base de datos y 1 GB de almacenamiento de archivos.
 3. **Vercel:** Plataforma de cloud hosting diseñada para que los desarrolladores puedan alojar, gestionar y publicar aplicaciones web.
@@ -188,51 +210,57 @@ Permite desarrollar el proyecto en iteraciones cortas (Sprints), facilitando la 
 **Arquitectura:** Monorepo o arquitectura hexagonal, con modelo MVC.
 
 ## Separación del proyecto en tareas
-| ID | TAREA TÉCNICA | ESFUERZO | DEPENDENCIAS | CRITERIO DE TERMINADO (DoD) |
-|---|---|---|---|---|
-| BD-01 | Modelado y aplicación de las migraciones DDL enfocadas en las entidades principales | 5 SP | Ninguna | Tablas creadas en PostgreSQL con claves primarias UUID/Serial, llaves foráneas, índices de búsqueda y restricciones de integridad ejecutadas sin errores. |
-| BD-02 | Configuración de Prisma ORM y cliente de conexión a la base de datos | 3 SP | BD-01 | Esquema de Prisma sincronizado con la base de datos y cliente exportado como Singleton para el backend. |
-| BD-03 | Integración del servicio de almacenamiento S3/Supabase Storage para archivos multimedia | 5 SP | BD-01 | Bucket configurado para carga de imágenes y videos cortos con retorno de URLs públicas accesibles. |
-| AUTH-01 | Configuración del flujo OpenID Connect / OAuth 2.0 con Microsoft Entra ID para permitir únicamente accesos corporativos. | 8 SP | BD-02 | El cliente redirige al login de Microsoft, y el backend valida correctamente el token JWT asegurando que pertenezca estrictamente al dominio @utt.edu.mx . |
-| AUTH-02 | Implementación de filtros y middlewares en NestJS para denegar el registro de correos externos o ajenos a la universidad. | 5 SP | AUTH-01 | Cualquier intento de autenticación con un correo externo es rechazado automáticamente por el servidor con código de acceso no autorizado. |
-| ROL-01 | Desarrollo de middlewares para control de acceso basado en roles (RBAC) | 5 SP | AUTH-01 | Middlewares protegiendo rutas según roles de estudiante, docente y administrador. |
-| ROL-02 | Panel de administración para gestión de usuarios y moderación de permisos | 8 SP | ROL-01 | Interfaz administrativa funcional para asignar roles, deshabilitar cuentas o promover usuarios. |
-| ROL-03 | Sistema de reporte de contenidos indebidos y revisión manual | 5 SP | ROL-02 | Flujo completo de reporte por usuarios y panel para aprobación o eliminación por administradores. |
-| HOME-01 | Diseño y maqueta responsiva de la pantalla principal (Home) | 5 SP | Ninguna | Vista principal implementada en Next.js/Tailwind con paleta verde institucional y componentes base. |
-| HOME-02 | Integración del feed de publicaciones recientes y notificaciones rápidas en la Home | 5 SP | HOME-01, POST-01 | Carga dinámica de publicaciones e historial de avisos integrada correctamente con el backend. |
-| AVIS-01 | Módulo de publicación de avisos institucionales urgentes con WebSockets | 8 SP | ROL-01, BD-02 | Difusión de avisos críticos reflejada en tiempo real (<3 seg) en pantallas de usuarios activos. |
-| POST-01 | Endpoints y lógica de negocio para creación, lectura y eliminación de publicaciones | 8 SP | BD-02, BD-03 | CRUD de posts funcional aceptando texto, imágenes y video con persistencia en PostgreSQL. |
-| POST-02 | Componentes frontend para creación de publicaciones con soporte multimedia | 5 SP | POST-01 | Formulario e interfaz gráfica con vista previa de archivos multimedia antes de publicar. |
-| POST-03 | Módulo de comentarios e interacciones (reacciones) en publicaciones | 5 SP | POST-01 | Sección de comentarios en hilo y contador de reacciones actualizado dinámicamente. |
-| POST-04 | Creación y gestión de espacios de trabajo y foros de interacción académica | 8 SP | POST-01 | Foros cerrados por asignatura o carrera donde los miembros pueden interactuar colaborativamente. |
-| PERF-01 | Diseño y configuración del perfil del estudiante con gestión de privacidad | 5 SP | AUTH-01 | Vista de perfil editable con toggle para cambiar visibilidad entre público y privado. |
-| PERF-02 | Sistema de solicitudes de amistad y gestión de contactos | 5 SP | PERF-01 | Envío, aceptación y rechazo de solicitudes de amistad funcional con actualización de lista. |
-| PERF-03 | Lógica de bloqueo de usuarios e invisibilidad de contenidos | 3 SP | PERF-01 | Acción de bloqueo que oculta mutuamente perfiles, mensajes y publicaciones entre usuarios. |
-| CHAT-01 | Implementación del servidor de WebSockets para salas de chat privadas | 8 SP | AUTH-01, BD-02 | Servidor Socket.io gestionando conexiones seguras y persistencia de mensajes. |
-| CHAT-02 | Interfaz frontend para salas de chat individual y envío de adjuntos | 5 SP | CHAT-01, BD-03 | UI de chat en tiempo real con soporte para intercambio de mensajes y multimedia. |
-| CHAT-03 | Creación y administración de canales de chat grupales | 5 SP | CHAT-01 | Creación de chats grupales con asignación de roles de administrador y miembros. |
-| BUSQ-01 | Motor de búsqueda de directorio académico y perfiles públicos | 5 SP | BD-01, PERF-01 | Consultas optimizadas para buscar usuarios por nombre, carrera o habilidades sin revelar datos privados. |
-| BUSQ-02 | Buscador global de publicaciones, grupos y comunidades públicas | 5 SP | BUSQ-01, POST-01 | Filtros de búsqueda funcionales para localizar grupos públicos y contenidos en la plataforma. |
+
+| ID      | TAREA TÉCNICA                                                                                                             | ESFUERZO | DEPENDENCIAS     | CRITERIO DE TERMINADO (DoD)                                                                                                                                |
+| ------- | ------------------------------------------------------------------------------------------------------------------------- | -------- | ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| BD-01   | Modelado y aplicación de las migraciones DDL enfocadas en las entidades principales                                       | 5 SP     | Ninguna          | Tablas creadas en PostgreSQL con claves primarias UUID/Serial, llaves foráneas, índices de búsqueda y restricciones de integridad ejecutadas sin errores.  |
+| BD-02   | Configuración de Prisma ORM y cliente de conexión a la base de datos                                                      | 3 SP     | BD-01            | Esquema de Prisma sincronizado con la base de datos y cliente exportado como Singleton para el backend.                                                    |
+| BD-03   | Integración del servicio de almacenamiento S3/Supabase Storage para archivos multimedia                                   | 5 SP     | BD-01            | Bucket configurado para carga de imágenes y videos cortos con retorno de URLs públicas accesibles.                                                         |
+| AUTH-01 | Configuración del flujo OpenID Connect / OAuth 2.0 con Microsoft Entra ID para permitir únicamente accesos corporativos.  | 8 SP     | BD-02            | El cliente redirige al login de Microsoft, y el backend valida correctamente el token JWT asegurando que pertenezca estrictamente al dominio @utt.edu.mx . |
+| AUTH-02 | Implementación de filtros y middlewares en NestJS para denegar el registro de correos externos o ajenos a la universidad. | 5 SP     | AUTH-01          | Cualquier intento de autenticación con un correo externo es rechazado automáticamente por el servidor con código de acceso no autorizado.                  |
+| ROL-01  | Desarrollo de middlewares para control de acceso basado en roles (RBAC)                                                   | 5 SP     | AUTH-01          | Middlewares protegiendo rutas según roles de estudiante, docente y administrador.                                                                          |
+| ROL-02  | Panel de administración para gestión de usuarios y moderación de permisos                                                 | 8 SP     | ROL-01           | Interfaz administrativa funcional para asignar roles, deshabilitar cuentas o promover usuarios.                                                            |
+| ROL-03  | Sistema de reporte de contenidos indebidos y revisión manual                                                              | 5 SP     | ROL-02           | Flujo completo de reporte por usuarios y panel para aprobación o eliminación por administradores.                                                          |
+| HOME-01 | Diseño y maqueta responsiva de la pantalla principal (Home)                                                               | 5 SP     | Ninguna          | Vista principal implementada en Next.js/Tailwind con paleta verde institucional y componentes base.                                                        |
+| HOME-02 | Integración del feed de publicaciones recientes y notificaciones rápidas en la Home                                       | 5 SP     | HOME-01, POST-01 | Carga dinámica de publicaciones e historial de avisos integrada correctamente con el backend.                                                              |
+| AVIS-01 | Módulo de publicación de avisos institucionales urgentes con WebSockets                                                   | 8 SP     | ROL-01, BD-02    | Difusión de avisos críticos reflejada en tiempo real (<3 seg) en pantallas de usuarios activos.                                                            |
+| POST-01 | Endpoints y lógica de negocio para creación, lectura y eliminación de publicaciones                                       | 8 SP     | BD-02, BD-03     | CRUD de posts funcional aceptando texto, imágenes y video con persistencia en PostgreSQL.                                                                  |
+| POST-02 | Componentes frontend para creación de publicaciones con soporte multimedia                                                | 5 SP     | POST-01          | Formulario e interfaz gráfica con vista previa de archivos multimedia antes de publicar.                                                                   |
+| POST-03 | Módulo de comentarios e interacciones (reacciones) en publicaciones                                                       | 5 SP     | POST-01          | Sección de comentarios en hilo y contador de reacciones actualizado dinámicamente.                                                                         |
+| POST-04 | Creación y gestión de espacios de trabajo y foros de interacción académica                                                | 8 SP     | POST-01          | Foros cerrados por asignatura o carrera donde los miembros pueden interactuar colaborativamente.                                                           |
+| PERF-01 | Diseño y configuración del perfil del estudiante con gestión de privacidad                                                | 5 SP     | AUTH-01          | Vista de perfil editable con toggle para cambiar visibilidad entre público y privado.                                                                      |
+| PERF-02 | Sistema de solicitudes de amistad y gestión de contactos                                                                  | 5 SP     | PERF-01          | Envío, aceptación y rechazo de solicitudes de amistad funcional con actualización de lista.                                                                |
+| PERF-03 | Lógica de bloqueo de usuarios e invisibilidad de contenidos                                                               | 3 SP     | PERF-01          | Acción de bloqueo que oculta mutuamente perfiles, mensajes y publicaciones entre usuarios.                                                                 |
+| CHAT-01 | Implementación del servidor de WebSockets para salas de chat privadas                                                     | 8 SP     | AUTH-01, BD-02   | Servidor Socket.io gestionando conexiones seguras y persistencia de mensajes.                                                                              |
+| CHAT-02 | Interfaz frontend para salas de chat individual y envío de adjuntos                                                       | 5 SP     | CHAT-01, BD-03   | UI de chat en tiempo real con soporte para intercambio de mensajes y multimedia.                                                                           |
+| CHAT-03 | Creación y administración de canales de chat grupales                                                                     | 5 SP     | CHAT-01          | Creación de chats grupales con asignación de roles de administrador y miembros.                                                                            |
+| BUSQ-01 | Motor de búsqueda de directorio académico y perfiles públicos                                                             | 5 SP     | BD-01, PERF-01   | Consultas optimizadas para buscar usuarios por nombre, carrera o habilidades sin revelar datos privados.                                                   |
+| BUSQ-02 | Buscador global de publicaciones, grupos y comunidades públicas                                                           | 5 SP     | BUSQ-01, POST-01 | Filtros de búsqueda funcionales para localizar grupos públicos y contenidos en la plataforma.                                                              |
 
 ## Cronograma del Proyecto "coyotegram"
 
 **Fase 1: Infraestructura, Base de Datos y Autenticación (Semana 1 y 2: 5 al 16 de octubre)**
+
 1. **Backend (Javier y Carlo):** Modelado DDL (BD-01), configuración de Prisma (BD-02) y configuración de Supabase/S3 (BD-03). Integración del flujo OpenID Connect con Microsoft Entra ID (AUTH-01 actualizada) y middlewares de validación @utt.edu.mx (AUTH-02 actualizada).
 2. **Frontend (Santiago y Ángel):** Inicialización del proyecto en Next.js, configuración de Tailwind con la paleta verde institucional y maquetación de la pantalla Home (HOME-01).
 
 **Fase 2: Roles de Usuario y Core de Publicaciones (Semana 3 y 4: 17 al 30 de octubre)**
+
 1. **Backend:** Desarrollo de middlewares para Control de Acceso Basado en Roles (ROL-01) y creación de endpoints/lógica para publicaciones (POST-01).
 2. **Frontend:** Interfaz administrativa de roles (ROL-02) e integración del feed de publicaciones recientes en el Home (HOME-02). Componentes para la creación de publicaciones multimedia (POST-02).
 
 **Fase 3: Interacciones, Perfiles y Buscador (Semana 5 y 6: 31 de octubre al 13 de noviembre)**
+
 1. **Backend / Frontend:** Módulo de comentarios e interacciones (POST-03) y creación de foros cerrados por asignatura (POST-04). Diseño y configuración del perfil del estudiante con gestión de privacidad (PERF-01).
 2. **Backend / Frontend:** Sistema de solicitudes de amistad (PERF-02), lógica de bloqueo (PERF-03) e implementación del motor de búsqueda académico (BUSQ-01) y global (BUSQ-02).
 
 **Fase 4: Tiempo Real y Chats Privados (Semana 7 y 8: 14 al 27 de noviembre)**
+
 1. **Backend:** Implementación del servidor de WebSockets para salas de chat privadas (CHAT-01) y difusión de avisos críticos institucionales (AVIS-01). Creación de canales grupales (CHAT-03).
 2. **Frontend:** UI del chat en tiempo real con soporte multimedia (CHAT-02) y reflejo de alertas en la pantalla en menos de 3 segundos (AVIS-01). Sistema de reporte de contenidos indebidos (ROL-03).
 
 **Fase 5: Pruebas, Despliegue y Cierre (Semana 9 y 10: 28 de noviembre al 5 de diciembre)**
+
 1. **Todo el equipo:** Pruebas integrales de flujo completo (Login > Publicar > Chat). Corrección de bugs encontrados.
 2. **Todo el equipo:** Despliegue del Frontend (ej. Vercel) y Backend/BD. Preparación de la presentación final y entrega formal del proyecto para la materia.
 
@@ -278,6 +306,7 @@ Al seleccionar el ícono de mensajería, el usuario será redirigido a una panta
 Asimismo, el usuario tendrá la posibilidad de crear chats grupales exclusivamente con sus amigos (es decir, usuarios a los que siga). Estos grupos no tendrán un límite de participantes y serán completamente inaccesibles para cualquier persona que no forme parte de la red de amigos de alguno de los administradores del grupo.
 
 El acceso a las notificaciones estará disponible en la pantalla principal (Home) o dentro del apartado de chats, representado por un ícono de campana en la esquina superior. Las notificaciones se dividen en dos categorías principales:
+
 1. **Avisos oficiales:** Provendrán de un canal institucional de la universidad, al cual todos los estudiantes tendrán acceso. Este canal estará dedicado en su totalidad a la difusión de avisos y será unidireccional, permitiendo el envío de mensajes únicamente al personal autorizado.
 2. **Interacciones sociales:** Se presentarán como tarjetas (cards) ordenadas de manera descendente (de la más reciente a la más antigua). Estas notificarán al usuario sobre interacciones con su contenido, tales como nuevos comentarios, publicaciones compartidas, "Me gusta" o "No me gusta".
 
@@ -286,6 +315,7 @@ Se accederá a través del ícono de lupa. Esta herramienta permitirá al usuari
 Esta pantalla mostrará el perfil detallado del usuario, abarcando su información básica: nombre, matrícula, carrera, biografía y fotografía de perfil. En la sección inferior, se desplegarán las publicaciones y videos que el usuario haya subido; en caso de no contar con contenido, se mostrará el mensaje "No hay publicaciones aún". Asimismo, se incluirá un apartado para visualizar todo el contenido al que el usuario le ha dado "Me gusta".
 
 Dentro de la gestión del perfil, el usuario tendrá a su disposición opciones para:
+
 1. Editar su información general.
 2. Modificar la privacidad de su cuenta (perfil público o privado).
 3. Personalizar la interfaz, incluyendo el cambio de fotografía y el color de fondo del perfil.
@@ -296,6 +326,7 @@ El usuario podrá visitar los perfiles de otros miembros de la plataforma (los c
 
 **Flujo de usuario administrador:**
 Los perfiles de administrador estarán configurados de manera predeterminada en la base de datos (mediante seeders), por lo que el flujo de registro e inicio de sesión de la plataforma se mantendrá inalterado. No obstante, estas cuentas contarán con permisos exclusivos de moderación que los usuarios regulares no poseen. Sus facultades principales incluyen:
+
 1. **Veto de cuentas:** Capacidad para suspender o expulsar definitivamente a usuarios de la plataforma.
 2. **Gestión de contenido:** Eliminación de publicaciones o material inapropiado, con la facultad de actuar de manera proactiva (sin necesidad de un reporte previo) o en respuesta a las alertas de la comunidad.
 3. **Moderación de conversaciones:** Atención y seguimiento a los reportes emitidos por los usuarios sobre canales públicos. Tras evaluar la situación, el administrador tendrá la autoridad para determinar la sanción correspondiente, la cual puede ir desde el cierre definitivo del grupo hasta el veto del usuario infractor.
@@ -706,253 +737,256 @@ Para mantener un historial de versiones seguro y confiable:
 
 ## 9. Diccionario de datos
 
-| Marca | Significado |
-|---|---|
-| PK | Llave primaria |
-| FK | Llave foránea (referencia a otra tabla) |
-| UK | Valor único |
-| NOT NULL | Campo obligatorio |
-| NULL | Campo opcional |
+| Marca    | Significado                             |
+| -------- | --------------------------------------- |
+| PK       | Llave primaria                          |
+| FK       | Llave foránea (referencia a otra tabla) |
+| UK       | Valor único                             |
+| NOT NULL | Campo obligatorio                       |
+| NULL     | Campo opcional                          |
 
 ### 1. Roles
 
-| Tipo de dato | Restricciones | Nombre del campo | Descripción |
-|---|---|---|---|
-| SERIAL | PK | `id` | Identificador del rol. |
-| VARCHAR(20) | UK, NOT NULL | `nombre` | Nombre del rol: usuario común o administrador. |
+| Tipo de dato | Restricciones | Nombre del campo | Descripción                                    |
+| ------------ | ------------- | ---------------- | ---------------------------------------------- |
+| SERIAL       | PK            | `id`             | Identificador del rol.                         |
+| VARCHAR(20)  | UK, NOT NULL  | `nombre`         | Nombre del rol: usuario común o administrador. |
 
 ### 2. Usuarios
 
-| Tipo de dato | Restricciones | Nombre del campo | Descripción |
-|---|---|---|---|
-| UUID | PK | `id` | Identificador único de la cuenta. |
-| VARCHAR(120) | UK, NOT NULL | `correo_institucional` | Correo del dominio @utt.edu.mx usado para autenticarse. |
-| VARCHAR(255) | NOT NULL | `password_hash` | Contraseña cifrada. |
-| INTEGER | FK, NOT NULL | `rol_id` | Rol de la cuenta. Referencia a roles(id). |
-| VARCHAR(12) | NOT NULL | `estado` | Estado de la cuenta: activo, suspendido o vetado. |
-| TIMESTAMPTZ | NOT NULL | `creado_en` | Fecha y hora de registro. |
-| TIMESTAMPTZ | NULL | `ultimo_acceso` | Fecha y hora del último inicio de sesión. |
+| Tipo de dato | Restricciones | Nombre del campo       | Descripción                                             |
+| ------------ | ------------- | ---------------------- | ------------------------------------------------------- |
+| UUID         | PK            | `id`                   | Identificador único de la cuenta.                       |
+| VARCHAR(120) | UK, NOT NULL  | `correo_institucional` | Correo del dominio @utt.edu.mx usado para autenticarse. |
+| VARCHAR(255) | NOT NULL      | `password_hash`        | Contraseña cifrada.                                     |
+| INTEGER      | FK, NOT NULL  | `rol_id`               | Rol de la cuenta. Referencia a roles(id).               |
+| VARCHAR(12)  | NOT NULL      | `estado`               | Estado de la cuenta: activo, suspendido o vetado.       |
+| TIMESTAMPTZ  | NOT NULL      | `creado_en`            | Fecha y hora de registro.                               |
+| TIMESTAMPTZ  | NULL          | `ultimo_acceso`        | Fecha y hora del último inicio de sesión.               |
 
 ### 3. Grupos
 
-| Tipo de dato | Restricciones | Nombre del campo | Descripción |
-|---|---|---|---|
-| UUID | PK | `id` | Identificador del grupo. |
-| VARCHAR(100) | NOT NULL | `nombre` | Nombre del grupo. |
-| VARCHAR(300) | NULL | `descripcion` | Propósito del grupo. |
-| TEXT | NULL | `imagen_url` | URL de la imagen del grupo. |
-| VARCHAR(15) | NOT NULL | `tipo` | asignatura, carrera o proyecto. |
-| VARCHAR(10) | NOT NULL | `privacidad` | publico o privado. |
-| INTEGER | FK, NULL | `carrera_id` | Carrera asociada. Referencia a carreras(id). |
-| UUID | FK, NOT NULL | `creador_id` | Usuario que creó el grupo. Referencia a usuarios(id). |
-| TIMESTAMPTZ | NOT NULL | `creado_en` | Fecha de creación. |
+| Tipo de dato | Restricciones | Nombre del campo | Descripción                                           |
+| ------------ | ------------- | ---------------- | ----------------------------------------------------- |
+| UUID         | PK            | `id`             | Identificador del grupo.                              |
+| VARCHAR(100) | NOT NULL      | `nombre`         | Nombre del grupo.                                     |
+| VARCHAR(300) | NULL          | `descripcion`    | Propósito del grupo.                                  |
+| TEXT         | NULL          | `imagen_url`     | URL de la imagen del grupo.                           |
+| VARCHAR(15)  | NOT NULL      | `tipo`           | asignatura, carrera o proyecto.                       |
+| VARCHAR(10)  | NOT NULL      | `privacidad`     | publico o privado.                                    |
+| INTEGER      | FK, NULL      | `carrera_id`     | Carrera asociada. Referencia a carreras(id).          |
+| UUID         | FK, NOT NULL  | `creador_id`     | Usuario que creó el grupo. Referencia a usuarios(id). |
+| TIMESTAMPTZ  | NOT NULL      | `creado_en`      | Fecha de creación.                                    |
 
 ### 4. Avisos
 
-| Tipo de dato | Restricciones | Nombre del campo | Descripción |
-|---|---|---|---|
-| UUID | PK | `id` | Identificador del aviso. |
-| UUID | FK, NOT NULL | `autor_id` | Docente o administrador que lo publica. Referencia a usuarios(id). |
-| VARCHAR(150) | NOT NULL | `titulo` | Título del aviso. |
-| TEXT | NOT NULL | `contenido` | Cuerpo del aviso. |
-| VARCHAR(15) | NOT NULL | `categoria` | academico, administrativo o evento. |
-| BOOLEAN | NOT NULL | `urgente` | TRUE = se difunde en tiempo real por WebSocket. |
-| VARCHAR(10) | NOT NULL | `alcance` | general, carrera o grado. |
-| INTEGER | FK, NULL | `carrera_id` | Carrera destino si alcance = carrera o grado. Referencia a carreras(id). |
-| SMALLINT | NULL | `cuatrimestre` | Grado destino si alcance = grado. |
-| TIMESTAMPTZ | NOT NULL | `publicado_en` | Fecha y hora de publicación. |
+| Tipo de dato | Restricciones | Nombre del campo | Descripción                                                              |
+| ------------ | ------------- | ---------------- | ------------------------------------------------------------------------ |
+| UUID         | PK            | `id`             | Identificador del aviso.                                                 |
+| UUID         | FK, NOT NULL  | `autor_id`       | Docente o administrador que lo publica. Referencia a usuarios(id).       |
+| VARCHAR(150) | NOT NULL      | `titulo`         | Título del aviso.                                                        |
+| TEXT         | NOT NULL      | `contenido`      | Cuerpo del aviso.                                                        |
+| VARCHAR(15)  | NOT NULL      | `categoria`      | academico, administrativo o evento.                                      |
+| BOOLEAN      | NOT NULL      | `urgente`        | TRUE = se difunde en tiempo real por WebSocket.                          |
+| VARCHAR(10)  | NOT NULL      | `alcance`        | general, carrera o grado.                                                |
+| INTEGER      | FK, NULL      | `carrera_id`     | Carrera destino si alcance = carrera o grado. Referencia a carreras(id). |
+| SMALLINT     | NULL          | `cuatrimestre`   | Grado destino si alcance = grado.                                        |
+| TIMESTAMPTZ  | NOT NULL      | `publicado_en`   | Fecha y hora de publicación.                                             |
 
 ### 5. Publicaciones
 
-| Tipo de dato | Restricciones | Nombre del campo | Descripción |
-|---|---|---|---|
-| UUID | PK | `id` | Identificador de la publicación. |
-| UUID | FK, NOT NULL | `autor_id` | Autor. Referencia a usuarios(id). |
-| UUID | FK, NULL | `publicacion_origen_id` | Si es una publicación compartida, apunta a la original. Referencia a publicaciones(id). |
-| TEXT | NULL | `contenido` | Texto de la publicación. |
-| VARCHAR(10) | NOT NULL | `tipo` | texto, imagen o video. |
-| TIMESTAMPTZ | NOT NULL | `creado_en` | Fecha de publicación. |
-| TIMESTAMPTZ | NULL | `eliminada_en` | Borrado lógico; nulo si sigue visible. |
-| UUID | FK, NULL | `eliminada_por` | Usuario o administrador que la eliminó. Referencia a usuarios(id). |
+| Tipo de dato | Restricciones | Nombre del campo        | Descripción                                                                             |
+| ------------ | ------------- | ----------------------- | --------------------------------------------------------------------------------------- |
+| UUID         | PK            | `id`                    | Identificador de la publicación.                                                        |
+| UUID         | FK, NOT NULL  | `autor_id`              | Autor. Referencia a usuarios(id).                                                       |
+| UUID         | FK, NULL      | `publicacion_origen_id` | Si es una publicación compartida, apunta a la original. Referencia a publicaciones(id). |
+| TEXT         | NULL          | `contenido`             | Texto de la publicación.                                                                |
+| VARCHAR(10)  | NOT NULL      | `tipo`                  | texto, imagen o video.                                                                  |
+| TIMESTAMPTZ  | NOT NULL      | `creado_en`             | Fecha de publicación.                                                                   |
+| TIMESTAMPTZ  | NULL          | `eliminada_en`          | Borrado lógico; nulo si sigue visible.                                                  |
+| UUID         | FK, NULL      | `eliminada_por`         | Usuario o administrador que la eliminó. Referencia a usuarios(id).                      |
 
 ### 6. Comentarios
 
-| Tipo de dato | Restricciones | Nombre del campo | Descripción |
-|---|---|---|---|
-| UUID | PK | `id` | Identificador del comentario. |
-| UUID | FK, NOT NULL | `publicacion_id` | Publicación comentada. Referencia a publicaciones(id). |
-| UUID | FK, NOT NULL | `autor_id` | Autor. Referencia a usuarios(id). |
-| VARCHAR(500) | NOT NULL | `contenido` | Texto del comentario. |
-| TIMESTAMPTZ | NOT NULL | `creado_en` | Fecha del comentario. |
-| TIMESTAMPTZ | NULL | `eliminado_en` | Borrado lógico. |
+| Tipo de dato | Restricciones | Nombre del campo | Descripción                                            |
+| ------------ | ------------- | ---------------- | ------------------------------------------------------ |
+| UUID         | PK            | `id`             | Identificador del comentario.                          |
+| UUID         | FK, NOT NULL  | `publicacion_id` | Publicación comentada. Referencia a publicaciones(id). |
+| UUID         | FK, NOT NULL  | `autor_id`       | Autor. Referencia a usuarios(id).                      |
+| VARCHAR(500) | NOT NULL      | `contenido`      | Texto del comentario.                                  |
+| TIMESTAMPTZ  | NOT NULL      | `creado_en`      | Fecha del comentario.                                  |
+| TIMESTAMPTZ  | NULL          | `eliminado_en`   | Borrado lógico.                                        |
 
 ### 7. Reacciones
 
-| Tipo de dato | Restricciones | Nombre del campo | Descripción |
-|---|---|---|---|
-| UUID | PK, FK | `usuario_id` | Usuario que reacciona. Referencia a usuarios(id). |
-| UUID | PK, FK | `publicacion_id` | Publicación. Referencia a publicaciones(id). |
-| VARCHAR(12) | NOT NULL | `tipo` | me_gusta o no_me_gusta. |
-| TIMESTAMPTZ | NOT NULL | `creado_en` | Fecha de la reacción. |
+| Tipo de dato | Restricciones | Nombre del campo | Descripción                                       |
+| ------------ | ------------- | ---------------- | ------------------------------------------------- |
+| UUID         | PK, FK        | `usuario_id`     | Usuario que reacciona. Referencia a usuarios(id). |
+| UUID         | PK, FK        | `publicacion_id` | Publicación. Referencia a publicaciones(id).      |
+| VARCHAR(12)  | NOT NULL      | `tipo`           | me_gusta o no_me_gusta.                           |
+| TIMESTAMPTZ  | NOT NULL      | `creado_en`      | Fecha de la reacción.                             |
 
 ### 8. Notificaciones
 
-| Tipo de dato | Restricciones | Nombre del campo | Descripción |
-|---|---|---|---|
-| UUID | PK | `id` | Identificador de la notificación. |
-| UUID | FK, NOT NULL | `usuario_id` | Destinatario. Referencia a usuarios(id). |
-| UUID | FK, NULL | `actor_id` | Usuario que originó la interacción. Referencia a usuarios(id). |
-| VARCHAR(20) | NOT NULL | `tipo` | aviso, comentario, me_gusta, no_me_gusta, compartido o solicitud_amistad. |
-| UUID | FK, NULL | `aviso_id` | Aviso relacionado. Referencia a avisos(id). |
-| UUID | FK, NULL | `publicacion_id` | Publicación relacionada. Referencia a publicaciones(id). |
-| BOOLEAN | NOT NULL | `leida` | Indica si el usuario ya la vio. Por defecto FALSE. |
-| TIMESTAMPTZ | NOT NULL | `creado_en` | Fecha de generación. |
+| Tipo de dato | Restricciones | Nombre del campo | Descripción                                                               |
+| ------------ | ------------- | ---------------- | ------------------------------------------------------------------------- |
+| UUID         | PK            | `id`             | Identificador de la notificación.                                         |
+| UUID         | FK, NOT NULL  | `usuario_id`     | Destinatario. Referencia a usuarios(id).                                  |
+| UUID         | FK, NULL      | `actor_id`       | Usuario que originó la interacción. Referencia a usuarios(id).            |
+| VARCHAR(20)  | NOT NULL      | `tipo`           | aviso, comentario, me_gusta, no_me_gusta, compartido o solicitud_amistad. |
+| UUID         | FK, NULL      | `aviso_id`       | Aviso relacionado. Referencia a avisos(id).                               |
+| UUID         | FK, NULL      | `publicacion_id` | Publicación relacionada. Referencia a publicaciones(id).                  |
+| BOOLEAN      | NOT NULL      | `leida`          | Indica si el usuario ya la vio. Por defecto FALSE.                        |
+| TIMESTAMPTZ  | NOT NULL      | `creado_en`      | Fecha de generación.                                                      |
 
 ### 9. Miembros grupo
 
-| Tipo de dato | Restricciones | Nombre del campo | Descripción |
-|---|---|---|---|
-| UUID | PK, FK | `grupo_id` | Grupo. Referencia a grupos(id). |
-| UUID | PK, FK | `usuario_id` | Miembro. Referencia a usuarios(id). |
-| VARCHAR(13) | NOT NULL | `rol` | administrador o miembro. |
-| TIMESTAMPTZ | NOT NULL | `unido_en` | Fecha de ingreso al grupo. |
+| Tipo de dato | Restricciones | Nombre del campo | Descripción                         |
+| ------------ | ------------- | ---------------- | ----------------------------------- |
+| UUID         | PK, FK        | `grupo_id`       | Grupo. Referencia a grupos(id).     |
+| UUID         | PK, FK        | `usuario_id`     | Miembro. Referencia a usuarios(id). |
+| VARCHAR(13)  | NOT NULL      | `rol`            | administrador o miembro.            |
+| TIMESTAMPTZ  | NOT NULL      | `unido_en`       | Fecha de ingreso al grupo.          |
 
 ### 10. Carreras
 
-| Tipo de dato | Restricciones | Nombre del campo | Descripción |
-|---|---|---|---|
-| SERIAL | PK | `id` | Identificador de la carrera. |
-| VARCHAR(100) | UK, NOT NULL | `nombre` | Nombre de la carrera (ej. Tecnologías de la Información). |
-| VARCHAR(100) | NOT NULL | `edificio` | Edificio al que pertenece la carrera. |
+| Tipo de dato | Restricciones | Nombre del campo | Descripción                                               |
+| ------------ | ------------- | ---------------- | --------------------------------------------------------- |
+| SERIAL       | PK            | `id`             | Identificador de la carrera.                              |
+| VARCHAR(100) | UK, NOT NULL  | `nombre`         | Nombre de la carrera (ej. Tecnologías de la Información). |
+| VARCHAR(100) | NOT NULL      | `edificio`       | Edificio al que pertenece la carrera.                     |
 
 ### 11. Perfiles
 
-| Tipo de dato | Restricciones | Nombre del campo | Descripción |
-|---|---|---|---|
-| UUID | PK | `id` | Identificador del perfil. |
-| UUID | FK, UK, NOT NULL | `usuario_id` | Cuenta a la que pertenece. Relación 1 a 1 con usuarios(id). |
-| VARCHAR(80) | NOT NULL | `nombre` | Nombre(s) visible(s) en el perfil. |
-| VARCHAR(100) | NOT NULL | `apellidos` | Apellidos. |
-| VARCHAR(20) | UK, NULL | `matricula` | Matrícula del alumno. |
-| INTEGER | FK, NULL | `carrera_id` | Carrera del perfil. Referencia a carreras(id). |
-| SMALLINT | NULL | `cuatrimestre` | Grado o cuatrimestre actual. |
-| VARCHAR(500) | NULL | `biografia` | Descripción personal. |
-| TEXT | NULL | `avatar_url` | URL de la foto de perfil. |
-| VARCHAR(20) | NULL | `color_fondo_perfil` | Color de fondo en formato #RRGGBB. |
-| BOOLEAN | NOT NULL | `perfil_privado` | TRUE = privado, FALSE = público. Por defecto FALSE. |
+| Tipo de dato | Restricciones    | Nombre del campo     | Descripción                                                 |
+| ------------ | ---------------- | -------------------- | ----------------------------------------------------------- |
+| UUID         | PK               | `id`                 | Identificador del perfil.                                   |
+| UUID         | FK, UK, NOT NULL | `usuario_id`         | Cuenta a la que pertenece. Relación 1 a 1 con usuarios(id). |
+| VARCHAR(80)  | NOT NULL         | `nombre`             | Nombre(s) visible(s) en el perfil.                          |
+| VARCHAR(100) | NOT NULL         | `apellidos`          | Apellidos.                                                  |
+| VARCHAR(20)  | UK, NULL         | `matricula`          | Matrícula del alumno.                                       |
+| INTEGER      | FK, NULL         | `carrera_id`         | Carrera del perfil. Referencia a carreras(id).              |
+| SMALLINT     | NULL             | `cuatrimestre`       | Grado o cuatrimestre actual.                                |
+| VARCHAR(500) | NULL             | `biografia`          | Descripción personal.                                       |
+| TEXT         | NULL             | `avatar_url`         | URL de la foto de perfil.                                   |
+| VARCHAR(20)  | NULL             | `color_fondo_perfil` | Color de fondo en formato #RRGGBB.                          |
+| BOOLEAN      | NOT NULL         | `perfil_privado`     | TRUE = privado, FALSE = público. Por defecto FALSE.         |
 
 ### 12. Amistades
 
-| Tipo de dato | Restricciones | Nombre del campo | Descripción |
-|---|---|---|---|
-| UUID | PK | `id` | Identificador de la solicitud. |
-| UUID | FK, NOT NULL | `solicitante_id` | Perfil que envía la solicitud. Referencia a perfiles(id). |
-| UUID | FK, NOT NULL | `receptor_id` | Perfil que recibe la solicitud. Referencia a perfiles(id). |
-| VARCHAR(10) | NOT NULL | `estado` | pendiente, aceptada o rechazada. |
-| TIMESTAMPTZ | NOT NULL | `creado_en` | Fecha de envío de la solicitud. |
-| TIMESTAMPTZ | NULL | `respondido_en` | Fecha en que se aceptó o rechazó. |
+| Tipo de dato | Restricciones | Nombre del campo | Descripción                                                |
+| ------------ | ------------- | ---------------- | ---------------------------------------------------------- |
+| UUID         | PK            | `id`             | Identificador de la solicitud.                             |
+| UUID         | FK, NOT NULL  | `solicitante_id` | Perfil que envía la solicitud. Referencia a perfiles(id).  |
+| UUID         | FK, NOT NULL  | `receptor_id`    | Perfil que recibe la solicitud. Referencia a perfiles(id). |
+| VARCHAR(10)  | NOT NULL      | `estado`         | pendiente, aceptada o rechazada.                           |
+| TIMESTAMPTZ  | NOT NULL      | `creado_en`      | Fecha de envío de la solicitud.                            |
+| TIMESTAMPTZ  | NULL          | `respondido_en`  | Fecha en que se aceptó o rechazó.                          |
 
 ### 13. Bloqueos
 
-| Tipo de dato | Restricciones | Nombre del campo | Descripción |
-|---|---|---|---|
-| UUID | PK, FK | `bloqueador_id` | Usuario que bloquea. Referencia a usuarios(id). |
-| UUID | PK, FK | `bloqueado_id` | Usuario bloqueado. Referencia a usuarios(id). |
-| TIMESTAMPTZ | NOT NULL | `creado_en` | Fecha del bloqueo. |
+| Tipo de dato | Restricciones | Nombre del campo | Descripción                                     |
+| ------------ | ------------- | ---------------- | ----------------------------------------------- |
+| UUID         | PK, FK        | `bloqueador_id`  | Usuario que bloquea. Referencia a usuarios(id). |
+| UUID         | PK, FK        | `bloqueado_id`   | Usuario bloqueado. Referencia a usuarios(id).   |
+| TIMESTAMPTZ  | NOT NULL      | `creado_en`      | Fecha del bloqueo.                              |
 
 ### 14. Reportes
 
-| Tipo de dato | Restricciones | Nombre del campo | Descripción |
-|---|---|---|---|
-| UUID | PK | `id` | Identificador del reporte. |
-| UUID | FK, NOT NULL | `reportante_id` | Usuario que reporta. Referencia a usuarios(id). |
-| UUID | FK, NULL | `usuario_reportado_id` | Usuario reportado. Referencia a usuarios(id). |
-| UUID | FK, NULL | `publicacion_id` | Publicación reportada. Referencia a publicaciones(id). |
-| UUID | FK, NULL | `comentario_id` | Comentario reportado. Referencia a comentarios(id). |
-| UUID | FK, NULL | `grupo_id` | Grupo o canal reportado. Referencia a grupos(id). Al menos un objetivo debe ser no nulo (CHECK). |
-| VARCHAR(250) | NOT NULL | `motivo` | Razón del reporte (ofensivo, spam, información falsa, etc.). |
-| VARCHAR(500) | NULL | `descripcion` | Detalle adicional del reportante. |
-| VARCHAR(12) | NOT NULL | `estado` | pendiente, en_revision, resuelto o rechazado. |
-| UUID | FK, NULL | `revisado_por` | Administrador que lo atiende. Referencia a usuarios(id). |
-| TIMESTAMPTZ | NOT NULL | `creado_en` | Fecha del reporte. |
-| TIMESTAMPTZ | NULL | `resuelto_en` | Fecha de resolución. |
+| Tipo de dato | Restricciones | Nombre del campo       | Descripción                                                                                      |
+| ------------ | ------------- | ---------------------- | ------------------------------------------------------------------------------------------------ |
+| UUID         | PK            | `id`                   | Identificador del reporte.                                                                       |
+| UUID         | FK, NOT NULL  | `reportante_id`        | Usuario que reporta. Referencia a usuarios(id).                                                  |
+| UUID         | FK, NULL      | `usuario_reportado_id` | Usuario reportado. Referencia a usuarios(id).                                                    |
+| UUID         | FK, NULL      | `publicacion_id`       | Publicación reportada. Referencia a publicaciones(id).                                           |
+| UUID         | FK, NULL      | `comentario_id`        | Comentario reportado. Referencia a comentarios(id).                                              |
+| UUID         | FK, NULL      | `grupo_id`             | Grupo o canal reportado. Referencia a grupos(id). Al menos un objetivo debe ser no nulo (CHECK). |
+| VARCHAR(250) | NOT NULL      | `motivo`               | Razón del reporte (ofensivo, spam, información falsa, etc.).                                     |
+| VARCHAR(500) | NULL          | `descripcion`          | Detalle adicional del reportante.                                                                |
+| VARCHAR(12)  | NOT NULL      | `estado`               | pendiente, en_revision, resuelto o rechazado.                                                    |
+| UUID         | FK, NULL      | `revisado_por`         | Administrador que lo atiende. Referencia a usuarios(id).                                         |
+| TIMESTAMPTZ  | NOT NULL      | `creado_en`            | Fecha del reporte.                                                                               |
+| TIMESTAMPTZ  | NULL          | `resuelto_en`          | Fecha de resolución.                                                                             |
 
 ### 16. Sanciones
 
-| Tipo de dato | Restricciones | Nombre del campo | Descripción |
-|---|---|---|---|
-| UUID | PK | `id` | Identificador de la sanción. |
-| UUID | FK, NOT NULL | `usuario_id` | Usuario sancionado. Referencia a usuarios(id). |
-| UUID | FK, NOT NULL | `admin_id` | Administrador que sanciona. Referencia a usuarios(id). |
-| UUID | FK, NULL | `reporte_id` | Reporte que originó la sanción (nulo si fue proactiva). Referencia a reportes(id). |
-| VARCHAR(20) | NOT NULL | `tipo` | advertencia, suspension_temporal o veto_permanente. |
-| VARCHAR(300) | NOT NULL | `motivo` | Justificación de la sanción. |
-| TIMESTAMPTZ | NOT NULL | `inicia_en` | Inicio de vigencia. |
-| TIMESTAMPTZ | NULL | `termina_en` | Fin de vigencia; nulo en veto permanente. |
-| BOOLEAN | NOT NULL | `activa` | Indica si la sanción sigue vigente. |
+| Tipo de dato | Restricciones | Nombre del campo | Descripción                                                                        |
+| ------------ | ------------- | ---------------- | ---------------------------------------------------------------------------------- |
+| UUID         | PK            | `id`             | Identificador de la sanción.                                                       |
+| UUID         | FK, NOT NULL  | `usuario_id`     | Usuario sancionado. Referencia a usuarios(id).                                     |
+| UUID         | FK, NOT NULL  | `admin_id`       | Administrador que sanciona. Referencia a usuarios(id).                             |
+| UUID         | FK, NULL      | `reporte_id`     | Reporte que originó la sanción (nulo si fue proactiva). Referencia a reportes(id). |
+| VARCHAR(20)  | NOT NULL      | `tipo`           | advertencia, suspension_temporal o veto_permanente.                                |
+| VARCHAR(300) | NOT NULL      | `motivo`         | Justificación de la sanción.                                                       |
+| TIMESTAMPTZ  | NOT NULL      | `inicia_en`      | Inicio de vigencia.                                                                |
+| TIMESTAMPTZ  | NULL          | `termina_en`     | Fin de vigencia; nulo en veto permanente.                                          |
+| BOOLEAN      | NOT NULL      | `activa`         | Indica si la sanción sigue vigente.                                                |
 
 ### 17. Multimedia
 
-| Tipo de dato | Restricciones | Nombre del campo | Descripción |
-|---|---|---|---|
-| UUID | PK | `id` | Identificador del archivo. |
-| UUID | FK, NULL | `publicacion_id` | Publicación a la que pertenece. Referencia a publicaciones(id). |
-| UUID | FK, NULL | `mensaje_id` | Mensaje al que pertenece. Referencia a mensajes(id). Debe existir exactamente uno de publicacion_id o mensaje_id (CHECK). |
-| VARCHAR(10) | NOT NULL | `tipo` | imagen, video o documento. |
-| TEXT | NOT NULL | `url` | URL pública del archivo en Supabase Storage (S3). |
-| VARCHAR(50) | NOT NULL | `mime_type` | Tipo MIME (ej. image/png, video/mp4). |
-| BIGINT | NOT NULL | `tamano_bytes` | Tamaño del archivo en bytes. |
-| TIMESTAMPTZ | NOT NULL | `creado_en` | Fecha de carga. |
+| Tipo de dato | Restricciones | Nombre del campo | Descripción                                                                                                               |
+| ------------ | ------------- | ---------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| UUID         | PK            | `id`             | Identificador del archivo.                                                                                                |
+| UUID         | FK, NULL      | `publicacion_id` | Publicación a la que pertenece. Referencia a publicaciones(id).                                                           |
+| UUID         | FK, NULL      | `mensaje_id`     | Mensaje al que pertenece. Referencia a mensajes(id). Debe existir exactamente uno de publicacion_id o mensaje_id (CHECK). |
+| VARCHAR(10)  | NOT NULL      | `tipo`           | imagen, video o documento.                                                                                                |
+| TEXT         | NOT NULL      | `url`            | URL pública del archivo en Supabase Storage (S3).                                                                         |
+| VARCHAR(50)  | NOT NULL      | `mime_type`      | Tipo MIME (ej. image/png, video/mp4).                                                                                     |
+| BIGINT       | NOT NULL      | `tamano_bytes`   | Tamaño del archivo en bytes.                                                                                              |
+| TIMESTAMPTZ  | NOT NULL      | `creado_en`      | Fecha de carga.                                                                                                           |
 
 ### 18. Mensajes
 
-| Tipo de dato | Restricciones | Nombre del campo | Descripción |
-|---|---|---|---|
-| UUID | PK | `id` | Identificador del mensaje. |
-| UUID | FK, NOT NULL | `chat_id` | Chat al que pertenece. Referencia a chats(id). |
-| UUID | FK, NOT NULL | `remitente_id` | Usuario que lo envía. Referencia a usuarios(id). |
-| TEXT | NULL | `contenido` | Texto del mensaje (nulo si solo contiene archivo). |
-| TIMESTAMPTZ | NOT NULL | `enviado_en` | Fecha y hora de envío. |
+| Tipo de dato | Restricciones | Nombre del campo | Descripción                                        |
+| ------------ | ------------- | ---------------- | -------------------------------------------------- |
+| UUID         | PK            | `id`             | Identificador del mensaje.                         |
+| UUID         | FK, NOT NULL  | `chat_id`        | Chat al que pertenece. Referencia a chats(id).     |
+| UUID         | FK, NOT NULL  | `remitente_id`   | Usuario que lo envía. Referencia a usuarios(id).   |
+| TEXT         | NULL          | `contenido`      | Texto del mensaje (nulo si solo contiene archivo). |
+| TIMESTAMPTZ  | NOT NULL      | `enviado_en`     | Fecha y hora de envío.                             |
 
 ### 19. Chats
 
-| Tipo de dato | Restricciones | Nombre del campo | Descripción |
-|---|---|---|---|
-| UUID | PK | `id` | Identificador del chat. |
-| VARCHAR(10) | NOT NULL | `tipo` | privado o grupal. |
-| VARCHAR(100) | NULL | `nombre` | Nombre del chat grupal; nulo en chats privados. |
-| UUID | FK, NOT NULL | `creador_id` | Usuario que creó el chat. Referencia a usuarios(id). |
-| TIMESTAMPTZ | NOT NULL | `creado_en` | Fecha de creación. |
+| Tipo de dato | Restricciones | Nombre del campo | Descripción                                          |
+| ------------ | ------------- | ---------------- | ---------------------------------------------------- |
+| UUID         | PK            | `id`             | Identificador del chat.                              |
+| VARCHAR(10)  | NOT NULL      | `tipo`           | privado o grupal.                                    |
+| VARCHAR(100) | NULL          | `nombre`         | Nombre del chat grupal; nulo en chats privados.      |
+| UUID         | FK, NOT NULL  | `creador_id`     | Usuario que creó el chat. Referencia a usuarios(id). |
+| TIMESTAMPTZ  | NOT NULL      | `creado_en`      | Fecha de creación.                                   |
 
 ### 20. Miembros chat
 
-| Tipo de dato | Restricciones | Nombre del campo | Descripción |
-|---|---|---|---|
-| UUID | PK, FK | `chat_id` | Chat. Referencia a chats(id). |
-| UUID | PK, FK | `usuario_id` | Participante. Referencia a usuarios(id). |
-| VARCHAR(13) | NOT NULL | `rol` | administrador o miembro. |
-| BOOLEAN | NOT NULL | `fijado` | Chat fijado por el usuario. Por defecto FALSE. |
-| BOOLEAN | NOT NULL | `archivado` | Chat archivado por el usuario. Por defecto FALSE. |
-| BOOLEAN | NOT NULL | `eliminado` | Chat eliminado de la lista del usuario. Por defecto FALSE. |
-| TIMESTAMPTZ | NOT NULL | `unido_en` | Fecha de ingreso al chat. |
+| Tipo de dato | Restricciones | Nombre del campo | Descripción                                                |
+| ------------ | ------------- | ---------------- | ---------------------------------------------------------- |
+| UUID         | PK, FK        | `chat_id`        | Chat. Referencia a chats(id).                              |
+| UUID         | PK, FK        | `usuario_id`     | Participante. Referencia a usuarios(id).                   |
+| VARCHAR(13)  | NOT NULL      | `rol`            | administrador o miembro.                                   |
+| BOOLEAN      | NOT NULL      | `fijado`         | Chat fijado por el usuario. Por defecto FALSE.             |
+| BOOLEAN      | NOT NULL      | `archivado`      | Chat archivado por el usuario. Por defecto FALSE.          |
+| BOOLEAN      | NOT NULL      | `eliminado`      | Chat eliminado de la lista del usuario. Por defecto FALSE. |
+| TIMESTAMPTZ  | NOT NULL      | `unido_en`       | Fecha de ingreso al chat.                                  |
 
 ---
 
 ## 10. DER (Diagrama entidad-relación)
+
 ### 1. https://mermaid.ai/d/3c79588c-2066-4ed8-b8e6-436ac899caa3
 
 ---
 
 ## 11. Arquitectura
+
 ### 1. https://drive.google.com/file/d/1WyBpDqBOrwo5jUto6Dvm6itaRETDTzDI/view?usp=sharing
 
-
 ## 12. Maquetaciòn y prototipado
+
 ### 1. https://www.figma.com/design/khlEFJWdvB9x46AE7IpBAc/Coyotegram?node-id=0-1&t=AiZ0C4V8pRnoHti7-1
 
 ## 13. Casos De Uso
-https://drive.google.com/drive/folders/1BQsHtlwezJ7D1yu8D8nsIoetZkyFvpwI?usp=share_link
----
+
+## https://drive.google.com/drive/folders/1BQsHtlwezJ7D1yu8D8nsIoetZkyFvpwI?usp=share_link
+
 ### Conclusión
 
 La combinación de Git y GitHub proporciona a RedSocialUTT un mecanismo de control de versiones distribuido, trazabilidad de cambios y colaboración. La organización monorepo permite administrar el frontend y el backend desde un único repositorio, mientras que la configuración de exclusiones, la gestión de credenciales y el control de accesos reducen los riesgos operativos y de seguridad.
@@ -960,6 +994,7 @@ La combinación de Git y GitHub proporciona a RedSocialUTT un mecanismo de contr
 La documentación debe mantenerse actualizada conforme evolucionen la arquitectura, los scripts de ejecución y los requisitos del proyecto.
 
 # 14. Unidad 3 y 4
+
 ## 1. Plan de Pruebas
 
 ### 1.2 Objetivos de las Pruebas
@@ -990,13 +1025,13 @@ La documentación debe mantenerse actualizada conforme evolucionen la arquitectu
 
 ### 1.4 Tipos de Pruebas
 
-| Tipo | Descripción | Herramienta | Responsable |
-|------|-------------|-------------|-------------|
-| **Unitarias** | Validan funciones/clases aisladas (hooks, servicios, utilerías) | Jest + React Testing Library | Ángel / Santiago |
-| **Integración** | Validan comunicación Frontend ↔ Backend ↔ BD | Supertest + Jest | Joel / Carlo |
-| **Funcionales / E2E** | Flujos completos de usuario (login → publicar → chatear) | Playwright | Ángel / Santiago |
-| **Seguridad** | JWT, RBAC, validación de dominio, XSS, CSRF, inyecciones | Supertest + OWASP ZAP (manual) | Joel |
-| **Rendimiento** | Tiempo de respuesta de WebSockets (< 3s) | Playwright + logs de NestJS | Carlo |
+| Tipo                  | Descripción                                                     | Herramienta                    | Responsable      |
+| --------------------- | --------------------------------------------------------------- | ------------------------------ | ---------------- |
+| **Unitarias**         | Validan funciones/clases aisladas (hooks, servicios, utilerías) | Jest + React Testing Library   | Ángel / Santiago |
+| **Integración**       | Validan comunicación Frontend ↔ Backend ↔ BD                    | Supertest + Jest               | Joel / Carlo     |
+| **Funcionales / E2E** | Flujos completos de usuario (login → publicar → chatear)        | Playwright                     | Ángel / Santiago |
+| **Seguridad**         | JWT, RBAC, validación de dominio, XSS, CSRF, inyecciones        | Supertest + OWASP ZAP (manual) | Joel             |
+| **Rendimiento**       | Tiempo de respuesta de WebSockets (< 3s)                        | Playwright + logs de NestJS    | Carlo            |
 
 ### 1.5 Criterios de Aceptación
 
@@ -1007,21 +1042,21 @@ La documentación debe mantenerse actualizada conforme evolucionen la arquitectu
 
 ### 1.6 Ambiente de Pruebas
 
-| Ambiente | URL / Detalle |
-|----------|---------------|
-| **Local (dev)** | `http://localhost:3000` (web) y `http://localhost:8080` (api) |
-| **Base de datos** | PostgreSQL (Supabase) — datos de prueba con seeders |
-| **Dispositivos** | Desktop (1920x1080) |
+| Ambiente          | URL / Detalle                                                 |
+| ----------------- | ------------------------------------------------------------- |
+| **Local (dev)**   | `http://localhost:3000` (web) y `http://localhost:8080` (api) |
+| **Base de datos** | PostgreSQL (Supabase) — datos de prueba con seeders           |
+| **Dispositivos**  | Desktop (1920x1080)                                           |
 
 ### 1.7 Cronograma de Ejecución
 
-| Fase | Fechas | Entregable |
-|------|--------|------------|
-| Preparación | 19 Nov | Plan de pruebas + casos de prueba |
-| Pruebas unitarias e integración | 23-24 Nov | Reportes de cobertura |
-| Pruebas E2E y seguridad | 26-28 Nov | Evidencias en captura |
-| Registro de bugs y correcciones | 30 Nov | Lista de defectos resueltos |
-| Documentación final | 2 Dic | Manual de usuario |
+| Fase                            | Fechas    | Entregable                        |
+| ------------------------------- | --------- | --------------------------------- |
+| Preparación                     | 19 Nov    | Plan de pruebas + casos de prueba |
+| Pruebas unitarias e integración | 23-24 Nov | Reportes de cobertura             |
+| Pruebas E2E y seguridad         | 26-28 Nov | Evidencias en captura             |
+| Registro de bugs y correcciones | 30 Nov    | Lista de defectos resueltos       |
+| Documentación final             | 2 Dic     | Manual de usuario                 |
 
 ---
 
@@ -1031,44 +1066,44 @@ La documentación debe mantenerse actualizada conforme evolucionen la arquitectu
 
 ### Módulo: Autenticación
 
-| ID | Descripción | Precondiciones | Pasos | Resultado Esperado | Estado |
-|----|-------------|----------------|-------|--------------------| -------|
-| **AUTH-01** | Login exitoso con correo institucional | Usuario registrado con `@utt.edu.mx` o `@uttcampus.edu.mx` | 1. Abrir login · 2. Ingresar correo UTT · 3. Ingresar contraseña · 4. Click "Iniciar sesión" | Redirige al Home en < 2s, token JWT almacenado | listo |
-| **AUTH-02** | Rechazo de correo externo | Ninguna | 1. Intentar login con `usuario@gmail.com` | Mensaje de error: "Solo se permiten correos @utt.edu.mx" | Pendiente |
-| **AUTH-03** | Contraseña incorrecta | Usuario registrado | 1. Ingresar correo válido · 2. Contraseña errónea | Error: "Credenciales inválidas" · No se genera token | Pendiente |
+| ID          | Descripción                            | Precondiciones                                             | Pasos                                                                                        | Resultado Esperado                                       | Estado    |
+| ----------- | -------------------------------------- | ---------------------------------------------------------- | -------------------------------------------------------------------------------------------- | -------------------------------------------------------- | --------- |
+| **AUTH-01** | Login exitoso con correo institucional | Usuario registrado con `@utt.edu.mx` o `@uttcampus.edu.mx` | 1. Abrir login · 2. Ingresar correo UTT · 3. Ingresar contraseña · 4. Click "Iniciar sesión" | Redirige al Home en < 2s, token JWT almacenado           | listo     |
+| **AUTH-02** | Rechazo de correo externo              | Ninguna                                                    | 1. Intentar login con `usuario@gmail.com`                                                    | Mensaje de error: "Solo se permiten correos @utt.edu.mx" | Pendiente |
+| **AUTH-03** | Contraseña incorrecta                  | Usuario registrado                                         | 1. Ingresar correo válido · 2. Contraseña errónea                                            | Error: "Credenciales inválidas" · No se genera token     | Pendiente |
 
 ### Módulo: Perfil (Responsable: Ángel)
 
-| ID | Descripción | Precondiciones | Pasos | Resultado Esperado | Estado |
-|----|-------------|----------------|-------|--------------------| -------|
-| **PERF-01** | Editar biografía del perfil | Usuario logueado | 1. Ir a Perfil · 2. Click "Editar" · 3. Escribir bio · 4. Guardar | Bio actualizada en pantalla y en BD | Pendiente |
-| **PERF-02** | Toggle perfil público ↔ privado | Usuario logueado | 1. Ir a Perfil · 2. Activar switch "Perfil privado" | Perfil deja de ser visible en buscador global | Pendiente |
-| **PERF-03** | Subir avatar desde dispositivo | Usuario logueado | 1. Click en avatar · 2. Seleccionar imagen · 3. Confirmar | Imagen subida a Supabase Storage y visible en perfil | Pendiente |
+| ID          | Descripción                     | Precondiciones   | Pasos                                                             | Resultado Esperado                                   | Estado    |
+| ----------- | ------------------------------- | ---------------- | ----------------------------------------------------------------- | ---------------------------------------------------- | --------- |
+| **PERF-01** | Editar biografía del perfil     | Usuario logueado | 1. Ir a Perfil · 2. Click "Editar" · 3. Escribir bio · 4. Guardar | Bio actualizada en pantalla y en BD                  | Pendiente |
+| **PERF-02** | Toggle perfil público ↔ privado | Usuario logueado | 1. Ir a Perfil · 2. Activar switch "Perfil privado"               | Perfil deja de ser visible en buscador global        | Pendiente |
+| **PERF-03** | Subir avatar desde dispositivo  | Usuario logueado | 1. Click en avatar · 2. Seleccionar imagen · 3. Confirmar         | Imagen subida a Supabase Storage y visible en perfil | Pendiente |
 
 ### Módulo: Chat Privado (Responsable: Ángel)
 
-| ID | Descripción | Precondiciones | Pasos | Resultado Esperado | Estado |
-|----|-------------|----------------|-------|--------------------| -------|
-| **CHAT-01** | Enviar mensaje de texto | Usuarios A y B son amigos, chat abierto | 1. Escribir "Hola" · 2. Click enviar | Mensaje visible para A y B en < 3s vía WebSocket | Pendiente |
-| **CHAT-02** | Enviar imagen en chat | Chat abierto | 1. Click adjuntar · 2. Seleccionar imagen · 3. Enviar | Imagen visible en ambos clientes, URL en Supabase Storage | Pendiente |
-| **CHAT-03** | Crear chat grupal con amigos | Usuario tiene ≥ 2 amigos | 1. Click "Nuevo grupo" · 2. Seleccionar amigos · 3. Nombrar grupo · 4. Crear | Grupo creado, solo miembros pueden ver mensajes | Pendiente |
-| **CHAT-04** | Usuario no amigo no puede iniciar chat | Usuarios NO son amigos | 1. Ir al perfil de usuario no amigo · 2. Intentar abrir chat | Botón deshabilitado o mensaje "Deben ser amigos" | Pendiente |
+| ID          | Descripción                            | Precondiciones                          | Pasos                                                                        | Resultado Esperado                                        | Estado    |
+| ----------- | -------------------------------------- | --------------------------------------- | ---------------------------------------------------------------------------- | --------------------------------------------------------- | --------- |
+| **CHAT-01** | Enviar mensaje de texto                | Usuarios A y B son amigos, chat abierto | 1. Escribir "Hola" · 2. Click enviar                                         | Mensaje visible para A y B en < 3s vía WebSocket          | Pendiente |
+| **CHAT-02** | Enviar imagen en chat                  | Chat abierto                            | 1. Click adjuntar · 2. Seleccionar imagen · 3. Enviar                        | Imagen visible en ambos clientes, URL en Supabase Storage | Pendiente |
+| **CHAT-03** | Crear chat grupal con amigos           | Usuario tiene ≥ 2 amigos                | 1. Click "Nuevo grupo" · 2. Seleccionar amigos · 3. Nombrar grupo · 4. Crear | Grupo creado, solo miembros pueden ver mensajes           | Pendiente |
+| **CHAT-04** | Usuario no amigo no puede iniciar chat | Usuarios NO son amigos                  | 1. Ir al perfil de usuario no amigo · 2. Intentar abrir chat                 | Botón deshabilitado o mensaje "Deben ser amigos"          | Pendiente |
 
 ### Módulo: Publicaciones y Avisos
 
-| ID | Descripción | Precondiciones | Pasos | Resultado Esperado | Estado |
-|----|-------------|----------------|-------|--------------------| -------|
-| **POST-01** | Crear publicación con texto | Usuario logueado | 1. Home · 2. Escribir texto · 3. Publicar | Post aparece en feed propio y de amigos | Pendiente |
-| **POST-02** | Publicar con imagen | Usuario logueado | 1. Click multimedia · 2. Subir imagen · 3. Publicar | Imagen visible en post, URL almacenada en BD | Pendiente |
-| **AVIS-01** | Aviso urgente en tiempo real | Docente/Admin logueado | 1. Publicar aviso marcado como "urgente" | Todos los usuarios activos reciben notificación en < 3s | Pendiente |
+| ID          | Descripción                  | Precondiciones         | Pasos                                               | Resultado Esperado                                      | Estado    |
+| ----------- | ---------------------------- | ---------------------- | --------------------------------------------------- | ------------------------------------------------------- | --------- |
+| **POST-01** | Crear publicación con texto  | Usuario logueado       | 1. Home · 2. Escribir texto · 3. Publicar           | Post aparece en feed propio y de amigos                 | Pendiente |
+| **POST-02** | Publicar con imagen          | Usuario logueado       | 1. Click multimedia · 2. Subir imagen · 3. Publicar | Imagen visible en post, URL almacenada en BD            | Pendiente |
+| **AVIS-01** | Aviso urgente en tiempo real | Docente/Admin logueado | 1. Publicar aviso marcado como "urgente"            | Todos los usuarios activos reciben notificación en < 3s | Pendiente |
 
 ### Módulo: Seguridad
 
-| ID | Descripción | Precondiciones | Pasos | Resultado Esperado | Estado |
-|----|-------------|----------------|-------|--------------------| -------|
-| **SEC-01** | Acceso a ruta protegida sin token | Sin sesión | 1. Hacer GET a `/api/profile` sin header `Authorization` | Respuesta 401 Unauthorized | Pendiente |
-| **SEC-02** | Usuario bloqueado no ve contenido | Usuario A bloqueó a B | 1. A inicia sesión · 2. Busca publicaciones de B | No se muestran publicaciones de B | Pendiente |
-| **SEC-03** | Estándar no puede acceder a panel admin | Usuario con rol "estudiante" | 1. Intentar GET a `/api/admin/users` | Respuesta 403 Forbidden | Pendiente |
+| ID         | Descripción                             | Precondiciones               | Pasos                                                    | Resultado Esperado                | Estado    |
+| ---------- | --------------------------------------- | ---------------------------- | -------------------------------------------------------- | --------------------------------- | --------- |
+| **SEC-01** | Acceso a ruta protegida sin token       | Sin sesión                   | 1. Hacer GET a `/api/profile` sin header `Authorization` | Respuesta 401 Unauthorized        | Pendiente |
+| **SEC-02** | Usuario bloqueado no ve contenido       | Usuario A bloqueó a B        | 1. A inicia sesión · 2. Busca publicaciones de B         | No se muestran publicaciones de B | Pendiente |
+| **SEC-03** | Estándar no puede acceder a panel admin | Usuario con rol "estudiante" | 1. Intentar GET a `/api/admin/users`                     | Respuesta 403 Forbidden           | Pendiente |
 
 ---
 
@@ -1078,57 +1113,60 @@ La documentación debe mantenerse actualizada conforme evolucionen la arquitectu
 
 #### BUG-001 — Mensaje de chat no llega al receptor en tiempo real
 
-| Campo | Detalle |
-|-------|---------|
-| **Módulo** | Chat Privado |
-| **Severidad** | Crítica |
-| **Prioridad** | Alta |
-| **Pasos** | 1. Usuario A abre chat con B · 2. A envía "Hola" · 3. B espera mensaje |
-| **Esperado** | B recibe el mensaje en < 3s |
-| **Actual** | B no recibe nada hasta recargar la página |
-| **Asignado a** | Carlo (Backend WebSockets) |
-| **Estado** | En progreso |
-| **Fecha reporte** | 2026-11-19 |
-| **Evidencia** | `screenshot_bug001.png` |
+| Campo             | Detalle                                                                |
+| ----------------- | ---------------------------------------------------------------------- |
+| **Módulo**        | Chat Privado                                                           |
+| **Severidad**     | Crítica                                                                |
+| **Prioridad**     | Alta                                                                   |
+| **Pasos**         | 1. Usuario A abre chat con B · 2. A envía "Hola" · 3. B espera mensaje |
+| **Esperado**      | B recibe el mensaje en < 3s                                            |
+| **Actual**        | B no recibe nada hasta recargar la página                              |
+| **Asignado a**    | Carlo (Backend WebSockets)                                             |
+| **Estado**        | En progreso                                                            |
+| **Fecha reporte** | 2026-11-19                                                             |
+| **Evidencia**     | `screenshot_bug001.png`                                                |
 
 #### BUG-002 — Toggle de perfil privado no persiste tras recargar
 
-| Campo | Detalle |
-|-------|---------|
-| **Módulo** | Perfil |
-| **Severidad** | Media |
-| **Prioridad** | Media |
-| **Pasos** | 1. Usuario activa "Perfil privado" · 2. Recarga la página |
-| **Esperado** | El switch permanece en "privado" |
-| **Actual** | El switch vuelve a "público" |
-| **Asignado a** | Ángel (Frontend) |
-| **Estado** | Abierto |
-| **Fecha reporte** | 2026-11-20 |
-| **Evidencia** | `video_bug002.mp4` |
+| Campo             | Detalle                                                   |
+| ----------------- | --------------------------------------------------------- |
+| **Módulo**        | Perfil                                                    |
+| **Severidad**     | Media                                                     |
+| **Prioridad**     | Media                                                     |
+| **Pasos**         | 1. Usuario activa "Perfil privado" · 2. Recarga la página |
+| **Esperado**      | El switch permanece en "privado"                          |
+| **Actual**        | El switch vuelve a "público"                              |
+| **Asignado a**    | Ángel (Frontend)                                          |
+| **Estado**        | Abierto                                                   |
+| **Fecha reporte** | 2026-11-20                                                |
+| **Evidencia**     | `video_bug002.mp4`                                        |
 
 #### BUG-003 — Ortografía en mensaje de error de login
 
-| Campo | Detalle |
-|-------|---------|
-| **Módulo** | Autenticación |
-| **Severidad** |  Baja |
-| **Prioridad** | Baja |
-| **Pasos** | 1. Intentar login con correo externo |
-| **Esperado** | "Solo se permiten correos @utt.edu.mx y @uttcampus.edu.mx" |
-| **Actual** | "Solo se permiten correos @utt.edu.mx" |
-| **Asignado a** | Joel (Backend) |
-| **Estado** | Resuelto (2026-11-25) |
-| **Evidencia** | `fix_commit_abc123.png` |
+| Campo          | Detalle                                                    |
+| -------------- | ---------------------------------------------------------- |
+| **Módulo**     | Autenticación                                              |
+| **Severidad**  | Baja                                                       |
+| **Prioridad**  | Baja                                                       |
+| **Pasos**      | 1. Intentar login con correo externo                       |
+| **Esperado**   | "Solo se permiten correos @utt.edu.mx y @uttcampus.edu.mx" |
+| **Actual**     | "Solo se permiten correos @utt.edu.mx"                     |
+| **Asignado a** | Joel (Backend)                                             |
+| **Estado**     | Resuelto (2026-11-25)                                      |
+| **Evidencia**  | `fix_commit_abc123.png`                                    |
 
 ---
 
 ---
+
 ## 4. Pruebas Funcionales / End-to-End (E2E)
 
 ### 4.1 Objetivo
+
 Validar que los flujos completos de usuario funcionen correctamente desde el frontend hasta el backend y la base de datos, simulando el comportamiento real de un usuario en la plataforma Coyotegram.
 
 ### 4.2 Herramientas Utilizadas
+
 - **Playwright**: Framework de automatización de navegadores para pruebas E2E
 - **Jest**: Runner de pruebas
 - **TypeScript**: Lenguaje de tipado estático
@@ -1136,10 +1174,12 @@ Validar que los flujos completos de usuario funcionen correctamente desde el fro
 ### 4.3 Casos de Prueba E2E Implementados
 
 #### Flujo 1: Registro e Inicio de Sesión
+
 **ID**: AUTH-01  
 **Descripción**: Verificar que un usuario pueda registrarse e iniciar sesión con su correo institucional.  
 **Precondiciones**: Ninguna  
 **Pasos**:
+
 1. El usuario navega a la página de login
 2. Ingresa su correo institucional (ej. angel.dominguez@utt.edu.mx)
 3. Ingresa su contraseña
@@ -1153,10 +1193,12 @@ Validar que los flujos completos de usuario funcionen correctamente desde el fro
 ---
 
 #### Flujo 2: Creación de Publicación con Imagen
+
 **ID**: POST-01  
 **Descripción**: Verificar que un usuario pueda crear una publicación con texto e imagen.  
 **Precondiciones**: Usuario autenticado  
 **Pasos**:
+
 1. El usuario hace clic en "Crear publicación"
 2. Escribe el texto de la publicación
 3. Adjunta una imagen desde su dispositivo
@@ -1170,10 +1212,12 @@ Validar que los flujos completos de usuario funcionen correctamente desde el fro
 ---
 
 #### Flujo 3: Envío de Mensaje en Chat Privado
+
 **ID**: CHAT-01  
 **Descripción**: Verificar que dos usuarios puedan intercambiar mensajes en tiempo real.  
 **Precondiciones**: Usuarios A y B son amigos y tienen un chat abierto  
 **Pasos**:
+
 1. Usuario A abre el chat con Usuario B
 2. Usuario A escribe "Hola, ¿cómo estás?"
 3. Usuario A hace clic en "Enviar"
@@ -1188,10 +1232,12 @@ Validar que los flujos completos de usuario funcionen correctamente desde el fro
 ---
 
 #### Flujo 4: Configuración de Privacidad del Perfil
+
 **ID**: PERF-01  
 **Descripción**: Verificar que un usuario pueda cambiar la visibilidad de su perfil.  
 **Precondiciones**: Usuario autenticado  
 **Pasos**:
+
 1. El usuario navega a su perfil
 2. Hace clic en "Editar perfil"
 3. Activa el toggle "Perfil privado"
@@ -1205,10 +1251,12 @@ Validar que los flujos completos de usuario funcionen correctamente desde el fro
 ---
 
 #### Flujo 5: Publicación de Aviso Urgente
+
 **ID**: AVIS-01  
 **Descripción**: Verificar que un docente/admin pueda publicar un aviso urgente y los usuarios lo reciban en tiempo real.  
 **Precondiciones**: Docente autenticado con rol de administrador  
 **Pasos**:
+
 1. El docente navega a "Crear aviso"
 2. Escribe el título y contenido del aviso
 3. Marca la opción "Urgente"
@@ -1224,30 +1272,35 @@ Validar que los flujos completos de usuario funcionen correctamente desde el fro
 
 ### 4.4 Resumen de Ejecución
 
-| ID del Caso | Descripción | Estado |
-|-------------|-------------|--------|
-| AUTH-01 | Registro e inicio de sesión | Pasado |
-| POST-01 | Creación de publicación con imagen | Pasado |
-| CHAT-01 | Envío de mensaje en chat privado | Pasado |
-| PERF-01 | Configuración de privacidad del perfil | Pasado |
-| AVIS-01 | Publicación de aviso urgente | Pasado |
+| ID del Caso | Descripción                            | Estado |
+| ----------- | -------------------------------------- | ------ |
+| AUTH-01     | Registro e inicio de sesión            | Pasado |
+| POST-01     | Creación de publicación con imagen     | Pasado |
+| CHAT-01     | Envío de mensaje en chat privado       | Pasado |
+| PERF-01     | Configuración de privacidad del perfil | Pasado |
+| AVIS-01     | Publicación de aviso urgente           | Pasado |
 
 **Total de pruebas E2E**: 5  
 **Pruebas pasadas**: 5  
 **Pruebas fallidas**: 0  
 **Cobertura de flujos críticos**: 100%
+
 ---
+
 ## 5. Pruebas de Seguridad
 
 ### 5.1 Objetivo
+
 Garantizar que la plataforma Coyotegram proteja la información de los usuarios, valide correctamente las credenciales, y prevenga accesos no autorizados a rutas protegidas.
 
 ### 5.2 Tipos de Pruebas de Seguridad Realizadas
 
 #### 5.2.1 Validación de Autenticación
+
 **ID**: AUTH-01  
 **Descripción**: Verificar que solo correos del dominio @utt.edu.mx puedan autenticarse.  
 **Pasos**:
+
 1. Intentar login con correo externo (ej. usuario@gmail.com)
 2. Verificar respuesta del servidor
 
@@ -1258,9 +1311,11 @@ Garantizar que la plataforma Coyotegram proteja la información de los usuarios,
 ---
 
 #### 5.2.2 Protección de Rutas con JWT
+
 **ID**: AUTH-02  
 **Descripción**: Verificar que las rutas protegidas requieran un token JWT válido.  
 **Pasos**:
+
 1. Hacer petición GET a /api/profile sin header Authorization
 2. Verificar respuesta del servidor
 
@@ -1271,9 +1326,11 @@ Garantizar que la plataforma Coyotegram proteja la información de los usuarios,
 ---
 
 #### 5.2.3 Control de Acceso Basado en Roles (RBAC)
+
 **ID**: AUTH-03  
 **Descripción**: Verificar que usuarios estándar no puedan acceder a rutas de administrador.  
 **Pasos**:
+
 1. Autenticar usuario con rol "estudiante"
 2. Intentar acceso a GET /api/admin/users
 3. Verificar respuesta del servidor
@@ -1285,9 +1342,11 @@ Garantizar que la plataforma Coyotegram proteja la información de los usuarios,
 ---
 
 #### 5.2.4 Prevención de Inyección SQL
+
 **ID**: DB-01  
 **Descripción**: Verificar que las consultas a la base de datos usen parámetros y no concatenación de strings.  
 **Pasos**:
+
 1. Revisar código de los repositorios de Prisma ORM
 2. Verificar que se usen queries parametrizadas
 
@@ -1298,9 +1357,11 @@ Garantizar que la plataforma Coyotegram proteja la información de los usuarios,
 ---
 
 #### 5.2.5 Validación de Tokens JWT
+
 **ID**: AUTH-04  
 **Descripción**: Verificar que tokens expirados o inválidos sean rechazados.  
 **Pasos**:
+
 1. Autenticar usuario y obtener token JWT
 2. Esperar a que el token expire (o modificar manualmente)
 3. Hacer petición a ruta protegida con token expirado
@@ -1313,9 +1374,11 @@ Garantizar que la plataforma Coyotegram proteja la información de los usuarios,
 ---
 
 #### 5.2.6 Aislamiento de Chats Privados
+
 **ID**: CHAT-01  
 **Descripción**: Verificar que un usuario no pueda acceder a mensajes de un chat del que no es miembro.  
 **Pasos**:
+
 1. Usuario A intenta hacer GET a /api/chats/{chat_id_de_B}/messages donde no es miembro
 2. Verificar respuesta del servidor
 
@@ -1327,186 +1390,246 @@ Garantizar que la plataforma Coyotegram proteja la información de los usuarios,
 
 ### 5.3 Resumen de Pruebas de Seguridad
 
-| ID | Descripción | Tipo | Estado |
-|----|-------------|------|--------|
-| AUTH-01 | Validación de dominio @utt.edu.mx | Autenticación | Pasado |
-| AUTH-02 | Protección de rutas con JWT | Autorización | Pasado |
-| AUTH-03 | Control de acceso por roles (RBAC) | Autorización | Pasado |
-| DB-01 | Prevención de inyección SQL | Base de Datos | Pasado |
+| ID      | Descripción                        | Tipo          | Estado |
+| ------- | ---------------------------------- | ------------- | ------ |
+| AUTH-01 | Validación de dominio @utt.edu.mx  | Autenticación | Pasado |
+| AUTH-02 | Protección de rutas con JWT        | Autorización  | Pasado |
+| AUTH-03 | Control de acceso por roles (RBAC) | Autorización  | Pasado |
+| DB-01   | Prevención de inyección SQL        | Base de Datos | Pasado |
 | AUTH-04 | Validación de tokens JWT expirados | Autenticación | Pasado |
-| CHAT-01 | Aislamiento de chats privados | Autorización | Pasado |
+| CHAT-01 | Aislamiento de chats privados      | Autorización  | Pasado |
 
 **Total de pruebas de seguridad**: 6  
 **Pruebas pasadas**: 6  
 **Vulnerabilidades críticas encontradas**: 0
 
 ---
-## BLOQUE 8: Manual de Usuario
 
-## 8. Manual de Usuario - Coyotegram
+## Bloque 8: CI/CD o Automatización de Pruebas
 
-### 8.1 Introducción
-Coyotegram (RedSocialUTT) es una plataforma digital de comunicación diseñada para la comunidad de la Universidad Tecnológica de Torreón (UTT). Permite a estudiantes y docentes interactuar, compartir información académica y mantenerse informados sobre avisos institucionales en tiempo real.
+**Herramienta:** Vercel. Es la que hace el CI/CD de la app y ademas donde estamos hosteando la pagina, dandonos una ventaja al tener el lugar de host a la par que un CI/CD interno por la misma herramienta, ahorrandonos tiempo y recursos, otro punto mas a agregar seria que esta misma genera logging de manera superficial, pero de igual manera nos ayuda a ver mas sobre las request que se hacen a la pagina.
 
-### 8.2 Requisitos del Sistema
-- **Navegador**: Chrome 120+, Firefox 120+, Edge 120+
-- **Conexión a internet**: Requerida
-- **Cuenta institucional**: Correo @utt.edu.mx
+**El flujo:** El código está en GitHub, y cada push a la rama principal hace que Vercel instale las dependencias con pnpm, corra el build y, si pasa, despliegue solo a **redsocialutt-web.vercel.app**. Si el build falla, no se despliega y la versión anterior sigue en línea. Los pull requests generan una vista previa para probar antes de mezclar.
 
-### 8.3 Primeros Pasos
+**Pruebas:** el API tiene pruebas automatizadas con Vitest, y el build con TypeScript valida que el código compile. Si algo falla, el despliegue se detiene.
 
-#### 8.3.1 Acceso a la Plataforma
-1. Abre tu navegador y ve a: **https://redsocialutt.vercel.app**
-2. Verás la pantalla de inicio con el logo de Coyotegram
-3. Haz clic en el botón **"Iniciar sesión con cuenta institucional"**
+**Beneficio:** nada se despliega a mano, cada cambio se verifica antes de salir y si algo sale mal se puede volver a la versión anterior rápido.
 
-#### 8.3.2 Inicio de Sesión
-1. Ingresa tu correo institucional (ejemplo: `angel.dominguez@utt.edu.mx`)
-2. Ingresa tu contraseña
-3. Haz clic en **"Iniciar sesión"**
-4. Si es tu primer acceso, serás redirigido a la configuración inicial de perfil
+## Bloque 9: Despliegue en Producción / Entorno Final
 
-#### 8.3.3 Configuración Inicial de Perfil (Primer Acceso)
-1. Selecciona tu **carrera** del menú desplegable
-2. Elige la visibilidad de tu perfil: **Público** o **Privado**
-3. (Opcional) Sube una foto de perfil desde tu dispositivo
-4. Haz clic en **"Guardar y continuar"**
+El despliegue en producción de Coyotegram se realiza en la nube mediante la plataforma **Vercel**. Tanto el frontend como el backend están desplegados en Vercel, pero como proyectos separados e independientes, cada uno con su propio dominio y su propio ciclo de despliegue.
 
-### 8.4 Navegación Principal
+El frontend es la aplicación web construida con **Next.js**, y el backend es el API construido con **NestJS**. Ambos se comunican entre sí a través de variables de entorno definidas en el archivo .env: el frontend tiene configurada la dirección del backend, de modo que todas las funcionalidades de la aplicación (registro, inicio de sesión, publicaciones y demás) se conectan con el API para funcionar correctamente.
 
-Una vez dentro, verás el **Home** con las siguientes secciones:
+La base de datos está alojada en **Supabase**, también en la nube. Ahí se guarda toda la información que la aplicación necesita persistir: usuarios, publicaciones, comentarios y demás datos. El backend se conecta a Supabase para leer y escribir la información, y el frontend nunca accede directamente a la base de datos, sino únicamente a través del API.
 
-| Ícono | Sección | Descripción |
-|-------|---------|-------------|
-| 🏠 | **Home** | Feed de publicaciones recientes y avisos |
-| 💬 | **Chats** | Mensajería privada y grupos |
-| 🔔 | **Notificaciones** | Avisos urgentes e interacciones |
-| 🔍 | **Búsqueda** | Buscar usuarios, publicaciones y grupos |
-| 👤 | **Perfil** | Tu información y configuración |
+Este esquema, con el frontend y el backend separados en Vercel y la base de datos en Supabase, permite que cada parte se despliegue y se actualice de forma independiente, y que la aplicación esté disponible en internet las 24 horas.
 
-### 8.5 Módulo: Home
+## Bloque 10: Monitoreo y Logging
 
-#### 8.5.1 Ver Publicaciones
-- El feed muestra publicaciones de tus amigos y grupos
-- Cada publicación incluye: autor, contenido, imagen/video, fecha
-- Puedes interactuar con: **Me gusta**, **No me gusta**, **Comentar**, **Compartir**, **Reportar**
+Se reviso la disponibilidad (que la app y la API respondan), el tiempo de respuesta y la tasa de errores. Cuando algo falla, el monitoreo lo detecta y puede enviar una alerta. En Coyotegram se usan las herramientas de Vercel, que muestran el estado de los despliegues y las analíticas de la aplicación.
 
-#### 8.5.2 Crear Publicación
-1. Haz clic en el botón **"Crear publicación"** (arriba del feed)
-2. Escribe el contenido de tu publicación
-3. (Opcional) Adjunta una imagen o video
-4. Haz clic en **"Publicar"**
+Cada petición, cada error y cada inicio de sesión queda guardado con fecha, hora y nivel de severidad (información, advertencia o error). Sirve para investigar qué pasó cuando algo falla. La API de Coyotegram, hecho con NestJS, cuenta con su sistema de Logger, y Vercel captura los logs de la aplicación web.
 
-#### 8.5.3 Ver Avisos Urgentes
-- Los avisos urgentes aparecen destacados en la parte superior del feed
-- Incluyen un ícono de alerta y fondo de color diferente
-- Se actualizan en tiempo real (menos de 3 segundos)
+Actualmente, Vercel ya proporciona los logs de cada despliegue y de la ejecución de la aplicación. Sin embargo, no existe un monitoreo activo con alertas ni un registro centralizado de errores: si el API deja de responder, nadie recibe una notificación automática, y los errores solo se conocen cuando un usuario los reporta. Como propuesta, se plantea implementar un monitoreo de disponibilidad que verifique que la web y la API respondan, y centralizar los errores en una sola herramienta, todo con planes gratuitos.
 
-### 8.6 Módulo: Chats Privados
+## Imagenes pendientes para esta seccion.
 
-#### 8.6.1 Iniciar un Chat Privado
-1. Ve a la sección **Chats**
-2. Haz clic en **"Nuevo chat"**
-3. Busca al usuario por nombre o matrícula
-4. Selecciona el usuario y haz clic en **"Iniciar chat"**
-5. Escribe tu mensaje y presiona **Enter** o haz clic en **"Enviar"**
+# 11. Coyotegram — Manual de Usuario
 
-#### 8.6.2 Enviar Multimedia en Chat
-1. Dentro del chat, haz clic en el ícono de **clip**
-2. Selecciona una imagen o video desde tu dispositivo
-3. (Opcional) Agrega un texto descriptivo
-4. Haz clic en **"Enviar"**
+**Conecta, colabora y crece en tu comunidad universitaria**
 
-#### 8.6.3 Crear un Grupo de Chat
-1. En la sección **Chats**, haz clic en **"Nuevo grupo"**
-2. Selecciona los amigos que quieres agregar (mínimo 2)
-3. Escribe el nombre del grupo
-4. Haz clic en **"Crear grupo"**
-5. El grupo será privado: solo los miembros pueden ver los mensajes
+Red social de la Universidad Tecnológica de Torreón (UTT)
 
-#### 8.6.4 Gestionar Chats
-- **Fijar chat**: Mantén el chat en la parte superior de la lista
-- **Archivar chat**: Oculta el chat sin eliminarlo
-- **Eliminar chat**: Elimina el chat de tu lista (los mensajes se conservan)
+- Dirección de acceso: **https://coyotegram.vercel.app/**
+- Versión del manual: **diciembre de 2026**
+- Capturas reales de la plataforma, tomadas en diciembre de 2026
 
-### 8.7 Módulo: Perfil
+## 11.1. Requisitos y reglas de la cuenta
 
-#### 8.7.1 Ver tu Perfil
-1. Haz clic en el ícono de **Perfil** en la navegación
-2. Verás: tu foto, nombre, matrícula, carrera, biografía y publicaciones
+Antes de registrarte, revisa que cumples con lo siguiente:
 
-#### 8.7.2 Editar Perfil
-1. En tu perfil, haz clic en **"Editar perfil"**
-2. Puedes modificar:
-   - **Biografía**: Descripción personal (máximo 500 caracteres)
-   - **Foto de perfil**: Sube una nueva imagen
-   - **Color de fondo**: Personaliza el color de fondo de tu perfil
-   - **Visibilidad**: Cambia entre perfil público o privado
-3. Haz clic en **"Guardar cambios"**
+| Requisito | Detalle |
+|---|---|
+| **Correo institucional** | Formato de matrícula: de 8 a 10 dígitos seguidos de **@uttcampus.edu.mx**. La plataforma también acepta correos @utt.edu.mx. |
+| **Contraseña** | Mínimo 12 caracteres. La vas a escribir dos veces al registrarte y ambas deben coincidir. |
+| **Nombre y apellidos** | Son obligatorios en el registro; aparecen como tu nombre en publicaciones, comentarios y mensajes. |
+| **Navegador** | Cualquier navegador moderno en computadora o celular, con conexión a internet. |
 
-#### 8.7.3 Configurar Privacidad
-- **Perfil público**: Cualquier usuario de la UTT puede ver tu perfil y publicaciones
-- **Perfil privado**: Solo tus amigos pueden ver tu contenido
-- Para cambiar: Ve a **Perfil** → **Editar perfil** → Activa/desactiva el switch **"Perfil privado"**
+## 11.2. Crear una cuenta (registro)
 
-### 8.8 Módulo: Solicitudes de Amistad
+1. Entra a **coyotegram.vercel.app** y toca el enlace **Regístrate**, que está debajo del botón verde de inicio de sesión.
+2. En la pantalla **Completa tu perfil**, escribe tu correo institucional con formato de matrícula.
+3. Escribe tu **Nombre** y tus **Apellidos** en los dos campos siguientes.
+4. Crea una contraseña de al menos 12 caracteres y repítela en **Confirmar contraseña**.
+5. Toca el botón **Crear perfil universitario**. Mientras se procesa, el botón muestra "Registrando...".
+6. Si ya tenías cuenta, usa el enlace **Inicia sesión** al final de la pantalla.
 
-#### 8.8.1 Enviar Solicitud de Amistad
-1. Busca al usuario en la sección **Búsqueda**
-2. Haz clic en su perfil
-3. Haz clic en el botón **"Enviar solicitud de amistad"**
-4. El usuario recibirá una notificación
+![Figura 1. Pantalla de registro: "Completa tu perfil".](docs/img/01-registro.jpg)
 
-#### 8.8.2 Aceptar o Rechazar Solicitud
-1. Ve a la sección **Notificaciones**
-2. Busca la solicitud de amistad
-3. Haz clic en **"Aceptar"** o **"Rechazar"**
+> **Nota sobre las capturas:** todas las imágenes de este manual son capturas reales de la plataforma en coyotegram.vercel.app. Para cuidar a la comunidad, las capturas muestran solo el flujo de la aplicación y no incluyen contenido ofensivo.
 
-### 8.9 Módulo: Búsqueda
+### Mensajes de error al registrarte
 
-#### 8.9.1 Buscar Usuarios
-1. Ve a la sección **Búsqueda**
-2. Escribe el nombre, matrícula o carrera del usuario
-3. Los resultados se muestran en tiempo real
-4. Haz clic en el usuario para ver su perfil
+| Mensaje | Qué significa y cómo se resuelve |
+|---|---|
+| "El correo debe tener formato de matrícula (ej. 24300019@uttcampus.edu.mx)" | El correo no empieza con 8 a 10 dígitos o no es del dominio correcto. Escríbelo con tu matrícula completa. |
+| "Solo se permiten correos @uttcampus.edu.mx o @utt.edu.mx" | Usaste un correo personal (Gmail, Outlook, etc.). Cambia al correo institucional. |
+| "La contraseña debe tener al menos 12 caracteres" | Alarga tu contraseña hasta llegar a 12 caracteres o más. |
+| "Las contraseñas no coinciden" | El campo de confirmación es distinto. Vuelve a escribir la misma contraseña en ambos campos. |
+| "Error al registrar" | Algo falló al crear la cuenta, por ejemplo que el correo ya esté registrado. Prueba iniciar sesión o revisa tu conexión. |
 
-#### 8.9.2 Buscar Publicaciones
-1. En la sección **Búsqueda**, selecciona la pestaña **"Publicaciones"**
-2. Escribe palabras clave
-3. Se muestran publicaciones que coincidan con tu búsqueda
+## 11.3. Configurar tu perfil por primera vez
 
-#### 8.9.3 Buscar Grupos
-1. En la sección **Búsqueda**, selecciona la pestaña **"Grupos"**
-2. Escribe el nombre del grupo o carrera
-3. Se muestran grupos públicos que coincidan
+Al terminar el registro, la plataforma te lleva a la pantalla **Termina de configurar tu perfil** ("Hazlo tuyo"). Todo en esta pantalla es opcional: puedes completarla en ese momento o tocar **Omitir por ahora** y hacerlo después desde tu perfil.
 
-### 8.10 Módulo: Notificaciones
+1. **Foto de perfil:** toca **Cambiar foto** y elige una imagen JPG, PNG o GIF de máximo 5 MB.
+2. **Matrícula (opcional):** escribe tu matrícula.
+3. **Cuatrimestre (opcional):** elige el tuyo en la lista desplegable.
+4. **Biografía (opcional):** escribe una presentación breve de hasta 500 caracteres. El contador bajo el campo te muestra cuántos llevas.
+5. **Color de fondo de tu perfil (opcional):** elige uno de los colores de la paleta, el que te represente.
+6. **Privacidad del perfil:** decide quién puede ver tu perfil: **Público** o **Privado**.
+7. Para guardar y entrar, toca **Continuar al inicio**. Si prefieres dejarlo para después, toca **Omitir y configurar más tarde**.
 
-#### 8.10.1 Tipos de Notificaciones
-- **Avisos oficiales**: Publicados por docentes o administradores
-- **Interacciones sociales**: Me gusta, comentarios, solicitudes de amistad
-- **Mensajes nuevos**: Notificación de chats privados
+Así se ve la pantalla de configuración inicial. La parte superior tiene tu foto, la matrícula, el cuatrimestre y la biografía; al bajar aparecen el color de fondo y la privacidad.
 
-#### 8.10.2 Gestionar Notificaciones
-- Las notificaciones se ordenan de más reciente a más antigua
-- Haz clic en una notificación para ir al contenido relacionado
-- Las notificaciones leídas se marcan automáticamente
+![Figura 2. Configuración inicial del perfil (parte superior).](docs/img/02-config-perfil-arriba.jpg)
 
-### 8.11 Módulo: Reportes y Bloqueos
+![Figura 3. Configuración inicial del perfil (parte inferior).](docs/img/03-config-perfil-abajo.jpg)
 
-#### 8.11.1 Reportar Contenido
-1. En cualquier publicación, comentario o perfil, haz clic en los **tres puntos** (⋮)
-2. Selecciona **"Reportar"**
-3. Selecciona el motivo: **Contenido ofensivo**, **Spam**, **Información falsa**, **Otro**
-4. (Opcional) Agrega una descripción
-5. Haz clic en **"Enviar reporte"**
+## 11.4. Iniciar sesión
 
-#### 8.11.2 Bloquear Usuario
-1. Ve al perfil del usuario que quieres bloquear
-2. Haz clic en los **tres puntos** (⋮)
-3. Selecciona **"Bloquear usuario"**
-4. Confirma la acción
-5. El usuario bloqueado no podrá ver tu contenido ni enviarte mensajes
+1. Abre la dirección de Coyotegram. Llegas a la pantalla con el título **Tu comunidad te espera**.
+2. Escribe tu correo institucional en el primer campo (muestra el ejemplo tu.correo@uttcampus.edu.mx).
+3. Escribe tu contraseña en el segundo campo.
+4. Toca el botón **Iniciar sesión con UTT**. Mientras entra, el botón muestra "Iniciando sesión...".
+5. Al entrar correctamente llegas a la pantalla principal, el Feed de la Universidad.
+
+![Figura 4. Pantalla de inicio de sesión.](docs/img/04-login.jpg)
+
+> **Si no puedes entrar:** cuando el correo o la contraseña no son correctos, la plataforma muestra el mensaje **"Credenciales incorrectas"**. Revisa que el correo sea el institucional con el que te registraste y que la contraseña esté bien escrita.
+
+## 11.5. Pantalla principal (Inicio)
+
+Al iniciar sesión entras a **Inicio**, el feed de la universidad. La pantalla se organiza así:
+
+| Elemento | Para qué sirve |
+|---|---|
+| **Barra superior** | Logo "Coyotegram — Red Social UTT", buscador "Buscar personas o publicaciones...", enlaces **Inicio**, **Amigos** y **Mensajes**, campana de notificaciones y tu menú (tu nombre). |
+| **Columna izquierda** | Tu tarjeta de perfil (nombre, correo, carrera, cuatrimestre y amigos) y el menú **Feed de la Universidad**, **Avisos UTT** y **Amigos y solicitudes**. |
+| **Centro** | El compositor para crear publicaciones y el feed con las publicaciones de la comunidad. |
+| **Columna derecha** | **AVISOS UTT** con los avisos recientes de la universidad y **MIS AMIGOS** con tus contactos. |
+
+![Figura 5. Pantalla principal (Inicio): barra superior, tarjeta de perfil, compositor y avisos.](docs/img/05-inicio.jpeg)
+
+### Avisos UTT
+
+La sección **Avisos UTT**, en el menú de la izquierda, reúne los avisos oficiales de la universidad. En la pantalla de Inicio también aparece un resumen de avisos recientes; con **Ver todos los avisos** pasas a la lista completa. Los avisos importantes se distinguen con la etiqueta **URGENTE** (por ejemplo, una suspensión de clases).
+
+## 11.6. Crear una publicación
+
+1. En la parte superior del feed está el cuadro con tu foto y el texto **"¿Qué estás pensando...? Comparte con tu comunidad..."**. Tócalo y escribe tu mensaje.
+2. Si quieres adjuntar fotos o videos, toca el botón **Foto/Video** y elige los archivos.
+3. Toca **Publicar**. Mientras se envía, el botón muestra "Publicando..." y tu publicación aparece al principio del feed.
+
+![Figura 6. El compositor para crear una publicación.](docs/img/06-compositor.jpg)
+
+### Lo que ves en cada publicación
+
+Foto, nombre y apellidos del autor, y la hora de publicación. El contador de **aullidos** (así se llaman las reacciones en Coyotegram) y el contador de **comentarios**. Debajo de cada publicación están los botones para reaccionar con un aullido, **Comentar** y **Compartir**.
+
+> **Límites de los adjuntos:** máximo **10 archivos** por publicación, cada uno de hasta **25 MB**, y solo se permiten imágenes o videos. Si te pasas, la plataforma te avisa con mensajes como "Máximo 10 archivos por publicación", "Cada archivo debe pesar máximo 25MB" o "Solo se permiten imágenes o videos".
+
+### Compartir y eliminar
+
+**Compartir:** toca el botón **Compartir** de la publicación. La publicación compartida aparece en el feed indicando que es una publicación compartida, con su contenido original. Si la publicación original ya no existe, verás el aviso "Esta publicación ya no está disponible.".
+
+**Eliminar tu publicación:** en tu propia publicación, toca **Eliminar publicación**. La plataforma te pregunta "¿Eliminar esta publicación?" para confirmar. Confirma y la publicación desaparece del feed.
+
+**Ver más publicaciones:** el feed carga las publicaciones de 10 en 10. Al llegar al final de la lista, toca **Cargar más** para traer las siguientes. Si todavía no hay nada publicado, el feed muestra "Aún no hay publicaciones. ¡Sé el primero en publicar!".
+
+## 11.7. Mi perfil
+
+Entra desde el menú **Mi perfil** o tocando tu nombre en la barra superior. Tu perfil muestra:
+
+- Tu foto (o tus iniciales), tu nombre y apellidos, y tu correo institucional como nombre de usuario (@matrícula).
+- Tu carrera (o "Sin carrera asignada") y tu cuatrimestre.
+- Tu biografía y la universidad a la que perteneces.
+- Los conteos de **Publicaciones** y **Amigos**.
+- La lista de tus publicaciones, en la pestaña **Publicaciones**; la pestaña **Amigos** muestra a tus contactos.
+
+Si todavía no has publicado nada, verás "Aún no publicas nada. Crear mi primera publicación".
+
+![Figura 7. Mi perfil, con tus datos, tus conteos y tus publicaciones.](docs/img/07-perfil.jpg)
+
+Para cambiar tu foto, matrícula, cuatrimestre, biografía, color o privacidad, toca el botón **Editar perfil**: te lleva a la misma pantalla de configuración del registro (sección 3). El botón **Amigos y solicitudes** te lleva a tus contactos y a las solicitudes pendientes.
+
+> **Privacidad:** si configuraste tu perfil como **Privado**, solo podrán verlo las personas que tú permitas. Puedes cambiar esta opción cuando quieras desde Editar perfil.
+
+**Perfiles de otras personas:** toca el nombre o la foto de cualquier autor en el feed para abrir su perfil. Ahí ves su información pública y sus publicaciones; si todavía no ha publicado, aparece "Este usuario aún no tiene publicaciones".
+
+## 11.8. Notificaciones
+
+Toca la **campana** en la barra superior. Se abre un panel con tus notificaciones. Si no tienes ninguna, el panel muestra **"No tienes notificaciones."**.
+
+![Figura 8. Panel de notificaciones.](docs/img/08-notificaciones.jpg)
+
+## 11.9. Mensajes
+
+Entra a **Mensajes** desde la barra superior. La pantalla es la **Lista de Mensajes**: a un lado tus conversaciones y, al abrir una, el historial de mensajes.
+
+![Figura 9. Lista de Mensajes: tus conversaciones y el panel para elegir un chat.](docs/img/09-mensajes.jpg)
+
+### Conversar con alguien
+
+1. Busca la conversación en la lista o usa el campo **Buscar conversaciones...** para filtrarla. Las pestañas **Todos**, **No leídos** y **Grupos** te ayudan a ordenarlas.
+2. Toca la conversación para abrirla. Cada chat muestra el último mensaje y su hora.
+3. Escribe en el campo de mensaje y envíalo. Tus mensajes y los de la otra persona se distinguen por su posición en la pantalla.
+
+### Grupos
+
+La pestaña **Grupos** reúne tus conversaciones en grupo. Para crear un grupo, toca el botón **+** y escribe el nombre del grupo (es obligatorio) y, si quieres, una descripción. Agrega al menos un miembro con el buscador y confirma con **Crear nuevo grupo**. El grupo aparece en tu lista de conversaciones y funciona igual que un chat.
+
+## 11.10. Cerrar sesión
+
+1. Toca tu nombre (o tu foto con iniciales) en la esquina superior derecha para abrir el menú de cuenta.
+2. Toca **Cerrar sesión**, la última opción del menú, en rojo.
+3. La plataforma te regresa a la pantalla de inicio de sesión. En computadoras compartidas, cierra siempre tu sesión.
+
+![Figura 10. Menú de cuenta: Mi perfil, Editar perfil, Amigos y solicitudes y Cerrar sesión.](docs/img/10-menu-cuenta.jpg)
+
+![Figura 11. Después de cerrar sesión vuelves a "Tu comunidad te espera".](docs/img/11-cerrar-sesion.jpg)
+
+## 11.11. Problemas comunes y preguntas frecuentes
+
+### Problemas comunes
+
+| Problema | Solución |
+|---|---|
+| "Credenciales incorrectas" al entrar | Revisa que el correo sea el institucional y que la contraseña sea la correcta, con al menos 12 caracteres. |
+| La pantalla se queda en "Cargando..." | Revisa tu conexión a internet y recarga la página. Si aparece "Ocurrió un error", toca Reintentar. |
+| No me deja registrar un correo personal | Es normal: solo se aceptan correos @uttcampus.edu.mx con formato de matrícula y @utt.edu.mx. |
+| Mi foto de perfil no se sube | Debe ser JPG, PNG o GIF y pesar máximo 5 MB. |
+| No puedo adjuntar un archivo a mi publicación | Solo imágenes o videos, máximo 10 archivos y 25 MB por archivo. |
+| No se crea mi grupo | El grupo necesita nombre y al menos un miembro agregado. |
+| Olvidé completar mi perfil | Entra a Mi perfil y toca Editar perfil; todo se puede completar después, porque en el registro todo era opcional. |
+
+### Preguntas frecuentes
+
+#### ¿Quién puede usar Coyotegram?
+
+Solo la comunidad de la Universidad Tecnológica de Torreón con correo institucional. Sin ese correo no es posible registrarse.
+
+#### ¿Qué son los "aullidos"?
+
+Es el nombre que Coyotegram da a las reacciones en las publicaciones, en lugar del clásico "me gusta". Cada publicación muestra cuántos aullidos lleva.
+
+#### ¿Coyotegram funciona en el celular?
+
+Sí. Puedes entrar desde el navegador de tu celular con la misma dirección, coyotegram.vercel.app, y usar todas las funciones de la plataforma.
+
+> **Convivencia en la comunidad:** Coyotegram es la red social de nuestra universidad. Publica con respeto hacia tus compañeros y hacia la institución: el contenido ofensivo no pertenece a esta comunidad. Si ves una publicación que no cumple las normas, repórtala al área encargada de la plataforma.
+
 
 ## BLOQUE 14: Pruebas funcionales
 
