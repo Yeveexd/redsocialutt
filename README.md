@@ -1520,7 +1520,7 @@ Al iniciar sesión entras a **Inicio**, el feed de la universidad. La pantalla s
 | **Centro** | El compositor para crear publicaciones y el feed con las publicaciones de la comunidad. |
 | **Columna derecha** | **AVISOS UTT** con los avisos recientes de la universidad y **MIS AMIGOS** con tus contactos. |
 
-![Figura 5. Pantalla principal (Inicio): barra superior, tarjeta de perfil, compositor y avisos.](docs/img/05-inicio.jpg)
+![Figura 5. Pantalla principal (Inicio): barra superior, tarjeta de perfil, compositor y avisos.](docs/img/05-inicio.jpeg)
 
 ### Avisos UTT
 
