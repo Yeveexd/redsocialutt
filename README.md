@@ -1510,7 +1510,7 @@ Una vez dentro, verás el **Home** con las siguientes secciones:
 
 ## BLOQUE 14: Pruebas funcionales
 
-Las pruebas funcionales tuvieron como objetivo validar que los casos de uso principales de RedSocialUTT operan de extremo a extremo, desde la interfaz web hasta la API y la base de datos. Se ejecutaron sobre el entorno local, con el frontend en http://localhost:3000, la API en http://localhost:8000 y PostgreSQL como gestor de datos, utilizando cuentas creadas exclusivamente para pruebas y el navegador con las herramientas de desarrollo abiertas para inspeccionar las peticiones HTTP y el estado de la sesión.
+Las pruebas funcionales tuvieron como objetivo validar que los casos de uso principales de RedSocialUTT operan de extremo a extremo, desde la interfaz web hasta la API y la base de datos. 
 
 Cada caso se documenta con identificador único, descripción, precondiciones, datos de prueba, pasos, resultado esperado, resultado obtenido y estado, de modo que cualquier integrante del equipo pueda reproducirlo. Los casos se agrupan por módulo: autenticación, rutas seguras, publicaciones, amistades, mensajería, perfil y avisos.
 
