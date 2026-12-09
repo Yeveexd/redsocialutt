@@ -1339,40 +1339,46 @@ Garantizar que la plataforma Coyotegram proteja la información de los usuarios,
 **Total de pruebas de seguridad**: 6  
 **Pruebas pasadas**: 6  
 **Vulnerabilidades críticas encontradas**: 0
+---
+## Bloque 8: CI/CD o Automatización de Pruebas
 
 ---
-## BLOQUE 8: Manual de Usuario
+## Bloque 9: Despliegue en Producción / Entorno Final
 
-## 8. Manual de Usuario - Coyotegram
+---
+## Bloque 10: Monitoreo y Logging
 
-### 8.1 Introducción
+---
+## BLOQUE 11: Manual de Usuario
+
+### 11.1 Introducción
 Coyotegram (RedSocialUTT) es una plataforma digital de comunicación diseñada para la comunidad de la Universidad Tecnológica de Torreón (UTT). Permite a estudiantes y docentes interactuar, compartir información académica y mantenerse informados sobre avisos institucionales en tiempo real.
 
-### 8.2 Requisitos del Sistema
+### 11.2 Requisitos del Sistema
 - **Navegador**: Chrome 120+, Firefox 120+, Edge 120+
 - **Conexión a internet**: Requerida
 - **Cuenta institucional**: Correo @utt.edu.mx
 
-### 8.3 Primeros Pasos
+### 11.3 Primeros Pasos
 
-#### 8.3.1 Acceso a la Plataforma
+#### 11.3.1 Acceso a la Plataforma
 1. Abre tu navegador y ve a: **https://redsocialutt.vercel.app**
 2. Verás la pantalla de inicio con el logo de Coyotegram
 3. Haz clic en el botón **"Iniciar sesión con cuenta institucional"**
 
-#### 8.3.2 Inicio de Sesión
+#### 11.3.2 Inicio de Sesión
 1. Ingresa tu correo institucional (ejemplo: `angel.dominguez@utt.edu.mx`)
 2. Ingresa tu contraseña
 3. Haz clic en **"Iniciar sesión"**
 4. Si es tu primer acceso, serás redirigido a la configuración inicial de perfil
 
-#### 8.3.3 Configuración Inicial de Perfil (Primer Acceso)
+#### 11.3.3 Configuración Inicial de Perfil (Primer Acceso)
 1. Selecciona tu **carrera** del menú desplegable
 2. Elige la visibilidad de tu perfil: **Público** o **Privado**
 3. (Opcional) Sube una foto de perfil desde tu dispositivo
 4. Haz clic en **"Guardar y continuar"**
 
-### 8.4 Navegación Principal
+### 11.4 Navegación Principal
 
 Una vez dentro, verás el **Home** con las siguientes secciones:
 
@@ -1384,47 +1390,47 @@ Una vez dentro, verás el **Home** con las siguientes secciones:
 | 🔍 | **Búsqueda** | Buscar usuarios, publicaciones y grupos |
 | 👤 | **Perfil** | Tu información y configuración |
 
-### 8.5 Módulo: Home
+### 11.5 Módulo: Home
 
-#### 8.5.1 Ver Publicaciones
+#### 11.5.1 Ver Publicaciones
 - El feed muestra publicaciones de tus amigos y grupos
 - Cada publicación incluye: autor, contenido, imagen/video, fecha
 - Puedes interactuar con: **Me gusta**, **No me gusta**, **Comentar**, **Compartir**, **Reportar**
 
-#### 8.5.2 Crear Publicación
+#### 11.5.2 Crear Publicación
 1. Haz clic en el botón **"Crear publicación"** (arriba del feed)
 2. Escribe el contenido de tu publicación
 3. (Opcional) Adjunta una imagen o video
 4. Haz clic en **"Publicar"**
 
-#### 8.5.3 Ver Avisos Urgentes
+#### 11.5.3 Ver Avisos Urgentes
 - Los avisos urgentes aparecen destacados en la parte superior del feed
 - Incluyen un ícono de alerta y fondo de color diferente
 - Se actualizan en tiempo real (menos de 3 segundos)
 
-### 8.6 Módulo: Chats Privados
+### 11.6 Módulo: Chats Privados
 
-#### 8.6.1 Iniciar un Chat Privado
+#### 11.6.1 Iniciar un Chat Privado
 1. Ve a la sección **Chats**
 2. Haz clic en **"Nuevo chat"**
 3. Busca al usuario por nombre o matrícula
 4. Selecciona el usuario y haz clic en **"Iniciar chat"**
 5. Escribe tu mensaje y presiona **Enter** o haz clic en **"Enviar"**
 
-#### 8.6.2 Enviar Multimedia en Chat
+#### 11.6.2 Enviar Multimedia en Chat
 1. Dentro del chat, haz clic en el ícono de **clip**
 2. Selecciona una imagen o video desde tu dispositivo
 3. (Opcional) Agrega un texto descriptivo
 4. Haz clic en **"Enviar"**
 
-#### 8.6.3 Crear un Grupo de Chat
+#### 11.6.3 Crear un Grupo de Chat
 1. En la sección **Chats**, haz clic en **"Nuevo grupo"**
 2. Selecciona los amigos que quieres agregar (mínimo 2)
 3. Escribe el nombre del grupo
 4. Haz clic en **"Crear grupo"**
 5. El grupo será privado: solo los miembros pueden ver los mensajes
 
-#### 8.6.4 Gestionar Chats
+#### 11.6.4 Gestionar Chats
 - **Fijar chat**: Mantén el chat en la parte superior de la lista
 - **Archivar chat**: Oculta el chat sin eliminarlo
 - **Eliminar chat**: Elimina el chat de tu lista (los mensajes se conservan)
@@ -1435,7 +1441,7 @@ Una vez dentro, verás el **Home** con las siguientes secciones:
 1. Haz clic en el ícono de **Perfil** en la navegación
 2. Verás: tu foto, nombre, matrícula, carrera, biografía y publicaciones
 
-#### 8.7.2 Editar Perfil
+#### 11.7.2 Editar Perfil
 1. En tu perfil, haz clic en **"Editar perfil"**
 2. Puedes modificar:
    - **Biografía**: Descripción personal (máximo 500 caracteres)
@@ -1444,64 +1450,64 @@ Una vez dentro, verás el **Home** con las siguientes secciones:
    - **Visibilidad**: Cambia entre perfil público o privado
 3. Haz clic en **"Guardar cambios"**
 
-#### 8.7.3 Configurar Privacidad
+#### 11.7.3 Configurar Privacidad
 - **Perfil público**: Cualquier usuario de la UTT puede ver tu perfil y publicaciones
 - **Perfil privado**: Solo tus amigos pueden ver tu contenido
 - Para cambiar: Ve a **Perfil** → **Editar perfil** → Activa/desactiva el switch **"Perfil privado"**
 
-### 8.8 Módulo: Solicitudes de Amistad
+### 11.8 Módulo: Solicitudes de Amistad
 
-#### 8.8.1 Enviar Solicitud de Amistad
+#### 11.8.1 Enviar Solicitud de Amistad
 1. Busca al usuario en la sección **Búsqueda**
 2. Haz clic en su perfil
 3. Haz clic en el botón **"Enviar solicitud de amistad"**
 4. El usuario recibirá una notificación
 
-#### 8.8.2 Aceptar o Rechazar Solicitud
+#### 11.8.2 Aceptar o Rechazar Solicitud
 1. Ve a la sección **Notificaciones**
 2. Busca la solicitud de amistad
 3. Haz clic en **"Aceptar"** o **"Rechazar"**
 
-### 8.9 Módulo: Búsqueda
+### 11.9 Módulo: Búsqueda
 
-#### 8.9.1 Buscar Usuarios
+#### 11.9.1 Buscar Usuarios
 1. Ve a la sección **Búsqueda**
 2. Escribe el nombre, matrícula o carrera del usuario
 3. Los resultados se muestran en tiempo real
 4. Haz clic en el usuario para ver su perfil
 
-#### 8.9.2 Buscar Publicaciones
+#### 11.9.2 Buscar Publicaciones
 1. En la sección **Búsqueda**, selecciona la pestaña **"Publicaciones"**
 2. Escribe palabras clave
 3. Se muestran publicaciones que coincidan con tu búsqueda
 
-#### 8.9.3 Buscar Grupos
+#### 11.9.3 Buscar Grupos
 1. En la sección **Búsqueda**, selecciona la pestaña **"Grupos"**
 2. Escribe el nombre del grupo o carrera
 3. Se muestran grupos públicos que coincidan
 
-### 8.10 Módulo: Notificaciones
+### 11.10 Módulo: Notificaciones
 
-#### 8.10.1 Tipos de Notificaciones
+#### 11.10.1 Tipos de Notificaciones
 - **Avisos oficiales**: Publicados por docentes o administradores
 - **Interacciones sociales**: Me gusta, comentarios, solicitudes de amistad
 - **Mensajes nuevos**: Notificación de chats privados
 
-#### 8.10.2 Gestionar Notificaciones
+#### 11.10.2 Gestionar Notificaciones
 - Las notificaciones se ordenan de más reciente a más antigua
 - Haz clic en una notificación para ir al contenido relacionado
 - Las notificaciones leídas se marcan automáticamente
 
-### 8.11 Módulo: Reportes y Bloqueos
+### 11.11 Módulo: Reportes y Bloqueos
 
-#### 8.11.1 Reportar Contenido
+#### 11.11.1 Reportar Contenido
 1. En cualquier publicación, comentario o perfil, haz clic en los **tres puntos** (⋮)
 2. Selecciona **"Reportar"**
 3. Selecciona el motivo: **Contenido ofensivo**, **Spam**, **Información falsa**, **Otro**
 4. (Opcional) Agrega una descripción
 5. Haz clic en **"Enviar reporte"**
 
-#### 8.11.2 Bloquear Usuario
+#### 11.11.2 Bloquear Usuario
 1. Ve al perfil del usuario que quieres bloquear
 2. Haz clic en los **tres puntos** (⋮)
 3. Selecciona **"Bloquear usuario"**
