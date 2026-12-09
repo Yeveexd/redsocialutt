@@ -1623,3 +1623,108 @@ Una vez dentro, verás el **Home** con las siguientes secciones:
 3. Selecciona **"Bloquear usuario"**
 4. Confirma la acción
 5. El usuario bloqueado no podrá ver tu contenido ni enviarte mensajes
+
+## BLOQUE 14: Pruebas funcionales
+
+Las pruebas funcionales tuvieron como objetivo validar que los casos de uso principales de RedSocialUTT operan de extremo a extremo, desde la interfaz web hasta la API y la base de datos. 
+
+Cada caso se documenta con identificador único, descripción, precondiciones, datos de prueba, pasos, resultado esperado, resultado obtenido y estado, de modo que cualquier integrante del equipo pueda reproducirlo. Los casos se agrupan por módulo: autenticación, rutas seguras, publicaciones, amistades, mensajería, perfil y avisos.
+
+Autenticación y registro
+El proceso de registro exige un correo institucional con formato de matrícula de ocho a diez dígitos bajo el dominio uttcampus.edu.mx, una contraseña de al menos doce caracteres y la confirmación de la misma. El formulario rechaza correos con dominio distinto, matrículas con formato inválido, campos obligatorios vacíos y contraseñas que no coinciden, mostrando un mensaje específico en cada caso sin llegar a invocar la API (Figuras 1 y 2). El backend replica estas validaciones mediante reglas de validación declarativas, por lo que una petición directa a la API con datos inválidos también es rechazada con un código 400 (Figura 3).
+
+Cuando los datos son válidos, el sistema crea la cuenta con la contraseña almacenada como hash, asigna el rol de estudiante, inicia sesión automáticamente y redirige al usuario a la pantalla de personalización del perfil (Figura 4). Un intento de registro con un correo ya existente no genera una segunda cuenta, garantizando la unicidad del correo institucional.
+
+El inicio de sesión valida el formato del correo antes de enviar la petición, autentica contra la API y guarda el token de acceso junto con los datos del usuario en el almacenamiento local del navegador. Con credenciales válidas el sistema redirige a /home; con contraseña incorrecta responde con un mensaje de error y mantiene al usuario en la pantalla de acceso; con un correo no registrado muestra un mensaje que enlaza al formulario de registro; y con un correo de dominio no institucional rechaza la operación desde el cliente. Una cuenta con estado distinto de activo recibe un rechazo de autorización (Figura 5).
+
+Rutas seguras y manejo de sesión
+Las rutas privadas de la aplicación (/home, /friends, /search, /post/[postId] y /profile/[userId]) requieren una sesión válida. El acceso directo a cualquiera de ellas sin sesión redirige automáticamente a /login, y la sesión se conserva al recargar la página, de modo que el usuario continúa autenticado mientras el token sea válido (Figura 6). Al cerrar sesión se eliminan el token y los datos del usuario del almacenamiento local y se redirige a la pantalla de acceso, impidiendo la navegación hacia atrás a contenido protegido (Figura 7).
+
+Publicaciones, comentarios y reacciones
+El feed presenta las publicaciones de forma paginada, con la información del autor, la multimedia adjunta y los contadores de reacciones y comentarios. Un usuario autenticado puede crear publicaciones de texto, con imágenes o video, reaccionar y retirar su reacción, comentar y eliminar sus propios comentarios. La eliminación de una publicación está restringida al autor o a un administrador, y las publicaciones de usuarios bloqueados no se muestran en el feed (Figuras 8 y 9).
+
+Amistades y búsqueda
+El módulo de amistades permite enviar solicitudes, aceptarlas o rechazarlas, cancelar una solicitud enviada y consultar el estado de la relación con otro usuario antes de mostrar la acción correspondiente. La búsqueda permite localizar usuarios por nombre, apellidos, matrícula o correo, y también publicaciones por contenido, respetando los bloqueos entre usuarios (Figuras 10 y 11).
+
+Mensajería y chat
+El módulo de mensajería permite crear conversaciones privadas y grupos, enviar mensajes de texto y archivos, y consultar el historial paginado. La recepción de mensajes es en tiempo real mediante Socket.IO, verificada con dos sesiones simultáneas en navegadores distintos: el mensaje enviado en una sesión aparece en la otra sin recargar la página. El acceso a una conversación está restringido a sus miembros, y el envío se bloquea entre usuarios que mantienen un bloqueo activo (Figuras 12 y 13).
+
+Perfil de usuario
+La personalización del perfil permite registrar matrícula, carrera, cuatrimestre, biografía y fotografía, así como editar posteriormente estos datos. El perfil puede consultarse tanto en la vista propia como en la de otro usuario, mostrando la información académica y las publicaciones asociadas (Figura 14).
+
+Avisos y notificaciones
+Los avisos institucionales pueden ser creados únicamente por usuarios con rol de administrador o docente, mientras que el resto de la comunidad puede consultarlos en el inicio. Las notificaciones se generan ante eventos relevantes y el sistema muestra el contador de no leídas, permite marcar una notificación individual o todas como leídas, y actualiza el contador en consecuencia (Figura 15).
+
+Conclusión de las pruebas funcionales
+Los flujos principales de la aplicación operan de extremo a extremo: el usuario puede registrarse, personalizar su perfil, iniciar y cerrar sesión, publicar, interactuar con contenido, gestionar amistades, buscar usuarios y comunicarse por chat en tiempo real. Las validaciones del cliente y del servidor impiden el alta de datos inconsistentes, y las rutas privadas quedan resguardadas detrás de la autenticación.
+
+Pruebas de Seguridad
+Las pruebas de seguridad se diseñaron siguiendo las categorías del proyecto OWASP Top 10 aplicadas a los flujos reales del sistema. Se utilizaron dos enfoques complementarios: pruebas sobre la interfaz con las herramientas de desarrollo del navegador y pruebas directas contra la API con curl y Postman, de manera que los controles se verifican tanto en el cliente como en el servidor. Para cada caso se definió el resultado esperado (código HTTP y comportamiento) y se contrastó con el resultado obtenido.
+
+Validación de autenticación
+Todos los endpoints que manipulan información de la comunidad exigen un token JWT válido enviado en la cabecera Authorization. Una petición sin token recibe 401 Unauthorized; un token con formato inválido, con firma alterada o con el algoritmo declarado como none también es rechazado con 401, lo que confirma que la firma se verifica y que no es posible falsificar la identidad cambiando el payload. Los tokens expiran una hora después de su emisión.
+
+Autorización y control de roles
+La autorización por roles no confía en el contenido del token: el guard correspondiente revalida en la base de datos que la cuenta exista, esté activa y tenga el rol requerido. Por ello, un usuario con rol de estudiante no puede crear avisos institucionales, mientras que administradores y docentes sí pueden hacerlo. Una cuenta suspendida pierde el acceso aunque conserve un token vigente.
+
+Protección de rutas
+La protección se aplica en dos capas. En el frontend, las rutas privadas redirigen al inicio de sesión cuando no existe una sesión válida. En el backend, cada controlador protegido responde 401 ante peticiones sin credenciales, de modo que ocultar un elemento de la interfaz no es la única defensa: aunque un atacante conozca la URL o el endpoint, la API rechaza la operación.
+
+Control de acceso a recursos (IDOR)
+Se definieron casos para comprobar que un usuario no puede consultar ni modificar recursos pertenecientes a terceros cambiando el identificador en la petición: perfiles, publicaciones, mensajes, conversaciones y notificaciones. Cada operación se contrasta con el identificador del usuario autenticado antes de ejecutarse. Los resultados particulares de esta batería se documentan en la sección de Gestión de Defectos.
+
+Inyección SQL
+El acceso a datos se realiza exclusivamente a través de Prisma, que parametriza las consultas y no permite concatenar SQL arbitrario; el código no contiene consultas crudas. Se enviaron cadenas con comillas, operadores lógicos y comentarios SQL en los campos de correo y en la búsqueda, sin que se produjera alteración de las consultas ni acceso a datos no autorizados. Las validaciones de formato rechazan además los valores que no corresponden al tipo esperado.
+
+Cross-Site Scripting (XSS)
+La interfaz se construye con React, que escapa por defecto el contenido interpolado, y el proyecto no utiliza dangerouslySetInnerHTML ni inserción directa de HTML. Se probaron cargas con etiquetas script y manejadores de eventos en publicaciones, comentarios y biografía de perfil; el contenido se muestra como texto y no se ejecuta.
+
+Cross-Site Request Forgery (CSRF)
+La autenticación se basa en un token Bearer enviado en una cabecera, no en cookies de sesión, y el inicio de sesión no emite cookies. Adicionalmente, el CORS está restringido al origen del frontend y rechaza orígenes externos. En consecuencia, una página de terceros no puede reutilizar la sesión del usuario para ejecutar acciones en su nombre, por lo que el vector de CSRF no es explotable en esta arquitectura.
+
+Manejo de tokens
+El token se firma con un secreto de longitud suficiente, se valida en cada petición y expira en una hora. El almacenamiento del token en el cliente se realiza en el almacenamiento local, lo que implica que la defensa frente a XSS depende de las medidas descritas en el apartado anterior. La revocación de sesiones se documenta en la sección de defectos.
+
+Configuración del servidor
+Se verificó que el CORS solo autoriza el origen del frontend y no refleja orígenes arbitrarios. La carga de archivos limita el tamaño a cinco megabytes y restringe los tipos permitidos a imágenes y video, validando además el MIME declarado, y la descarga de archivos bloquea rutas con .. para impedir el recorrido de directorios. El secreto JWT se valida al arranque y la aplicación no inicia si no alcanza la longitud mínima.
+
+Conclusión de las pruebas de seguridad
+La aplicación cuenta con controles de autenticación, autorización por roles, validación de entradas y configuración de CORS que resisten los ataques más comunes sobre los flujos probados. Las debilidades identificadas se registran a continuación con su severidad y estado, y constituyen el plan de corrección del equipo.
+
+Gestión de Defectos
+Cada caso de prueba cuyo resultado no coincide con el esperado se registra como defecto con identificador, título, severidad, pasos para reproducir, resultado esperado, resultado obtenido, estado y evidencia. Se utiliza la siguiente escala de severidad: Crítica cuando compromete datos o permite acceso no autorizado; Alta cuando afecta la integridad o disponibilidad de la información; Media cuando produce un comportamiento incorrecto sin compromiso directo; y Baja cuando afecta la calidad o la experiencia sin impacto funcional. Los estados posibles son Abierto, En corrección y Cerrado.
+
+Defectos funcionales
+DEF-FUN-01 — Recuperación de contraseña no implementada (Alta, Abierto). El modelo de verificaciones de correo existe en la base de datos, pero ningún endpoint ni pantalla ofrece el flujo de recuperación. El resultado esperado es que el usuario pueda solicitar un enlace o código de restablecimiento desde la pantalla de acceso; el resultado obtenido es que la opción no existe. Falta implementar el endpoint, el envío de correo y la pantalla correspondiente.
+
+DEF-FUN-02 — Rutas semiprotegidas sin redirección (Media, Abierto). Las pantallas de chat y de personalización de perfil no redirigen al inicio de sesión cuando no existe sesión activa; únicamente muestran un mensaje de error. El resultado esperado es la redirección automática, igual que en el resto de rutas privadas.
+
+DEF-FUN-03 — Correo duplicado devuelve error interno (Media, Abierto). Un intento de registro con un correo ya existente responde con código 500 y el mensaje genérico "Error al crear el usuario". El resultado esperado es un código 409 con un mensaje que indique que la cuenta ya existe.
+
+DEF-FUN-04 — Validación de dominio inconsistente (Baja, Abierto). El registro exige el formato de matrícula bajo uttcampus.edu.mx, mientras que el inicio de sesión acepta también el dominio utt.edu.mx. Debe unificarse el criterio en ambos formularios y en el backend.
+
+Defectos de seguridad
+DEF-SEG-01 — Listado de usuarios sin autenticación (Crítica, Abierto). El endpoint GET /user responde con código 200 sin requerir token y devuelve la totalidad de los usuarios, incluido el campo password_hash. El resultado esperado es 401 y la eliminación del campo sensible de cualquier respuesta. Debe aplicarse el guard de autenticación y excluir explícitamente los campos sensibles.
+
+DEF-SEG-02 — Perfil público expone el hash de la contraseña (Crítica, Abierto). GET /profiles/:id no exige sesión y su respuesta incluye el objeto completo del usuario, con password_hash. Debe seleccionarse únicamente la información pública del perfil.
+
+DEF-SEG-03 — Edición de perfil ajeno sin autenticación ni verificación de propiedad (Crítica, Abierto). PUT /profiles/:id acepta peticiones sin token y actualiza el perfil indicado en la URL sin comprobar que pertenezca al usuario autenticado. Debe exigir autenticación y verificar que el identificador coincida con la sesión, además de restringir los campos modificables.
+
+DEF-SEG-04 — Creación de perfiles y carga de archivos sin autenticación (Alta, Abierto). POST /profiles y POST /storage/upload responden con errores de validación en lugar de 401, lo que indica que procesan la petición sin exigir sesión. Ambos deben incorporar el guard de autenticación, y la carga de archivos debe asociarse al usuario que la realiza.
+
+DEF-SEG-05 — Ausencia de límite de intentos de autenticación (Alta, Abierto). Doce intentos de inicio de sesión fallidos consecutivos respondieron todos con 401, sin bloqueo ni código 429. Debe incorporarse una política de limitación de intentos por cuenta y por dirección IP.
+
+DEF-SEG-06 — Enumeración de cuentas (Media, Abierto). El inicio de sesión distingue entre "no existe una cuenta registrada con este correo" y "la contraseña es incorrecta", lo que permite averiguar qué correos están registrados. Debe devolverse un mensaje genérico para ambos casos.
+
+DEF-SEG-07 — El registro devuelve el hash de la contraseña (Alta, Abierto). La respuesta de POST /user incluye el registro completo del usuario, con password_hash. Debe devolverse únicamente la información pública necesaria para continuar el flujo.
+
+DEF-SEG-08 — Token en almacenamiento local y cierre de sesión sin revocación (Media, Abierto). El token se guarda en localStorage, accesible desde JavaScript, y al cerrar sesión solo se elimina del cliente: el token sigue siendo válido hasta su expiración. Se recomienda migrar a una cookie HttpOnly con SameSite o implementar una lista de revocación.
+
+DEF-SEG-09 — Asignación masiva en la actualización de perfil (Media, Abierto). El cuerpo de PUT /profiles/:id se envía directamente al actualizador de la base de datos, sin lista blanca de campos, lo que permitiría modificar atributos no previstos, incluido el identificador del propietario. Debe definirse un DTO con los campos permitidos.
+
+DEF-SEG-10 — Cabeceras de seguridad ausentes (Baja, Abierto). Las respuestas no incluyen Content-Security-Policy, X-Frame-Options, X-Content-Type-Options ni Strict-Transport-Security, y se expone X-Powered-By. Debe incorporarse Helmet y deshabilitar la cabecera de tecnología.
+
+DEF-SEG-11 — Prueba E2E desactualizada (Media, Abierto). La prueba app.e2e-spec.ts espera una ruta raíz que ya no existe en la aplicación, por lo que la suite de extremo a extremo falla y no aporta cobertura. Debe reescribirse con los flujos actuales.
+
+Acciones pendientes
+La prioridad de corrección es la siguiente: primero los defectos críticos de exposición y escritura no autorizada (DEF-SEG-01 a DEF-SEG-03), aplicando guards y listas blancas de campos; después los de severidad alta (DEF-SEG-04, DEF-SEG-05 y DEF-SEG-07), incorporando autenticación en perfiles y archivos, limitación de intentos y saneamiento de respuestas; finalmente los de severidad media y baja (DEF-SEG-06, DEF-SEG-08 a DEF-SEG-11) y los funcionales (DEF-FUN-01 a DEF-FUN-04). Cada corrección deberá reejecutar el caso de prueba asociado y actualizar su estado a "Cerrado" con la evidencia correspondiente.

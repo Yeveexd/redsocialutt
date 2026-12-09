@@ -1,5 +1,16 @@
-import { Controller, Post, UploadedFile, UseInterceptors, BadRequestException } from '@nestjs/common'
+import {
+  BadRequestException,
+  Controller,
+  Get,
+  NotFoundException,
+  Post,
+  Req,
+  Res,
+  UploadedFile,
+  UseInterceptors,
+} from '@nestjs/common'
 import { FileInterceptor } from '@nestjs/platform-express'
+import type { Request, Response } from 'express'
 import { StorageService } from './storage.services.js'
 
 type ArchivoSubido = {
@@ -24,6 +35,20 @@ export class StorageController {
       file.buffer,
       file.mimetype,
     )
-    return { key, url: await this.storage.urlFirmada(key) }
+    // URL permanente: /storage/file/<key> genera una URL firmada nueva en cada visita.
+    return { key, url: this.storage.urlPermanente(key) }
+  }
+
+  /** GET /storage/file/<key> — redirige a una URL firmada recién generada. */
+  @Get('file/*path')
+  async file(@Req() req: Request, @Res() res: Response) {
+    const prefijo = '/storage/file/'
+    const inicio = req.path.indexOf(prefijo)
+    const key = inicio >= 0 ? decodeURIComponent(req.path.slice(inicio + prefijo.length)) : ''
+    if (!key || key.includes('..')) throw new NotFoundException('Archivo no encontrado')
+
+    const url = await this.storage.urlFirmada(key)
+    res.setHeader('Cache-Control', 'private, max-age=3000')
+    return res.redirect(302, url)
   }
 }
