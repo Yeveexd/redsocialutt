@@ -1,18 +1,24 @@
-import { Test, TestingModule } from '@nestjs/testing';
-import { MessagesController } from './messages.controller.js';
+import { Test, TestingModule } from "@nestjs/testing";
+import { JwtAuthGuard } from "../auth/jwt-auth.guard.js";
+import { MessagesController } from "./messages.controller.js";
+import { MessagesService } from "./messages.service.js";
 
-describe('MessagesController', () => {
+describe("MessagesController", () => {
   let controller: MessagesController;
 
   beforeEach(async () => {
     const module: TestingModule = await Test.createTestingModule({
       controllers: [MessagesController],
-    }).compile();
+      providers: [{ provide: MessagesService, useValue: {} }],
+    })
+      .overrideGuard(JwtAuthGuard)
+      .useValue({ canActivate: () => true })
+      .compile();
 
     controller = module.get<MessagesController>(MessagesController);
   });
 
-  it('should be defined', () => {
+  it("should be defined", () => {
     expect(controller).toBeDefined();
   });
 });

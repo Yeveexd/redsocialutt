@@ -1,23 +1,75 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
+import Link from "next/link";
+import { API_URL, saveSession } from "@/lib/api";
 
 export default function LoginPage() {
+  const router = useRouter();
+  const [correo, setCorreo] = useState("");
+  const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const [noAccount, setNoAccount] = useState(false);
 
-  const handleLogin = async () => {
-    setLoading(true);
+  const handleLogin = async (e: React.FormEvent) => {
+    e.preventDefault();
     setError("");
+    setNoAccount(false);
 
-    setTimeout(() => {
+    const email = correo.trim().toLowerCase();
+    if (!/^[^\s@]+@(uttcampus\.edu\.mx|utt\.edu\.mx)$/.test(email)) {
+      setError("Solo se permiten correos @uttcampus.edu.mx o @utt.edu.mx");
+      return;
+    }
+    if (!password) {
+      setError("Escribe tu contraseña");
+      return;
+    }
+
+    setLoading(true);
+
+    try {
+      let res: Response;
+      try {
+        res = await fetch(`${API_URL}/user/login`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            correo_institucional: email,
+            password_hash: password,
+          }),
+        });
+      } catch {
+        throw new Error(
+          "No se pudo conectar con el servidor. Revisa tu conexión e intenta de nuevo.",
+        );
+      }
+
+      const data = await res.json().catch(() => ({}));
+
+      if (!res.ok) {
+        const msg = Array.isArray(data.message)
+          ? data.message.join(", ")
+          : data.message;
+        if (typeof msg === "string" && msg.includes("No existe una cuenta")) {
+          setNoAccount(true);
+        }
+        throw new Error(msg || "No se pudo iniciar sesión");
+      }
+
+      saveSession(data.access_token, data.user);
+      router.push("/home");
+    } catch (err: unknown) {
+      setError(err instanceof Error ? err.message : "No se pudo iniciar sesión");
+    } finally {
       setLoading(false);
-      setError("Correo institucional requerido");
-    }, 1500);
+    }
   };
 
   return (
-    <div className="bg-white rounded-t-3xl p-8 shadow-lg">
+    <div className="bg-white rounded-3xl shadow-xl p-8">
       <h2 className="text-xl font-bold text-center text-gray-800 mb-1">
         Tu comunidad te espera
       </h2>
@@ -25,60 +77,49 @@ export default function LoginPage() {
         Accede con tu cuenta institucional y conecta con la UTT.
       </p>
 
-      <button
-        onClick={handleLogin}
-        disabled={loading}
-        className="w-full border border-gray-300 rounded-lg py-3 px-4 flex items-center justify-center gap-3 hover:bg-gray-50 transition disabled:opacity-50 disabled:cursor-not-allowed"
-      >
-        {loading ? (
-          <span className="animate-spin h-5 w-5 border-2 border-green-800 border-t-transparent rounded-full"></span>
-        ) : (
-          <span className="font-bold text-green-800 text-sm">UTT</span>
+      <form onSubmit={handleLogin} className="space-y-4">
+        <input
+          type="email"
+          placeholder="tu.correo@uttcampus.edu.mx"
+          value={correo}
+          onChange={(e) => setCorreo(e.target.value)}
+          className="w-full border border-gray-300 rounded-lg px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#1B4D3E]"
+          required
+        />
+        <input
+          type="password"
+          placeholder="Contraseña"
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+          className="w-full border border-gray-300 rounded-lg px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#1B4D3E]"
+          required
+        />
+
+        {error && (
+          <div className="text-red-600 text-xs text-center bg-red-50 border border-red-100 rounded-lg p-2">
+            <p>{error}</p>
+            {noAccount && (
+              <Link href="/register" className="font-bold underline">
+                Crear una cuenta con este correo
+              </Link>
+            )}
+          </div>
         )}
-        <span className="text-gray-700 font-medium text-sm">
-          {loading
-            ? "Conectando con tu cuenta UTT..."
-            : "Iniciar sesión con UTT"}
-        </span>
-      </button>
 
-      <p className="text-center text-xs text-gray-400 mt-4">
-        Solo cuentas @utt.edu.mx
-      </p>
+        <button
+          type="submit"
+          disabled={loading}
+          className="w-full bg-[#1B4D3E] text-white font-bold py-3 rounded-lg hover:bg-[#143d31] transition disabled:opacity-50"
+        >
+          {loading ? "Iniciando sesión..." : "Iniciar sesión con UTT"}
+        </button>
+      </form>
 
-      {error && (
-        <div className="flex items-center justify-center gap-1 mt-3">
-          <svg
-            className="w-4 h-4 text-red-500"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={2}
-              d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
-            />
-          </svg>
-          <p className="text-red-500 text-xs font-medium">{error}</p>
-        </div>
-      )}
-
-      {/* 
-      <div className="flex items-center justify-center gap-1 mt-3">
-        <svg className="w-4 h-4 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-        </svg>
-        <p className="text-green-600 text-xs font-medium">Cuenta verificada. Todo listo.</p>
-      </div>
-      */}
-
-      <p className="text-center text-sm text-gray-600 mt-6">
+      <p className="text-center text-sm text-gray-600 mt-4">
         ¿Primera vez aquí?{" "}
         <a
           href="/register"
-          className="text-green-700 font-bold hover:underline"
+          className="text-[#1B4D3E] font-bold hover:underline"
         >
           Regístrate
         </a>

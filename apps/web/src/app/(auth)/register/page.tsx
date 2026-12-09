@@ -1,38 +1,87 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
+import Link from "next/link";
+import { API_URL, saveSession } from "@/lib/api";
 
 export default function RegisterPage() {
-  const [formData, setFormData] = useState({
-    correo: "",
+  const router = useRouter();
+  const [form, setForm] = useState({
     nombre: "",
-    matricula: "",
-    carrera: "",
-    aceptaTerminos: false,
+    apellidos: "",
+    correo: "",
+    password: "",
+    confirm: "",
   });
-
+  const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setForm({ ...form, [e.target.name]: e.target.value });
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError("");
 
-    if (!formData.correo.endsWith("@utt.edu.mx")) {
-      setError("Solo se permiten correos institucionales @utt.edu.mx");
+    if (!/^[0-9]{8,10}@uttcampus\.edu\.mx$/.test(form.correo)) {
+      setError(
+        "El correo debe tener formato de matrícula (ej. 24300019@uttcampus.edu.mx)",
+      );
       return;
     }
 
-    if (!formData.nombre || !formData.matricula || !formData.carrera) {
-      setError("Todos los campos son obligatorios");
+    if (form.password.length < 12) {
+      setError("La contraseña debe tener al menos 12 caracteres");
       return;
     }
 
-    if (!formData.aceptaTerminos) {
-      setError("Debes aceptar el aviso de privacidad");
+    if (form.password !== form.confirm) {
+      setError("Las contraseñas no coinciden");
       return;
     }
 
-    console.log("Registrando:", formData);
+    setLoading(true);
+
+    try {
+      const res = await fetch(`${API_URL}/user`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          nombre: form.nombre.trim(),
+          apellidos: form.apellidos.trim(),
+          correo_institucional: form.correo.toLowerCase(),
+          password_hash: form.password,
+        }),
+      });
+
+      if (!res.ok) {
+        const data = await res.json();
+        throw new Error(data.message || "Error al registrar");
+      }
+
+      const loginRes = await fetch(`${API_URL}/user/login`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          correo_institucional: form.correo.toLowerCase(),
+          password_hash: form.password,
+        }),
+      });
+
+      if (loginRes.ok) {
+        const data = await loginRes.json();
+        saveSession(data.access_token, data.user);
+        router.push("/setup-profile");
+      } else {
+        router.push("/login?registered=true");
+      }
+    } catch (err: any) {
+      setError(err.message);
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -45,102 +94,77 @@ export default function RegisterPage() {
       </p>
 
       <form onSubmit={handleSubmit} className="space-y-4">
-        <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">
-            Correo institucional
-          </label>
-          <input
-            type="email"
-            placeholder="tu.correo@utt.edu.mx"
-            value={formData.correo}
-            onChange={(e) =>
-              setFormData({ ...formData, correo: e.target.value })
-            }
-            className="w-full border border-gray-300 rounded-lg px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#1B4D3E]"
-          />
-        </div>
+        <input
+          type="email"
+          name="correo"
+          placeholder="24300019@uttcampus.edu.mx"
+          value={form.correo}
+          onChange={handleChange}
+          className="w-full border border-gray-300 rounded-lg px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#1B4D3E]"
+          required
+        />
 
         <div className="grid grid-cols-2 gap-3">
-          <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">
-              Nombre
-            </label>
-            <input
-              type="text"
-              placeholder="Ana López"
-              value={formData.nombre}
-              onChange={(e) =>
-                setFormData({ ...formData, nombre: e.target.value })
-              }
-              className="w-full border border-gray-300 rounded-lg px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#1B4D3E]"
-            />
-          </div>
-          <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">
-              Matrícula
-            </label>
-            <input
-              type="text"
-              placeholder="24330010"
-              value={formData.matricula}
-              onChange={(e) =>
-                setFormData({ ...formData, matricula: e.target.value })
-              }
-              className="w-full border border-gray-300 rounded-lg px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#1B4D3E]"
-            />
-          </div>
-        </div>
-
-        <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">
-            Programa educativo
-          </label>
-          <select
-            value={formData.carrera}
-            onChange={(e) =>
-              setFormData({ ...formData, carrera: e.target.value })
-            }
-            className="w-full border border-gray-300 rounded-lg px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#1B4D3E] bg-white"
-          >
-            <option value="">Selecciona tu carrera</option>
-            <option value="ti">Tecnologías de la Información</option>
-            <option value="mecatronica">Mecatrónica</option>
-            <option value="industrial">Ingeniería Industrial</option>
-            <option value="gestion">Gestión Empresarial</option>
-            <option value="ambiental">Desarrollo Sustentable</option>
-          </select>
-        </div>
-
-        <div className="flex items-start gap-2">
           <input
-            type="checkbox"
-            id="terminos"
-            checked={formData.aceptaTerminos}
-            onChange={(e) =>
-              setFormData({ ...formData, aceptaTerminos: e.target.checked })
-            }
-            className="mt-1 w-4 h-4 accent-[#1B4D3E]"
+            type="text"
+            name="nombre"
+            placeholder="Nombre"
+            value={form.nombre}
+            onChange={handleChange}
+            className="w-full border border-gray-300 rounded-lg px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#1B4D3E]"
+            required
           />
-          <label htmlFor="terminos" className="text-xs text-gray-600">
-            Acepto el aviso de privacidad y las normas de la comunidad UTT.
-          </label>
+          <input
+            type="text"
+            name="apellidos"
+            placeholder="Apellidos"
+            value={form.apellidos}
+            onChange={handleChange}
+            className="w-full border border-gray-300 rounded-lg px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#1B4D3E]"
+            required
+          />
         </div>
+
+        <input
+          type="password"
+          name="password"
+          placeholder="Contraseña (mín. 12 caracteres)"
+          value={form.password}
+          onChange={handleChange}
+          className="w-full border border-gray-300 rounded-lg px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#1B4D3E]"
+          required
+          minLength={12}
+        />
+        <input
+          type="password"
+          name="confirm"
+          placeholder="Confirmar contraseña"
+          value={form.confirm}
+          onChange={handleChange}
+          className="w-full border border-gray-300 rounded-lg px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#1B4D3E]"
+          required
+          minLength={12}
+        />
 
         {error && <p className="text-red-500 text-xs text-center">{error}</p>}
 
         <button
           type="submit"
-          className="w-full bg-[#1B4D3E] text-white font-bold py-3 rounded-lg hover:bg-[#143d31] transition"
+          disabled={loading}
+          className="w-full bg-[#1B4D3E] text-white font-bold py-3 rounded-lg hover:bg-[#143d31] transition disabled:opacity-50"
         >
-          Crear perfil universitario
+          {loading ? "Registrando..." : "Crear perfil universitario"}
         </button>
       </form>
 
       <p className="text-center text-sm text-gray-600 mt-4">
         ¿Ya tienes cuenta?{" "}
-        <a href="/login" className="text-[#1B4D3E] font-bold hover:underline">
-          Volver a iniciar sesión
-        </a>
+        <Link
+          href="/login"
+          className="text-[#1B4D3E] font-bold hover:underline"
+        >
+          Inicia sesión
+        </Link>
       </p>
     </div>
   );
