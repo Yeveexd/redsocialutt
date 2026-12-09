@@ -6,7 +6,7 @@ WORKDIR /repo
 COPY . .
 RUN pnpm install --frozen-lockfile --filter "api..."
 WORKDIR /repo/apps/api
-RUN pnpm run build
+RUN NODE_OPTIONS=--max-old-space-size=1536 pnpm run build
 ENV NODE_ENV=production
 ENV PORT=8080
 EXPOSE 8080
