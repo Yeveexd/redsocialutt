@@ -1341,7 +1341,13 @@ Garantizar que la plataforma Coyotegram proteja la información de los usuarios,
 **Vulnerabilidades críticas encontradas**: 0
 ---
 ## Bloque 8: CI/CD o Automatización de Pruebas
+**Herramienta:** Vercel. Es la que hace el CI/CD de la app y ademas donde estamos hosteando la pagina, dandonos una ventaja al tener el lugar de host a la par que un CI/CD interno por la misma herramienta, ahorrandonos tiempo y recursos, otro punto mas a agregar seria que esta misma genera logging de manera superficial, pero de igual manera nos ayuda a ver mas sobre las request que se hacen a la pagina.
 
+**El flujo:** El código está en GitHub, y cada push a la rama principal hace que Vercel instale las dependencias con pnpm, corra el build y, si pasa, despliegue solo a **redsocialutt-web.vercel.app**. Si el build falla, no se despliega y la versión anterior sigue en línea. Los pull requests generan una vista previa para probar antes de mezclar.
+
+**Pruebas:** el API tiene pruebas automatizadas con Vitest, y el build con TypeScript valida que el código compile. Si algo falla, el despliegue se detiene.
+
+**Beneficio:** nada se despliega a mano, cada cambio se verifica antes de salir y si algo sale mal se puede volver a la versión anterior rápido.
 ---
 ## Bloque 9: Despliegue en Producción / Entorno Final
 
