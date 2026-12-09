@@ -1435,194 +1435,215 @@ Actualmente, Vercel ya proporciona los logs de cada despliegue y de la ejecució
 
 ## Imagenes pendientes para esta seccion.
 
-## BLOQUE 11: Manual de Usuario
+# 11. Coyotegram — Manual de Usuario
 
-### 11.1 Introducción
+**Conecta, colabora y crece en tu comunidad universitaria**
 
-Coyotegram (RedSocialUTT) es una plataforma digital de comunicación diseñada para la comunidad de la Universidad Tecnológica de Torreón (UTT). Permite a estudiantes y docentes interactuar, compartir información académica y mantenerse informados sobre avisos institucionales en tiempo real.
+Red social de la Universidad Tecnológica de Torreón (UTT)
 
-### 11.2 Requisitos del Sistema
+- Dirección de acceso: **coyotegram.vercel.app**
+- Versión del manual: **diciembre de 2026**
+- Capturas reales de la plataforma, tomadas en diciembre de 2026
 
-- **Navegador**: Chrome 120+, Firefox 120+, Edge 120+
-- **Conexión a internet**: Requerida
-- **Cuenta institucional**: Correo @utt.edu.mx
+## Contenido
 
-### 11.3 Primeros Pasos
+1. [Requisitos y reglas de la cuenta](#1-requisitos-y-reglas-de-la-cuenta)
+2. [Crear una cuenta (registro)](#2-crear-una-cuenta-registro)
+3. [Configurar tu perfil por primera vez](#3-configurar-tu-perfil-por-primera-vez)
+4. [Iniciar sesión](#4-iniciar-sesión)
+5. [Pantalla principal (Inicio)](#5-pantalla-principal-inicio)
+6. [Crear una publicación](#6-crear-una-publicación)
+7. [Mi perfil](#7-mi-perfil)
+8. [Notificaciones](#8-notificaciones)
+9. [Mensajes](#9-mensajes)
+10. [Cerrar sesión](#10-cerrar-sesión)
+11. [Problemas comunes y preguntas frecuentes](#11-problemas-comunes-y-preguntas-frecuentes)
 
-#### 11.3.1 Acceso a la Plataforma
+## 11.1. Requisitos y reglas de la cuenta
 
-1. Abre tu navegador y ve a: **https://redsocialutt.vercel.app**
-2. Verás la pantalla de inicio con el logo de Coyotegram
-3. Haz clic en el botón **"Iniciar sesión con cuenta institucional"**
+Antes de registrarte, revisa que cumples con lo siguiente:
 
-#### 11.3.2 Inicio de Sesión
+| Requisito | Detalle |
+|---|---|
+| **Correo institucional** | Formato de matrícula: de 8 a 10 dígitos seguidos de **@uttcampus.edu.mx**. La plataforma también acepta correos @utt.edu.mx. |
+| **Contraseña** | Mínimo 12 caracteres. La vas a escribir dos veces al registrarte y ambas deben coincidir. |
+| **Nombre y apellidos** | Son obligatorios en el registro; aparecen como tu nombre en publicaciones, comentarios y mensajes. |
+| **Navegador** | Cualquier navegador moderno en computadora o celular, con conexión a internet. |
 
-1. Ingresa tu correo institucional (ejemplo: `angel.dominguez@utt.edu.mx`)
-2. Ingresa tu contraseña
-3. Haz clic en **"Iniciar sesión"**
-4. Si es tu primer acceso, serás redirigido a la configuración inicial de perfil
+## 11.2. Crear una cuenta (registro)
 
-#### 11.3.3 Configuración Inicial de Perfil (Primer Acceso)
+1. Entra a **coyotegram.vercel.app** y toca el enlace **Regístrate**, que está debajo del botón verde de inicio de sesión.
+2. En la pantalla **Completa tu perfil**, escribe tu correo institucional con formato de matrícula.
+3. Escribe tu **Nombre** y tus **Apellidos** en los dos campos siguientes.
+4. Crea una contraseña de al menos 12 caracteres y repítela en **Confirmar contraseña**.
+5. Toca el botón **Crear perfil universitario**. Mientras se procesa, el botón muestra "Registrando...".
+6. Si ya tenías cuenta, usa el enlace **Inicia sesión** al final de la pantalla.
 
-1. Selecciona tu **carrera** del menú desplegable
-2. Elige la visibilidad de tu perfil: **Público** o **Privado**
-3. (Opcional) Sube una foto de perfil desde tu dispositivo
-4. Haz clic en **"Guardar y continuar"**
+![Figura 1. Pantalla de registro: "Completa tu perfil".](docs/img/01-registro.jpg)
 
-### 11.4 Navegación Principal
+> **Nota sobre las capturas:** todas las imágenes de este manual son capturas reales de la plataforma en coyotegram.vercel.app. Para cuidar a la comunidad, las capturas muestran solo el flujo de la aplicación y no incluyen contenido ofensivo.
 
-Una vez dentro, verás el **Home** con las siguientes secciones:
+### Mensajes de error al registrarte
 
-| Ícono | Sección            | Descripción                              |
-| ----- | ------------------ | ---------------------------------------- |
-| 🏠    | **Home**           | Feed de publicaciones recientes y avisos |
-| 💬    | **Chats**          | Mensajería privada y grupos              |
-| 🔔    | **Notificaciones** | Avisos urgentes e interacciones          |
-| 🔍    | **Búsqueda**       | Buscar usuarios, publicaciones y grupos  |
-| 👤    | **Perfil**         | Tu información y configuración           |
+| Mensaje | Qué significa y cómo se resuelve |
+|---|---|
+| "El correo debe tener formato de matrícula (ej. 24300019@uttcampus.edu.mx)" | El correo no empieza con 8 a 10 dígitos o no es del dominio correcto. Escríbelo con tu matrícula completa. |
+| "Solo se permiten correos @uttcampus.edu.mx o @utt.edu.mx" | Usaste un correo personal (Gmail, Outlook, etc.). Cambia al correo institucional. |
+| "La contraseña debe tener al menos 12 caracteres" | Alarga tu contraseña hasta llegar a 12 caracteres o más. |
+| "Las contraseñas no coinciden" | El campo de confirmación es distinto. Vuelve a escribir la misma contraseña en ambos campos. |
+| "Error al registrar" | Algo falló al crear la cuenta, por ejemplo que el correo ya esté registrado. Prueba iniciar sesión o revisa tu conexión. |
 
-### 11.5 Módulo: Home
+## 11.3. Configurar tu perfil por primera vez
 
-#### 11.5.1 Ver Publicaciones
+Al terminar el registro, la plataforma te lleva a la pantalla **Termina de configurar tu perfil** ("Hazlo tuyo"). Todo en esta pantalla es opcional: puedes completarla en ese momento o tocar **Omitir por ahora** y hacerlo después desde tu perfil.
 
-- El feed muestra publicaciones de tus amigos y grupos
-- Cada publicación incluye: autor, contenido, imagen/video, fecha
-- Puedes interactuar con: **Me gusta**, **No me gusta**, **Comentar**, **Compartir**, **Reportar**
+1. **Foto de perfil:** toca **Cambiar foto** y elige una imagen JPG, PNG o GIF de máximo 5 MB.
+2. **Matrícula (opcional):** escribe tu matrícula.
+3. **Cuatrimestre (opcional):** elige el tuyo en la lista desplegable.
+4. **Biografía (opcional):** escribe una presentación breve de hasta 500 caracteres. El contador bajo el campo te muestra cuántos llevas.
+5. **Color de fondo de tu perfil (opcional):** elige uno de los colores de la paleta, el que te represente.
+6. **Privacidad del perfil:** decide quién puede ver tu perfil: **Público** o **Privado**.
+7. Para guardar y entrar, toca **Continuar al inicio**. Si prefieres dejarlo para después, toca **Omitir y configurar más tarde**.
 
-#### 11.5.2 Crear Publicación
+Así se ve la pantalla de configuración inicial. La parte superior tiene tu foto, la matrícula, el cuatrimestre y la biografía; al bajar aparecen el color de fondo y la privacidad.
 
-1. Haz clic en el botón **"Crear publicación"** (arriba del feed)
-2. Escribe el contenido de tu publicación
-3. (Opcional) Adjunta una imagen o video
-4. Haz clic en **"Publicar"**
+![Figura 2. Configuración inicial del perfil (parte superior).](docs/img/02-config-perfil-arriba.jpg)
 
-#### 11.5.3 Ver Avisos Urgentes
+![Figura 3. Configuración inicial del perfil (parte inferior).](docs/img/03-config-perfil-abajo.jpg)
 
-- Los avisos urgentes aparecen destacados en la parte superior del feed
-- Incluyen un ícono de alerta y fondo de color diferente
-- Se actualizan en tiempo real (menos de 3 segundos)
+## 11.4. Iniciar sesión
 
-### 11.6 Módulo: Chats Privados
+1. Abre la dirección de Coyotegram. Llegas a la pantalla con el título **Tu comunidad te espera**.
+2. Escribe tu correo institucional en el primer campo (muestra el ejemplo tu.correo@uttcampus.edu.mx).
+3. Escribe tu contraseña en el segundo campo.
+4. Toca el botón **Iniciar sesión con UTT**. Mientras entra, el botón muestra "Iniciando sesión...".
+5. Al entrar correctamente llegas a la pantalla principal, el Feed de la Universidad.
 
-#### 11.6.1 Iniciar un Chat Privado
+![Figura 4. Pantalla de inicio de sesión.](docs/img/04-login.jpg)
 
-1. Ve a la sección **Chats**
-2. Haz clic en **"Nuevo chat"**
-3. Busca al usuario por nombre o matrícula
-4. Selecciona el usuario y haz clic en **"Iniciar chat"**
-5. Escribe tu mensaje y presiona **Enter** o haz clic en **"Enviar"**
+> **Si no puedes entrar:** cuando el correo o la contraseña no son correctos, la plataforma muestra el mensaje **"Credenciales incorrectas"**. Revisa que el correo sea el institucional con el que te registraste y que la contraseña esté bien escrita.
 
-#### 11.6.2 Enviar Multimedia en Chat
+## 11.5. Pantalla principal (Inicio)
 
-1. Dentro del chat, haz clic en el ícono de **clip**
-2. Selecciona una imagen o video desde tu dispositivo
-3. (Opcional) Agrega un texto descriptivo
-4. Haz clic en **"Enviar"**
+Al iniciar sesión entras a **Inicio**, el feed de la universidad. La pantalla se organiza así:
 
-#### 11.6.3 Crear un Grupo de Chat
+| Elemento | Para qué sirve |
+|---|---|
+| **Barra superior** | Logo "Coyotegram — Red Social UTT", buscador "Buscar personas o publicaciones...", enlaces **Inicio**, **Amigos** y **Mensajes**, campana de notificaciones y tu menú (tu nombre). |
+| **Columna izquierda** | Tu tarjeta de perfil (nombre, correo, carrera, cuatrimestre y amigos) y el menú **Feed de la Universidad**, **Avisos UTT** y **Amigos y solicitudes**. |
+| **Centro** | El compositor para crear publicaciones y el feed con las publicaciones de la comunidad. |
+| **Columna derecha** | **AVISOS UTT** con los avisos recientes de la universidad y **MIS AMIGOS** con tus contactos. |
 
-1. En la sección **Chats**, haz clic en **"Nuevo grupo"**
-2. Selecciona los amigos que quieres agregar (mínimo 2)
-3. Escribe el nombre del grupo
-4. Haz clic en **"Crear grupo"**
-5. El grupo será privado: solo los miembros pueden ver los mensajes
+![Figura 5. Pantalla principal (Inicio): barra superior, tarjeta de perfil, compositor y avisos.](docs/img/05-inicio.png)
 
-#### 11.6.4 Gestionar Chats
+### Avisos UTT
 
-- **Fijar chat**: Mantén el chat en la parte superior de la lista
-- **Archivar chat**: Oculta el chat sin eliminarlo
-- **Eliminar chat**: Elimina el chat de tu lista (los mensajes se conservan)
+La sección **Avisos UTT**, en el menú de la izquierda, reúne los avisos oficiales de la universidad. En la pantalla de Inicio también aparece un resumen de avisos recientes; con **Ver todos los avisos** pasas a la lista completa. Los avisos importantes se distinguen con la etiqueta **URGENTE** (por ejemplo, una suspensión de clases).
 
-### 8.7 Módulo: Perfil
+## 11.6. Crear una publicación
 
-#### 8.7.1 Ver tu Perfil
+1. En la parte superior del feed está el cuadro con tu foto y el texto **"¿Qué estás pensando...? Comparte con tu comunidad..."**. Tócalo y escribe tu mensaje.
+2. Si quieres adjuntar fotos o videos, toca el botón **Foto/Video** y elige los archivos.
+3. Toca **Publicar**. Mientras se envía, el botón muestra "Publicando..." y tu publicación aparece al principio del feed.
 
-1. Haz clic en el ícono de **Perfil** en la navegación
-2. Verás: tu foto, nombre, matrícula, carrera, biografía y publicaciones
+![Figura 6. El compositor para crear una publicación.](docs/img/06-compositor.jpg)
 
-#### 11.7.2 Editar Perfil
+### Lo que ves en cada publicación
 
-1. En tu perfil, haz clic en **"Editar perfil"**
-2. Puedes modificar:
-   - **Biografía**: Descripción personal (máximo 500 caracteres)
-   - **Foto de perfil**: Sube una nueva imagen
-   - **Color de fondo**: Personaliza el color de fondo de tu perfil
-   - **Visibilidad**: Cambia entre perfil público o privado
-3. Haz clic en **"Guardar cambios"**
+Foto, nombre y apellidos del autor, y la hora de publicación. El contador de **aullidos** (así se llaman las reacciones en Coyotegram) y el contador de **comentarios**. Debajo de cada publicación están los botones para reaccionar con un aullido, **Comentar** y **Compartir**.
 
-#### 11.7.3 Configurar Privacidad
+> **Límites de los adjuntos:** máximo **10 archivos** por publicación, cada uno de hasta **25 MB**, y solo se permiten imágenes o videos. Si te pasas, la plataforma te avisa con mensajes como "Máximo 10 archivos por publicación", "Cada archivo debe pesar máximo 25MB" o "Solo se permiten imágenes o videos".
 
-- **Perfil público**: Cualquier usuario de la UTT puede ver tu perfil y publicaciones
-- **Perfil privado**: Solo tus amigos pueden ver tu contenido
-- Para cambiar: Ve a **Perfil** → **Editar perfil** → Activa/desactiva el switch **"Perfil privado"**
+### Compartir y eliminar
 
-### 11.8 Módulo: Solicitudes de Amistad
+**Compartir:** toca el botón **Compartir** de la publicación. La publicación compartida aparece en el feed indicando que es una publicación compartida, con su contenido original. Si la publicación original ya no existe, verás el aviso "Esta publicación ya no está disponible.".
 
-#### 11.8.1 Enviar Solicitud de Amistad
+**Eliminar tu publicación:** en tu propia publicación, toca **Eliminar publicación**. La plataforma te pregunta "¿Eliminar esta publicación?" para confirmar. Confirma y la publicación desaparece del feed.
 
-1. Busca al usuario en la sección **Búsqueda**
-2. Haz clic en su perfil
-3. Haz clic en el botón **"Enviar solicitud de amistad"**
-4. El usuario recibirá una notificación
+**Ver más publicaciones:** el feed carga las publicaciones de 10 en 10. Al llegar al final de la lista, toca **Cargar más** para traer las siguientes. Si todavía no hay nada publicado, el feed muestra "Aún no hay publicaciones. ¡Sé el primero en publicar!".
 
-#### 11.8.2 Aceptar o Rechazar Solicitud
+## 11.7. Mi perfil
 
-1. Ve a la sección **Notificaciones**
-2. Busca la solicitud de amistad
-3. Haz clic en **"Aceptar"** o **"Rechazar"**
+Entra desde el menú **Mi perfil** o tocando tu nombre en la barra superior. Tu perfil muestra:
 
-### 11.9 Módulo: Búsqueda
+- Tu foto (o tus iniciales), tu nombre y apellidos, y tu correo institucional como nombre de usuario (@matrícula).
+- Tu carrera (o "Sin carrera asignada") y tu cuatrimestre.
+- Tu biografía y la universidad a la que perteneces.
+- Los conteos de **Publicaciones** y **Amigos**.
+- La lista de tus publicaciones, en la pestaña **Publicaciones**; la pestaña **Amigos** muestra a tus contactos.
 
-#### 11.9.1 Buscar Usuarios
+Si todavía no has publicado nada, verás "Aún no publicas nada. Crear mi primera publicación".
 
-1. Ve a la sección **Búsqueda**
-2. Escribe el nombre, matrícula o carrera del usuario
-3. Los resultados se muestran en tiempo real
-4. Haz clic en el usuario para ver su perfil
+![Figura 7. Mi perfil, con tus datos, tus conteos y tus publicaciones.](docs/img/07-perfil.jpg)
 
-#### 11.9.2 Buscar Publicaciones
+Para cambiar tu foto, matrícula, cuatrimestre, biografía, color o privacidad, toca el botón **Editar perfil**: te lleva a la misma pantalla de configuración del registro (sección 3). El botón **Amigos y solicitudes** te lleva a tus contactos y a las solicitudes pendientes.
 
-1. En la sección **Búsqueda**, selecciona la pestaña **"Publicaciones"**
-2. Escribe palabras clave
-3. Se muestran publicaciones que coincidan con tu búsqueda
+> **Privacidad:** si configuraste tu perfil como **Privado**, solo podrán verlo las personas que tú permitas. Puedes cambiar esta opción cuando quieras desde Editar perfil.
 
-#### 11.9.3 Buscar Grupos
+**Perfiles de otras personas:** toca el nombre o la foto de cualquier autor en el feed para abrir su perfil. Ahí ves su información pública y sus publicaciones; si todavía no ha publicado, aparece "Este usuario aún no tiene publicaciones".
 
-1. En la sección **Búsqueda**, selecciona la pestaña **"Grupos"**
-2. Escribe el nombre del grupo o carrera
-3. Se muestran grupos públicos que coincidan
+## 11.8. Notificaciones
 
-### 11.10 Módulo: Notificaciones
+Toca la **campana** en la barra superior. Se abre un panel con tus notificaciones. Si no tienes ninguna, el panel muestra **"No tienes notificaciones."**.
 
-#### 11.10.1 Tipos de Notificaciones
+![Figura 8. Panel de notificaciones.](docs/img/08-notificaciones.jpg)
 
-- **Avisos oficiales**: Publicados por docentes o administradores
-- **Interacciones sociales**: Me gusta, comentarios, solicitudes de amistad
-- **Mensajes nuevos**: Notificación de chats privados
+## 11.9. Mensajes
 
-#### 11.10.2 Gestionar Notificaciones
+Entra a **Mensajes** desde la barra superior. La pantalla es la **Lista de Mensajes**: a un lado tus conversaciones y, al abrir una, el historial de mensajes.
 
-- Las notificaciones se ordenan de más reciente a más antigua
-- Haz clic en una notificación para ir al contenido relacionado
-- Las notificaciones leídas se marcan automáticamente
+![Figura 9. Lista de Mensajes: tus conversaciones y el panel para elegir un chat.](docs/img/09-mensajes.jpg)
 
-### 11.11 Módulo: Reportes y Bloqueos
+### Conversar con alguien
 
-#### 11.11.1 Reportar Contenido
+1. Busca la conversación en la lista o usa el campo **Buscar conversaciones...** para filtrarla. Las pestañas **Todos**, **No leídos** y **Grupos** te ayudan a ordenarlas.
+2. Toca la conversación para abrirla. Cada chat muestra el último mensaje y su hora.
+3. Escribe en el campo de mensaje y envíalo. Tus mensajes y los de la otra persona se distinguen por su posición en la pantalla.
 
-1. En cualquier publicación, comentario o perfil, haz clic en los **tres puntos** (⋮)
-2. Selecciona **"Reportar"**
-3. Selecciona el motivo: **Contenido ofensivo**, **Spam**, **Información falsa**, **Otro**
-4. (Opcional) Agrega una descripción
-5. Haz clic en **"Enviar reporte"**
+### Grupos
 
-#### 11.11.2 Bloquear Usuario
+La pestaña **Grupos** reúne tus conversaciones en grupo. Para crear un grupo, toca el botón **+** y escribe el nombre del grupo (es obligatorio) y, si quieres, una descripción. Agrega al menos un miembro con el buscador y confirma con **Crear nuevo grupo**. El grupo aparece en tu lista de conversaciones y funciona igual que un chat.
 
-1. Ve al perfil del usuario que quieres bloquear
-2. Haz clic en los **tres puntos** (⋮)
-3. Selecciona **"Bloquear usuario"**
-4. Confirma la acción
-5. El usuario bloqueado no podrá ver tu contenido ni enviarte mensajes
+## 11.10. Cerrar sesión
+
+1. Toca tu nombre (o tu foto con iniciales) en la esquina superior derecha para abrir el menú de cuenta.
+2. Toca **Cerrar sesión**, la última opción del menú, en rojo.
+3. La plataforma te regresa a la pantalla de inicio de sesión. En computadoras compartidas, cierra siempre tu sesión.
+
+![Figura 10. Menú de cuenta: Mi perfil, Editar perfil, Amigos y solicitudes y Cerrar sesión.](docs/img/10-menu-cuenta.jpg)
+
+![Figura 11. Después de cerrar sesión vuelves a "Tu comunidad te espera".](docs/img/11-cerrar-sesion.jpg)
+
+## 11.11. Problemas comunes y preguntas frecuentes
+
+### Problemas comunes
+
+| Problema | Solución |
+|---|---|
+| "Credenciales incorrectas" al entrar | Revisa que el correo sea el institucional y que la contraseña sea la correcta, con al menos 12 caracteres. |
+| La pantalla se queda en "Cargando..." | Revisa tu conexión a internet y recarga la página. Si aparece "Ocurrió un error", toca Reintentar. |
+| No me deja registrar un correo personal | Es normal: solo se aceptan correos @uttcampus.edu.mx con formato de matrícula y @utt.edu.mx. |
+| Mi foto de perfil no se sube | Debe ser JPG, PNG o GIF y pesar máximo 5 MB. |
+| No puedo adjuntar un archivo a mi publicación | Solo imágenes o videos, máximo 10 archivos y 25 MB por archivo. |
+| No se crea mi grupo | El grupo necesita nombre y al menos un miembro agregado. |
+| Olvidé completar mi perfil | Entra a Mi perfil y toca Editar perfil; todo se puede completar después, porque en el registro todo era opcional. |
+
+### Preguntas frecuentes
+
+#### ¿Quién puede usar Coyotegram?
+
+Solo la comunidad de la Universidad Tecnológica de Torreón con correo institucional. Sin ese correo no es posible registrarse.
+
+#### ¿Qué son los "aullidos"?
+
+Es el nombre que Coyotegram da a las reacciones en las publicaciones, en lugar del clásico "me gusta". Cada publicación muestra cuántos aullidos lleva.
+
+#### ¿Coyotegram funciona en el celular?
+
+Sí. Puedes entrar desde el navegador de tu celular con la misma dirección, coyotegram.vercel.app, y usar todas las funciones de la plataforma.
+
+> **Convivencia en la comunidad:** Coyotegram es la red social de nuestra universidad. Publica con respeto hacia tus compañeros y hacia la institución: el contenido ofensivo no pertenece a esta comunidad. Si ves una publicación que no cumple las normas, repórtala al área encargada de la plataforma.
+
 
 ## BLOQUE 14: Pruebas funcionales
 
