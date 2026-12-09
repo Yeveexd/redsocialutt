@@ -1441,7 +1441,7 @@ Actualmente, Vercel ya proporciona los logs de cada despliegue y de la ejecució
 
 Red social de la Universidad Tecnológica de Torreón (UTT)
 
-- Dirección de acceso: **coyotegram.vercel.app**
+- Dirección de acceso: **https://coyotegram.vercel.app/**
 - Versión del manual: **diciembre de 2026**
 - Capturas reales de la plataforma, tomadas en diciembre de 2026
 
