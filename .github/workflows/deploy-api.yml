@@ -52,6 +52,51 @@ jobs:
           key: ${{ secrets.DROPLET_SSH_KEY }}
           envs: GHCR_USER,GHCR_TOKEN
           script: |
-            echo "$GHCR_TOKEN" | docker login ghcr.io -u "$GHCR_USER" --password-stdin
+            set -euo pipefail
+            IMG=ghcr.io/yeveexd/coyotegram-api:latest
+
+            echo "::group::Diagnóstico antes del deploy"
+            df -h / || true
+            docker ps -a --format 'table {{.Names}}\t{{.Image}}\t{{.Status}}\t{{.CreatedAt}}' || true
+            echo "--- /opt/coyotegram/pull.sh ---"
+            cat /opt/coyotegram/pull.sh || true
+            ls -la /opt/coyotegram || true
+            echo "::endgroup::"
+
+            # Liberar espacio: un disco lleno hace fallar el pull sin avisar
+            docker image prune -f || true
+
+            # La imagen es pública: sin login. Un login viejo guardado en el servidor
+            # hacía que el pull respondiera "denied".
+            docker logout ghcr.io >/dev/null 2>&1 || true
+            docker pull "$IMG"
             /opt/coyotegram/pull.sh
-            docker logout ghcr.io
+
+            # Si existe un docker compose, recrear el contenedor con la imagen nueva
+            cd /opt/coyotegram
+            if ls docker-compose.y*ml compose.y*ml >/dev/null 2>&1; then
+              docker compose up -d --force-recreate --remove-orphans
+            fi
+
+            # Verificar que el contenedor en ejecución usa la imagen recién descargada
+            NUEVA=$(docker image inspect "$IMG" --format '{{.Id}}')
+            CORRIENDO=$(docker ps --filter "ancestor=$IMG" --format '{{.ID}}' | head -1)
+            if [ -z "$CORRIENDO" ]; then
+              echo "::error::No hay ningún contenedor corriendo con la imagen nueva ($IMG)."
+              docker ps -a
+              exit 1
+            fi
+            echo "Contenedor $CORRIENDO usa la imagen $NUEVA"
+            docker logs --tail 40 "$CORRIENDO" || true
+
+      - name: Verificar que la API nueva responde
+        run: |
+          # /user/me existe en la versión actual: sin token debe responder 401 (404 = versión vieja)
+          for i in $(seq 1 30); do
+            code=$(curl -s -o /dev/null -w '%{http_code}' https://138-68-45-104.sslip.io/user/me || true)
+            echo "intento $i: /user/me -> $code"
+            [ "$code" = "401" ] && exit 0
+            sleep 5
+          done
+          echo "::error::La API de producción sigue sin la versión nueva (/user/me no responde 401)."
+          exit 1

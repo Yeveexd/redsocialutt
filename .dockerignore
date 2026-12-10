@@ -1,0 +1,10 @@
+# No mandar a la imagen dependencias locales, compilados ni secretos
+**/node_modules
+**/dist
+**/.next
+**/.turbo
+**/.env
+**/.env.*
+!**/.env.example
+.git
+**/uploads

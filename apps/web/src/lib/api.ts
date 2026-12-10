@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useSyncExternalStore } from "react";
+import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 
 export const API_URL =
   process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
@@ -78,6 +78,37 @@ export interface Paginated<T> {
   meta: { pagina: number; limite: number; total: number; total_paginas: number };
 }
 
+export type ReportTargetType =
+  | "cuenta"
+  | "publicacion"
+  | "comentario"
+  | "conversacion"
+  | "grupo";
+
+export interface Aviso {
+  id: string;
+  titulo: string;
+  contenido: string;
+  categoria: string;
+  urgente: boolean;
+  alcance?: string;
+  carrera_id?: number | null;
+  cuatrimestre?: number | null;
+  publicado_en: string;
+  autor: { id?: string; nombre: string; apellidos: string };
+  carrera: { id?: number; nombre: string } | null;
+}
+
+export interface CurrentUserInfo {
+  id: string;
+  nombre: string;
+  apellidos: string;
+  correo_institucional: string;
+  estado: string;
+  rol_id: number;
+  rol: string;
+}
+
 // ---------- Sesión ----------
 
 const SESSION_EVENT = "coyotegram:session";
@@ -134,6 +165,34 @@ export function clearSession() {
   localStorage.removeItem("token");
   localStorage.removeItem("user");
   window.dispatchEvent(new Event(SESSION_EVENT));
+}
+
+export function useCurrentRole() {
+  const { authenticated, user } = useSession();
+  const [info, setInfo] = useState<{ userId: string; rol: string | null } | null>(null);
+
+  useEffect(() => {
+    if (!authenticated || !user?.id) return;
+    let active = true;
+    const uid = user.id;
+    apiFetch<CurrentUserInfo>("/user/me")
+      .then((me) => {
+        if (active) setInfo({ userId: me.id, rol: me.rol });
+      })
+      .catch(() => {
+        if (active) setInfo({ userId: uid, rol: null });
+      });
+    return () => {
+      active = false;
+    };
+  }, [authenticated, user?.id]);
+
+  const current = authenticated && info?.userId === user?.id ? info : null;
+  return {
+    rol: current?.rol ?? null,
+    isAdmin: current?.rol === "administrador",
+    roleLoaded: !authenticated || current !== null,
+  };
 }
 
 // ---------- Fetch ----------

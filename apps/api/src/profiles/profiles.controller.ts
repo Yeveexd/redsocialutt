@@ -17,6 +17,17 @@ import type { AuthenticatedUser } from "../auth/authenticated-user.js";
 import { PrismaService } from "../prisma/prisma.service.js";
 import { CreateProfileDto, UpdateProfileDto } from "./dto/profile.dto.js";
 
+/** Datos del usuario que se pueden mostrar (nunca password_hash ni estado). */
+const USUARIO_PUBLICO = {
+  select: {
+    id: true,
+    nombre: true,
+    apellidos: true,
+    correo_institucional: true,
+    rol_id: true,
+  },
+} as const;
+
 @Controller("profiles")
 @UseGuards(JwtAuthGuard)
 export class ProfilesController {
@@ -27,14 +38,7 @@ export class ProfilesController {
     const perfil = await this.prisma.pERFILES.findUnique({
       where: { usuario_id: userId },
       include: {
-        USUARIOS: {
-          select: {
-            nombre: true,
-            apellidos: true,
-            correo_institucional: true,
-            rol_id: true,
-          },
-        },
+        USUARIOS: USUARIO_PUBLICO,
         CARRERAS: true,
       },
     });
@@ -54,18 +58,9 @@ export class ProfilesController {
 
   @Post()
   async create(
-    @Body() body: CreateProfileDto,
     @CurrentUser() user: AuthenticatedUser,
+    @Body() body: CreateProfileDto,
   ) {
-    const usuario = await this.prisma.uSUARIOS.findUnique({
-      where: { id: user.id },
-      select: { id: true },
-    });
-
-    if (!usuario) {
-      throw new NotFoundException("El usuario no existe");
-    }
-
     const existe = await this.prisma.pERFILES.findUnique({
       where: { usuario_id: user.id },
       select: { id: true },
@@ -82,11 +77,12 @@ export class ProfilesController {
         carrera_id: body.carrera_id,
         cuatrimestre: body.cuatrimestre,
         biografia: body.biografia?.trim() || undefined,
-        avatar_url: body.avatar_url,
+        avatar_url: body.avatar_url?.trim() || undefined,
         color_fondo_perfil: body.color_fondo_perfil,
         perfil_privado: body.perfil_privado ?? false,
       },
       include: {
+        USUARIOS: USUARIO_PUBLICO,
         CARRERAS: true,
       },
     });
@@ -94,9 +90,9 @@ export class ProfilesController {
 
   @Put(":userId")
   async update(
+    @CurrentUser() user: AuthenticatedUser,
     @Param("userId", ParseUUIDPipe) userId: string,
     @Body() body: UpdateProfileDto,
-    @CurrentUser() user: AuthenticatedUser,
   ) {
     if (userId !== user.id) {
       throw new ForbiddenException("No puedes editar el perfil de otro usuario");
@@ -111,17 +107,18 @@ export class ProfilesController {
       throw new NotFoundException("Perfil no encontrado");
     }
 
+    const data: Record<string, unknown> = {};
+    if (body.matricula !== undefined) data.matricula = body.matricula.trim();
+    if (body.carrera_id !== undefined) data.carrera_id = Number(body.carrera_id);
+    if (body.cuatrimestre !== undefined) data.cuatrimestre = Number(body.cuatrimestre);
+    if (body.biografia !== undefined) data.biografia = body.biografia.trim() || null;
+    if (body.avatar_url !== undefined) data.avatar_url = body.avatar_url.trim() || null;
+    if (body.color_fondo_perfil !== undefined) data.color_fondo_perfil = body.color_fondo_perfil;
+    if (body.perfil_privado !== undefined) data.perfil_privado = body.perfil_privado === true;
+
     return this.prisma.pERFILES.update({
       where: { usuario_id: userId },
-      data: {
-        matricula: body.matricula,
-        carrera_id: body.carrera_id,
-        cuatrimestre: body.cuatrimestre,
-        biografia: body.biografia,
-        avatar_url: body.avatar_url,
-        color_fondo_perfil: body.color_fondo_perfil,
-        perfil_privado: body.perfil_privado,
-      },
+      data,
       include: {
         CARRERAS: true,
       },

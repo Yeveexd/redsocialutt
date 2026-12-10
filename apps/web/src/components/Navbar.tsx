@@ -9,8 +9,15 @@ import {
   clearSession,
   fullName,
   timeAgo,
+  useCurrentRole,
   useSession,
+  type Aviso,
 } from "@/lib/api";
+import {
+  disconnectAnnouncementsSocket,
+  disconnectSocket,
+  getAnnouncementsSocket,
+} from "@/lib/socket";
 
 interface Notificacion {
   id: string;
@@ -59,6 +66,8 @@ export default function Navbar() {
   const router = useRouter();
   const pathname = usePathname();
   const { user, authenticated } = useSession();
+  const { isAdmin } = useCurrentRole();
+  const onAdminPage = pathname === "/admin" || pathname.startsWith("/admin/");
 
   const [avatarUrl, setAvatarUrl] = useState<string | null>(null);
   const [query, setQuery] = useState("");
@@ -67,6 +76,7 @@ export default function Navbar() {
   const [notifs, setNotifs] = useState<Notificacion[]>([]);
   const [unread, setUnread] = useState(0);
   const [requests, setRequests] = useState(0);
+  const [liveAviso, setLiveAviso] = useState<Aviso | null>(null);
   const notifRef = useRef<HTMLDivElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
 
@@ -92,8 +102,21 @@ export default function Navbar() {
     if (!authenticated) return;
     refreshCounts();
     const id = setInterval(refreshCounts, POLL_MS);
-    return () => clearInterval(id);
-  }, [authenticated, refreshCounts]);
+
+    const socket = getAnnouncementsSocket();
+    const onAviso = (aviso: Aviso) => {
+      refreshCounts();
+      if (aviso?.autor?.id !== userId) {
+        setLiveAviso(aviso);
+      }
+    };
+    socket.on("aviso:publicado", onAviso);
+
+    return () => {
+      clearInterval(id);
+      socket.off("aviso:publicado", onAviso);
+    };
+  }, [authenticated, refreshCounts, userId]);
 
   // Cerrar menús al hacer clic fuera
   useEffect(() => {
@@ -145,6 +168,8 @@ export default function Navbar() {
 
   const logout = async () => {
     await apiFetch("/auth/logout", { method: "POST" }).catch(() => {});
+    disconnectSocket();
+    disconnectAnnouncementsSocket();
     clearSession();
     router.replace("/login");
   };
@@ -211,6 +236,18 @@ export default function Navbar() {
         </nav>
 
         <div className="flex items-center gap-2 shrink-0">
+          {isAdmin && (
+            <Link
+              href={onAdminPage ? "/home" : "/admin"}
+              className={`hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold transition shadow-xs ${
+                onAdminPage
+                  ? "bg-gray-900 text-white hover:bg-gray-800"
+                  : "bg-amber-100 text-amber-900 border border-amber-300 hover:bg-amber-200"
+              }`}
+            >
+              <span>{onAdminPage ? "← Vista usuario" : "🛡️ Panel Admin"}</span>
+            </Link>
+          )}
           <div className="relative" ref={notifRef}>
             <button
               onClick={toggleNotifs}
@@ -296,7 +333,7 @@ export default function Navbar() {
             </button>
 
             {menuOpen && (
-              <div className="absolute right-0 mt-2 w-52 bg-white rounded-2xl shadow-xl border border-gray-100 py-2 z-50 text-sm">
+              <div className="absolute right-0 mt-2 w-56 bg-white rounded-2xl shadow-xl border border-gray-100 py-2 z-50 text-sm">
                 <Link href="/profile/me" className="block px-4 py-2 hover:bg-gray-50" onClick={() => setMenuOpen(false)}>
                   Mi perfil
                 </Link>
@@ -306,6 +343,15 @@ export default function Navbar() {
                 <Link href="/friends" className="block px-4 py-2 hover:bg-gray-50" onClick={() => setMenuOpen(false)}>
                   Amigos y solicitudes
                 </Link>
+                {isAdmin && (
+                  <Link
+                    href={onAdminPage ? "/home" : "/admin"}
+                    className="block px-4 py-2 font-semibold text-amber-800 bg-amber-50/70 hover:bg-amber-100/80 border-t border-gray-100 mt-1"
+                    onClick={() => setMenuOpen(false)}
+                  >
+                    {onAdminPage ? "← Cambiar a vista usuario" : "🛡️ Panel de administrador"}
+                  </Link>
+                )}
                 <button
                   onClick={logout}
                   className="w-full text-left px-4 py-2 text-red-600 hover:bg-red-50 border-t border-gray-100 mt-1"
@@ -337,7 +383,50 @@ export default function Navbar() {
             {l.label}
           </Link>
         ))}
+        {isAdmin && (
+          <Link
+            href={onAdminPage ? "/home" : "/admin"}
+            className={`flex-1 py-2 flex flex-col items-center text-[11px] font-bold border-b-2 ${
+              onAdminPage
+                ? "border-amber-600 text-amber-800"
+                : "border-transparent text-amber-700"
+            }`}
+          >
+            <span className="text-base leading-5">🛡️</span>
+            {onAdminPage ? "Usuario" : "Admin"}
+          </Link>
+        )}
       </nav>
+
+      {liveAviso && (
+        <div className="fixed bottom-4 right-4 z-50 max-w-sm bg-white border border-emerald-200 shadow-xl rounded-2xl p-4 flex items-start gap-3">
+          <div className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${liveAviso.urgente ? "bg-red-100 text-red-700" : "bg-[#ECFDF5] text-[#065F46]"}`}>
+            📢
+          </div>
+          <div className="min-w-0 flex-1">
+            <p className={`text-[10px] font-bold uppercase tracking-wider ${liveAviso.urgente ? "text-red-700" : "text-[#065F46]"}`}>
+              {liveAviso.urgente ? "Aviso oficial urgente" : "Nuevo aviso oficial"}
+            </p>
+            <p className="text-sm font-bold text-gray-900 truncate">{liveAviso.titulo}</p>
+            <p className="text-xs text-gray-600 line-clamp-2 mt-0.5">{liveAviso.contenido}</p>
+            <div className="flex items-center gap-3 mt-2">
+              <Link
+                href="/home?tab=avisos"
+                onClick={() => setLiveAviso(null)}
+                className="text-xs font-bold text-[#065F46] hover:underline"
+              >
+                Ver avisos →
+              </Link>
+              <button
+                onClick={() => setLiveAviso(null)}
+                className="text-xs text-gray-400 hover:text-gray-600"
+              >
+                Cerrar
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </header>
   );
 }

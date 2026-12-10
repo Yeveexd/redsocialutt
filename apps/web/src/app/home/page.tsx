@@ -12,25 +12,17 @@ import {
   errorMessage,
   fullName,
   timeAgo,
+  useCurrentRole,
+  type Aviso,
   type Paginated,
   type Post,
   type UserSummary,
 } from "@/lib/api";
+import { getAnnouncementsSocket } from "@/lib/socket";
 
 const PAGE_SIZE = 10;
 const MAX_FILES = 10;
 const MAX_FILE_SIZE = 25 * 1024 * 1024;
-
-interface Aviso {
-  id: string;
-  titulo: string;
-  contenido: string;
-  categoria: string;
-  urgente: boolean;
-  publicado_en: string;
-  autor: { nombre: string; apellidos: string };
-  carrera: { nombre: string } | null;
-}
 
 interface MiPerfil {
   avatar_url: string | null;
@@ -72,6 +64,7 @@ function HomeContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const { user, authenticated } = useRequireAuth();
+  const { isAdmin } = useCurrentRole();
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const activeTab = searchParams.get("tab") === "avisos" ? "avisos" : "feed";
@@ -138,7 +131,7 @@ function HomeContent() {
     };
   }, [authenticated, reloadKey]);
 
-  // Avisos
+  // Avisos + tiempo real
   useEffect(() => {
     if (!authenticated) return;
     let active = true;
@@ -146,8 +139,24 @@ function HomeContent() {
       .then((data) => active && setAvisos(data.data))
       .catch(() => active && setAvisos([]))
       .finally(() => active && setLoadingAvisos(false));
+
+    const socket = getAnnouncementsSocket();
+    const onPublicado = (nuevo: Aviso) => {
+      if (!active || !nuevo?.id) return;
+      setAvisos((prev) => [nuevo, ...prev.filter((a) => a.id !== nuevo.id)]);
+    };
+    const onEliminado = (payload: { id?: string }) => {
+      if (!active || !payload?.id) return;
+      setAvisos((prev) => prev.filter((a) => a.id !== payload.id));
+    };
+
+    socket.on("aviso:publicado", onPublicado);
+    socket.on("aviso:eliminado", onEliminado);
+
     return () => {
       active = false;
+      socket.off("aviso:publicado", onPublicado);
+      socket.off("aviso:eliminado", onEliminado);
     };
   }, [authenticated]);
 
@@ -319,6 +328,15 @@ function HomeContent() {
               <span className="p-1.5 rounded-lg bg-gray-100">🤝</span>
               <span>Amigos y solicitudes</span>
             </Link>
+            {isAdmin && (
+              <Link
+                href="/admin"
+                className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold text-amber-900 bg-amber-50 hover:bg-amber-100 transition"
+              >
+                <span className="p-1.5 rounded-lg bg-amber-200/70">🛡️</span>
+                <span>Panel de Admin</span>
+              </Link>
+            )}
           </div>
         </aside>
 
@@ -425,6 +443,7 @@ function HomeContent() {
                   key={post.id}
                   post={post}
                   currentUserId={user.id}
+                  isAdmin={isAdmin}
                   onChange={updatePost}
                   onDeleted={(id) => setPosts((prev) => prev.filter((p) => p.id !== id))}
                   onShared={addToTop}

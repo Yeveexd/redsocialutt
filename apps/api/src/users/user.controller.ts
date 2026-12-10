@@ -5,6 +5,7 @@ import {
   Controller,
   Get,
   InternalServerErrorException,
+  NotFoundException,
   Post,
   UseGuards,
 } from "@nestjs/common";
@@ -12,6 +13,8 @@ import { PrismaService } from "../prisma/prisma.service.js";
 import { hashPassword } from "../common/utils/bcrypt/hash.util.js";
 import { JwtAuthGuard } from "../auth/jwt-auth.guard.js";
 import { LoginThrottleGuard } from "../auth/login-throttle.guard.js";
+import { CurrentUser } from "../auth/current-user.decorator.js";
+import type { AuthenticatedUser } from "../auth/authenticated-user.js";
 import { Create, Login } from "./dto/user.dto.js";
 import { UserService } from "./user.service.js";
 
@@ -32,6 +35,37 @@ export class UserController {
     private readonly prisma: PrismaService,
     private readonly userService: UserService,
   ) {}
+
+  @Get("me")
+  @UseGuards(JwtAuthGuard)
+  async me(@CurrentUser() user: AuthenticatedUser) {
+    const dbUser = await this.prisma.uSUARIOS.findUnique({
+      where: { id: user.id },
+      select: {
+        id: true,
+        nombre: true,
+        apellidos: true,
+        correo_institucional: true,
+        estado: true,
+        rol_id: true,
+        ROLES: { select: { nombre: true } },
+      },
+    });
+
+    if (!dbUser) {
+      throw new NotFoundException("Usuario no encontrado");
+    }
+
+    return {
+      id: dbUser.id,
+      nombre: dbUser.nombre,
+      apellidos: dbUser.apellidos,
+      correo_institucional: dbUser.correo_institucional,
+      estado: dbUser.estado,
+      rol_id: dbUser.rol_id,
+      rol: dbUser.ROLES.nombre,
+    };
+  }
 
   @Get()
   @UseGuards(JwtAuthGuard)
