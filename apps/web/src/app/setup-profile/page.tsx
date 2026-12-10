@@ -21,9 +21,11 @@ const PALETA_COLORES = [
 ];
 
 import { apiFetch, errorMessage, UnauthorizedError } from "@/lib/api";
+import { useRequireAuth } from "@/components/useRequireAuth";
 
 export default function SetupProfilePage() {
   const router = useRouter();
+  useRequireAuth();
 
   const [form, setForm] = useState({
     matricula: "",

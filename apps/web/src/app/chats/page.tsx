@@ -6,8 +6,10 @@ import ChatWindow from "./components/ChatWindow";
 import type { Chat } from "./types";
 import Navbar from "@/components/Navbar";
 import { API_URL } from "@/lib/api";
+import { useRequireAuth } from "@/components/useRequireAuth";
 
 export default function ChatsPage() {
+  const { ready, authenticated } = useRequireAuth();
   const [chats, setChats] = useState<Chat[]>([]);
   const [chatActivoId, setChatActivoId] = useState<string | null>(null);
   const [filtro, setFiltro] = useState<"todos" | "no-leidos" | "grupos">(
@@ -36,6 +38,8 @@ export default function ChatsPage() {
   };
 
   useEffect(() => {
+    if (!ready || !authenticated) return;
+
     const fetchChats = async () => {
       try {
         const token = localStorage.getItem("token");
@@ -122,7 +126,7 @@ export default function ChatsPage() {
     };
 
     fetchChats();
-  }, []);
+  }, [ready, authenticated]);
 
   const handleSeleccionar = async (chatId: string) => {
     setChatActivoId(chatId);

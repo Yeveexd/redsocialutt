@@ -7,6 +7,9 @@ import {
   Matches,
 } from "class-validator";
 
+const CORREO_INSTITUCIONAL =
+  /^(?:[0-9]{8,10}@uttcampus\.edu\.mx|[a-zA-Z0-9._%+-]+@utt\.edu\.mx)$/;
+
 export class Create {
   @IsString()
   @IsNotEmpty()
@@ -19,7 +22,7 @@ export class Create {
   @IsNotEmpty()
   @IsEmail({})
   @MaxLength(254)
-  @Matches(/^[a-zA-Z0-9._%+-]+@(uttcampus\.edu\.mx|utt\.edu\.mx)$/)
+  @Matches(CORREO_INSTITUCIONAL)
   correo_institucional: string;
 
   @IsString()
@@ -42,7 +45,7 @@ export class Login {
   @IsNotEmpty()
   @IsEmail({})
   @MaxLength(254)
-  @Matches(/^[a-zA-Z0-9._%+-]+@(uttcampus\.edu\.mx|utt\.edu\.mx)$/)
+  @Matches(CORREO_INSTITUCIONAL)
   correo_institucional: string;
 
   @IsString()

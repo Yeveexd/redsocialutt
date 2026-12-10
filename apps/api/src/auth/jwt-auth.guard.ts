@@ -10,6 +10,7 @@ import {
   extractBearerToken,
   JwtPayload,
 } from "./authenticated-user.js";
+import { isTokenRevoked } from "./token-revocation.js";
 
 @Injectable()
 export class JwtAuthGuard implements CanActivate {
@@ -30,10 +31,16 @@ export class JwtAuthGuard implements CanActivate {
         throw new UnauthorizedException("Token inválido");
       }
 
+      if (isTokenRevoked(payload.jti)) {
+        throw new UnauthorizedException("Token revocado");
+      }
+
       const user: AuthenticatedUser = {
         id: payload.sub,
         email: payload.email,
         rolId: payload.rol_id ?? payload.rol,
+        jti: payload.jti,
+        exp: payload.exp,
       };
 
       request.user = user;

@@ -56,11 +56,14 @@ describe("UserService", () => {
     expect(prisma.uSUARIOS.findUnique).toHaveBeenCalledWith({
       where: { correo_institucional: "student@utt.edu.mx" },
     });
-    expect(jwtService.signAsync).toHaveBeenCalledWith({
-      sub: user.id,
-      email: user.correo_institucional,
-      rol_id: user.rol_id,
-    });
+    expect(jwtService.signAsync).toHaveBeenCalledWith(
+      {
+        sub: user.id,
+        email: user.correo_institucional,
+        rol_id: user.rol_id,
+      },
+      { jwtid: expect.any(String) },
+    );
     expect(result).toEqual({
       access_token: "signed-token",
       token_type: "Bearer",
@@ -112,7 +115,7 @@ describe("UserService", () => {
     expect(jwtService.signAsync).not.toHaveBeenCalled();
   });
 
-  it("explains when the account does not exist", async () => {
+  it("returns the same message when the account does not exist", async () => {
     prisma.uSUARIOS.findUnique.mockResolvedValue(null);
 
     await expect(
@@ -120,10 +123,10 @@ describe("UserService", () => {
         correo_institucional: "missing@utt.edu.mx",
         password_hash: "StrongPassword123",
       }),
-    ).rejects.toThrow("No existe una cuenta registrada con este correo");
+    ).rejects.toThrow("Credenciales incorrectas");
   });
 
-  it("explains when the password is wrong", async () => {
+  it("returns the same message when the password is wrong", async () => {
     prisma.uSUARIOS.findUnique.mockResolvedValue({
       id: "user-id",
       correo_institucional: "student@utt.edu.mx",
@@ -139,7 +142,7 @@ describe("UserService", () => {
         correo_institucional: "student@utt.edu.mx",
         password_hash: "StrongPassword123",
       }),
-    ).rejects.toThrow("La contraseña es incorrecta");
+    ).rejects.toThrow("Credenciales incorrectas");
   });
 
   it("rejects a suspended account with the right password", async () => {
