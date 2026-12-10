@@ -57,15 +57,6 @@ export default function SetupProfilePage() {
       return;
     }
 
-    useEffect(() => {
-      apiFetch<any>("/careers")
-        .then((res) => {
-          const lista = Array.isArray(res) ? res : res.data || [];
-          setCarreras(lista);
-        })
-        .catch(() => setCarreras([]));
-    }, []);
-
     let cancelado = false;
     apiFetch<{
       matricula?: string | null;
@@ -101,6 +92,15 @@ export default function SetupProfilePage() {
       cancelado = true;
     };
   }, [router]);
+
+  useEffect(() => {
+    apiFetch<any>("/careers")
+      .then((res) => {
+        const lista = Array.isArray(res) ? res : res.data || [];
+        setCarreras(lista);
+      })
+      .catch(() => setCarreras([]));
+  }, []);
 
   const handleChange = (
     e: React.ChangeEvent<
