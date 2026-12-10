@@ -9,6 +9,9 @@ import { dirname, join, resolve, sep } from 'node:path'
 export const LOCAL_UPLOADS_DIR = resolve(process.env.UPLOADS_DIR ?? join(process.cwd(), 'uploads'))
 export const LOCAL_UPLOADS_PREFIX = '/uploads'
 
+/** Carpetas del bucket de donde puede salir una foto de perfil. */
+export const AVATAR_PREFIXES = ['avatares/', 'pruebas/'] as const
+
 /**
  * Sube archivos a S3 si las variables S3_* están configuradas.
  * Si no lo están, los guarda en disco (LOCAL_UPLOADS_DIR) y la API los sirve
@@ -78,6 +81,76 @@ export class StorageService {
   urlPermanente(key: string) {
     const ruta = key.split('/').map(encodeURIComponent).join('/')
     return `${this.publicBaseUrl}/storage/file/${ruta}`
+  }
+
+  /**
+   * Convierte lo que está guardado en la base (una clave como
+   * "avatares/123.png" o una URL firmada vieja de este bucket) en una URL
+   * vigente. Las URLs externas se devuelven tal cual.
+   */
+  async resolverUrl(
+    valor: string | null | undefined,
+    prefijosPermitidos?: readonly string[],
+  ): Promise<string | null> {
+    if (!valor) return null
+    if (valor.startsWith('data:') || valor.startsWith('blob:')) return valor
+
+    const key = this.claveDesdeValor(valor)
+    if (!key) return valor
+    if (key.includes('..')) return null
+    if (prefijosPermitidos && !prefijosPermitidos.some((p) => key.startsWith(p))) {
+      // Clave fuera de las carpetas permitidas (p. ej. un adjunto de chat): no se firma
+      return null
+    }
+
+    try {
+      return await this.urlFirmada(key)
+    } catch (error) {
+      this.logger.warn(`No se pudo firmar ${key}: ${String(error)}`)
+      return valor
+    }
+  }
+
+  /** Clave del objeto a partir de una clave o de una URL de este almacenamiento. */
+  private claveDesdeValor(valor: string): string | null {
+    if (!/^https?:\/\//i.test(valor)) return valor.replace(/^\/+/, '')
+
+    let url: URL
+    try {
+      url = new URL(valor)
+    } catch {
+      return null
+    }
+
+    // URL "permanente" de esta API: <cualquier host>/storage/file/<clave>.
+    // Se resuelve aquí para no depender del host con el que se guardó.
+    const permanente = url.pathname.indexOf('/storage/file/')
+    if (permanente !== -1) {
+      return decodeURIComponent(url.pathname.slice(permanente + '/storage/file/'.length))
+    }
+
+    // Archivos locales servidos por esta API: <base>/uploads/<clave>
+    const local = url.pathname.indexOf(`${LOCAL_UPLOADS_PREFIX}/`)
+    if (local !== -1 && url.origin === new URL(this.publicBaseUrl).origin) {
+      return decodeURIComponent(url.pathname.slice(local + LOCAL_UPLOADS_PREFIX.length + 1))
+    }
+
+    // URLs de este bucket (S3 path-style o rutas de Supabase Storage):
+    //   .../storage/v1/s3/<bucket>/<clave>
+    //   .../storage/v1/object/(public|sign)/<bucket>/<clave>
+    if (this.bucket) {
+      const marca = `/${this.bucket}/`
+      const i = url.pathname.indexOf(marca)
+      const esNuestro =
+        (process.env.S3_ENDPOINT && url.host === new URL(process.env.S3_ENDPOINT).host) ||
+        url.host.startsWith(`${this.bucket}.`) ||
+        url.pathname.includes('/storage/v1/')
+      if (i !== -1 && esNuestro) {
+        return decodeURIComponent(url.pathname.slice(i + marca.length))
+      }
+    }
+
+    return null
   }
 
   async borrar(key: string) {

@@ -1,4 +1,7 @@
-import type { StorageService } from "../storage/storage.services.js";
+import {
+  AVATAR_PREFIXES,
+  type StorageService,
+} from "../storage/storage.services.js";
 
 export async function resolveStoredUrl(
   storage: StorageService,
@@ -31,7 +34,10 @@ export async function mapMessage(
           id: remitente.id,
           nombre: remitente.nombre,
           apellidos: remitente.apellidos,
-          avatar_url: remitente.PERFILES?.avatar_url ?? null,
+          avatar_url: await storage.resolverUrl(
+            remitente.PERFILES?.avatar_url,
+            AVATAR_PREFIXES,
+          ),
         }
       : null,
     multimedia: await Promise.all(
