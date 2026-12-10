@@ -29,6 +29,7 @@ export default function SetupProfilePage() {
 
   const [form, setForm] = useState({
     matricula: "",
+    carrera_id: "",
     cuatrimestre: "",
     biografia: "",
     perfil_privado: false,
@@ -39,10 +40,11 @@ export default function SetupProfilePage() {
   const [avatarPreview, setAvatarPreview] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
-  // null = aún cargando; true/false = si el usuario ya tenía perfil
   const [tienePerfil, setTienePerfil] = useState<boolean | null>(null);
+  const [carreras, setCarreras] = useState<{ id: number; nombre: string }[]>(
+    [],
+  );
 
-  // Precargar los datos del perfil actual para no tener que escribirlos otra vez
   useEffect(() => {
     let userId: string | undefined;
     try {
@@ -55,9 +57,19 @@ export default function SetupProfilePage() {
       return;
     }
 
+    useEffect(() => {
+      apiFetch<any>("/careers")
+        .then((res) => {
+          const lista = Array.isArray(res) ? res : res.data || [];
+          setCarreras(lista);
+        })
+        .catch(() => setCarreras([]));
+    }, []);
+
     let cancelado = false;
     apiFetch<{
       matricula?: string | null;
+      carrera_id?: number | null;
       cuatrimestre?: number | null;
       biografia?: string | null;
       perfil_privado?: boolean | null;
@@ -68,6 +80,7 @@ export default function SetupProfilePage() {
         if (cancelado) return;
         setForm((prev) => ({
           matricula: p.matricula ?? "",
+          carrera_id: p.carrera_id ? String(p.carrera_id) : "",
           cuatrimestre: p.cuatrimestre ? String(p.cuatrimestre) : "",
           biografia: p.biografia ?? "",
           perfil_privado: p.perfil_privado ?? false,
@@ -82,7 +95,6 @@ export default function SetupProfilePage() {
           router.replace("/login");
           return;
         }
-        // "Perfil no encontrado": es un usuario nuevo, el formulario empieza vacío
         setTienePerfil(false);
       });
     return () => {
@@ -140,7 +152,6 @@ export default function SetupProfilePage() {
           "/storage/upload",
           { method: "POST", body: formData },
         );
-        // Se guarda la clave del archivo; la API la convierte en URL vigente
         avatarUrl = uploadData.key || uploadData.url || "";
       }
 
@@ -149,23 +160,22 @@ export default function SetupProfilePage() {
           form.matricula.trim() ||
           user.correo_institucional?.split("@")[0] ||
           "sin-matricula",
+        carrera_id: form.carrera_id ? Number(form.carrera_id) : undefined,
         cuatrimestre: form.cuatrimestre ? Number(form.cuatrimestre) : undefined,
-        // Cadena vacía = borrar la biografía al editar
         biografia: form.biografia.trim(),
         perfil_privado: form.perfil_privado,
         color_fondo_perfil: form.color_fondo_perfil,
         avatar_url: avatarUrl || undefined,
       };
 
-      // Sin foto nueva no se manda avatar_url, así se conserva la actual
       if (tienePerfil) {
         await apiFetch(`/profiles/${user.id}`, { method: "PUT", json: body });
       } else {
         try {
           await apiFetch("/profiles", { method: "POST", json: body });
         } catch (err) {
-          // Si ya tiene perfil, se actualiza
-          if (!(err instanceof Error) || !err.message.includes("ya tiene")) throw err;
+          if (!(err instanceof Error) || !err.message.includes("ya tiene"))
+            throw err;
           await apiFetch(`/profiles/${user.id}`, { method: "PUT", json: body });
         }
       }
@@ -208,7 +218,9 @@ export default function SetupProfilePage() {
                 </svg>
               </button>
               <h1 className="text-xl font-bold text-gray-800">
-                {tienePerfil ? "Editar perfil" : "Termina de configurar tu perfil"}
+                {tienePerfil
+                  ? "Editar perfil"
+                  : "Termina de configurar tu perfil"}
               </h1>
             </div>
 
@@ -307,6 +319,31 @@ export default function SetupProfilePage() {
                   placeholder="Ej. 24330014"
                   className="w-full border border-gray-300 rounded-lg px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#1B4D3E]"
                 />
+              </div>
+
+              <div>
+                <label className="block text-sm font-semibold text-gray-700 mb-2">
+                  Carrera{" "}
+                  <span className="text-gray-400 font-normal">(opcional)</span>
+                </label>
+                <select
+                  name="carrera_id"
+                  value={form.carrera_id}
+                  onChange={handleChange}
+                  className="w-full border border-gray-300 rounded-lg px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#1B4D3E] bg-white"
+                >
+                  <option value="">Selecciona tu carrera</option>
+                  {carreras.map((c) => (
+                    <option key={c.id} value={c.id}>
+                      {c.nombre}
+                    </option>
+                  ))}
+                </select>
+                {carreras.length === 0 && (
+                  <p className="text-xs text-gray-400 mt-1">
+                    Cargando carreras...
+                  </p>
+                )}
               </div>
 
               <div>
