@@ -8,7 +8,6 @@ import Navbar from "@/components/Navbar";
 import PostCard from "@/components/PostCard";
 import { useRequireAuth } from "@/components/useRequireAuth";
 import {
-  API_URL,
   apiFetch,
   errorMessage,
   fullName,
@@ -103,10 +102,12 @@ function HomeContent() {
   // Perfil propio y amigos (barras laterales)
   useEffect(() => {
     if (!userId) return;
-    fetch(`${API_URL}/profiles/${userId}`)
-      .then((res) => (res.ok ? res.json() : null))
+    apiFetch<{
+      avatar_url: string | null;
+      CARRERAS?: { nombre: string } | null;
+      cuatrimestre?: number | null;
+    }>(`/profiles/${userId}`)
       .then((data) => {
-        if (!data) return;
         setPerfil({
           avatar_url: data.avatar_url ?? null,
           carrera: data.CARRERAS?.nombre ?? null,

@@ -5,7 +5,6 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import Avatar from "./Avatar";
 import {
-  API_URL,
   apiFetch,
   clearSession,
   fullName,
@@ -75,9 +74,8 @@ export default function Navbar() {
 
   useEffect(() => {
     if (!userId) return;
-    fetch(`${API_URL}/profiles/${userId}`)
-      .then((r) => (r.ok ? r.json() : null))
-      .then((d) => d && setAvatarUrl(d.avatar_url ?? null))
+    apiFetch<{ avatar_url: string | null }>(`/profiles/${userId}`)
+      .then((d) => setAvatarUrl(d.avatar_url ?? null))
       .catch(() => {});
   }, [userId]);
 
@@ -145,7 +143,8 @@ export default function Navbar() {
     if (q) router.push(`/search?q=${encodeURIComponent(q)}`);
   };
 
-  const logout = () => {
+  const logout = async () => {
+    await apiFetch("/auth/logout", { method: "POST" }).catch(() => {});
     clearSession();
     router.replace("/login");
   };

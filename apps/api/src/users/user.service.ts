@@ -5,9 +5,13 @@ import {
   UnauthorizedException,
 } from "@nestjs/common";
 import { JwtService } from "@nestjs/jwt";
+import { randomUUID } from "node:crypto";
 import { CompareHash } from "../common/utils/bcrypt/hash.util.js";
 import { PrismaService } from "../prisma/prisma.service.js";
 import { Login } from "./dto/user.dto.js";
+
+const DUMMY_PASSWORD_HASH =
+  "$2b$10$faA5yXtP72VQUX4PZExVpOQkWIgOBWwFuqjNSCPl1fZ9CkL/LQvWC";
 
 @Injectable()
 export class UserService {
@@ -22,7 +26,11 @@ export class UserService {
     }
 
     const email = login.correo_institucional.trim().toLowerCase();
-    if (!/^[^\s@]+@(uttcampus\.edu\.mx|utt\.edu\.mx)$/.test(email)) {
+    if (
+      !/^(?:[0-9]{8,10}@uttcampus\.edu\.mx|[a-zA-Z0-9._%+-]+@utt\.edu\.mx)$/.test(
+        email,
+      )
+    ) {
       throw new BadRequestException(
         "Solo se permiten correos @uttcampus.edu.mx o @utt.edu.mx",
       );
@@ -32,14 +40,13 @@ export class UserService {
       where: { correo_institucional: email },
     });
 
-    if (!user) {
-      throw new UnauthorizedException(
-        "No existe una cuenta registrada con este correo",
-      );
-    }
+    const passwordMatches = await CompareHash(
+      login.password_hash,
+      user?.password_hash ?? DUMMY_PASSWORD_HASH,
+    ).catch(() => false);
 
-    if (!(await CompareHash(login.password_hash, user.password_hash))) {
-      throw new UnauthorizedException("La contraseña es incorrecta");
+    if (!user || !passwordMatches) {
+      throw new UnauthorizedException("Credenciales incorrectas");
     }
 
     if (user.estado !== "activo") {
@@ -53,11 +60,14 @@ export class UserService {
       data: { ultimo_acceso: new Date() },
     });
 
-    const accessToken = await this.jwtService.signAsync({
-      sub: user.id,
-      email: user.correo_institucional,
-      rol_id: user.rol_id,
-    });
+    const accessToken = await this.jwtService.signAsync(
+      {
+        sub: user.id,
+        email: user.correo_institucional,
+        rol_id: user.rol_id,
+      },
+      { jwtid: randomUUID() },
+    );
 
     return {
       access_token: accessToken,

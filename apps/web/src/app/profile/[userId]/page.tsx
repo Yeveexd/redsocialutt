@@ -63,7 +63,10 @@ export default function ProfilePage() {
     let active = true;
 
     const load = async () => {
-      const profileRes = await fetch(`${API_URL}/profiles/${userId}`);
+      const token = localStorage.getItem("token");
+      const profileRes = await fetch(`${API_URL}/profiles/${userId}`, {
+        headers: token ? { Authorization: `Bearer ${token}` } : undefined,
+      });
       if (!profileRes.ok) {
         const data = await profileRes.json().catch(() => ({}));
         throw new Error(

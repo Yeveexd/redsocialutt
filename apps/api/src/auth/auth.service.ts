@@ -1,6 +1,7 @@
 import { ForbiddenException, Injectable, UnauthorizedException } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
-import { PrismaService } from '../prisma/prisma.service.js'; 
+import { randomUUID } from 'node:crypto';
+import { PrismaService } from '../prisma/prisma.service.js';
 
 @Injectable()
 export class AuthService {
@@ -16,11 +17,14 @@ export class AuthService {
     if (!user) throw new UnauthorizedException('Usuario no registrado');
     if (user.estado !== 'activo') throw new ForbiddenException('Cuenta suspendida o vetada');
 
-    const accessToken = await this.jwt.signAsync({
-      sub: user.id,
-      email: user.correo_institucional,
-      rol: user.rol_id,
-    });
+    const accessToken = await this.jwt.signAsync(
+      {
+        sub: user.id,
+        email: user.correo_institucional,
+        rol: user.rol_id,
+      },
+      { jwtid: randomUUID() },
+    );
     return { accessToken, user: { id: user.id, email: user.correo_institucional } };
   }
 }

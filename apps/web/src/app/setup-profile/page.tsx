@@ -21,9 +21,11 @@ const PALETA_COLORES = [
 ];
 
 import { API_URL } from "@/lib/api";
+import { useRequireAuth } from "@/components/useRequireAuth";
 
 export default function SetupProfilePage() {
   const router = useRouter();
+  useRequireAuth();
 
   const [form, setForm] = useState({
     matricula: "",
@@ -78,6 +80,7 @@ export default function SetupProfilePage() {
         return;
       }
       const user = JSON.parse(userStr);
+      const token = localStorage.getItem("token");
 
       let avatarUrl = "";
       if (avatarFile) {
@@ -87,6 +90,7 @@ export default function SetupProfilePage() {
 
           const uploadRes = await fetch(`${API_URL}/storage/upload`, {
             method: "POST",
+            headers: token ? { Authorization: `Bearer ${token}` } : undefined,
             body: formData,
           });
 
@@ -120,6 +124,7 @@ export default function SetupProfilePage() {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
+          ...(token ? { Authorization: `Bearer ${token}` } : {}),
         },
         body: JSON.stringify(body),
       });
@@ -129,7 +134,10 @@ export default function SetupProfilePage() {
         if (data.message?.includes("ya tiene")) {
           const updateRes = await fetch(`${API_URL}/profiles/${user.id}`, {
             method: "PUT",
-            headers: { "Content-Type": "application/json" },
+            headers: {
+              "Content-Type": "application/json",
+              ...(token ? { Authorization: `Bearer ${token}` } : {}),
+            },
             body: JSON.stringify({
               matricula: body.matricula,
               cuatrimestre: body.cuatrimestre,

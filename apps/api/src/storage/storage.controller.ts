@@ -7,10 +7,14 @@ import {
   Req,
   Res,
   UploadedFile,
+  UseGuards,
   UseInterceptors,
 } from '@nestjs/common'
 import { FileInterceptor } from '@nestjs/platform-express'
 import type { Request, Response } from 'express'
+import { CurrentUser } from '../auth/current-user.decorator.js'
+import { JwtAuthGuard } from '../auth/jwt-auth.guard.js'
+import type { AuthenticatedUser } from '../auth/authenticated-user.js'
 import { StorageService } from './storage.services.js'
 
 type ArchivoSubido = {
@@ -24,14 +28,18 @@ export class StorageController {
   constructor(private readonly storage: StorageService) {}
 
   @Post('upload')
+  @UseGuards(JwtAuthGuard)
   @UseInterceptors(FileInterceptor('file', { limits: { fileSize: 5 * 1024 * 1024 } }))
-  async upload(@UploadedFile() file: ArchivoSubido) {
+  async upload(
+    @UploadedFile() file: ArchivoSubido,
+    @CurrentUser() user: AuthenticatedUser,
+  ) {
     if (!file) throw new BadRequestException('Falta el archivo')
     const permitido = file.mimetype.startsWith('image/') || file.mimetype.startsWith('video/')
     if (!permitido) throw new BadRequestException('Solo imágenes o videos')
 
     const key = await this.storage.subir(
-      `avatares/${Date.now()}-${file.originalname.replace(/[^\w.-]/g, '_').slice(-80)}`,
+      `avatares/${user.id}/${Date.now()}-${file.originalname.replace(/[^\w.-]/g, '_').slice(-80)}`,
       file.buffer,
       file.mimetype,
     )

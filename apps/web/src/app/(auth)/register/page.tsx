@@ -25,10 +25,19 @@ export default function RegisterPage() {
     e.preventDefault();
     setError("");
 
-    if (!/^[0-9]{8,10}@uttcampus\.edu\.mx$/.test(form.correo)) {
-      setError(
-        "El correo debe tener formato de matrícula (ej. 24300019@uttcampus.edu.mx)",
-      );
+    const correo = form.correo.trim().toLowerCase();
+    const correoValido =
+      /^[0-9]{8,10}@uttcampus\.edu\.mx$/.test(correo) ||
+      /^[a-zA-Z0-9._%+-]+@utt\.edu\.mx$/.test(correo);
+
+    if (!correoValido) {
+      if (!/^[a-zA-Z0-9._%+-]+@(uttcampus\.edu\.mx|utt\.edu\.mx)$/.test(correo)) {
+        setError("Solo se permiten correos @uttcampus.edu.mx o @utt.edu.mx");
+      } else {
+        setError(
+          "El correo debe tener formato de matrícula (ej. 24300019@uttcampus.edu.mx)",
+        );
+      }
       return;
     }
 

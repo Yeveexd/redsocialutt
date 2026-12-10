@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import Link from "next/link";
 import { API_URL, saveSession } from "@/lib/api";
 
 export default function LoginPage() {
@@ -11,16 +10,23 @@ export default function LoginPage() {
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
-  const [noAccount, setNoAccount] = useState(false);
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     setError("");
-    setNoAccount(false);
 
     const email = correo.trim().toLowerCase();
-    if (!/^[^\s@]+@(uttcampus\.edu\.mx|utt\.edu\.mx)$/.test(email)) {
-      setError("Solo se permiten correos @uttcampus.edu.mx o @utt.edu.mx");
+    const correoValido =
+      /^[0-9]{8,10}@uttcampus\.edu\.mx$/.test(email) ||
+      /^[a-zA-Z0-9._%+-]+@utt\.edu\.mx$/.test(email);
+    if (!correoValido) {
+      if (!/^[a-zA-Z0-9._%+-]+@(uttcampus\.edu\.mx|utt\.edu\.mx)$/.test(email)) {
+        setError("Solo se permiten correos @uttcampus.edu.mx o @utt.edu.mx");
+      } else {
+        setError(
+          "El correo debe tener formato de matrícula (ej. 24300019@uttcampus.edu.mx)",
+        );
+      }
       return;
     }
     if (!password) {
@@ -53,9 +59,6 @@ export default function LoginPage() {
         const msg = Array.isArray(data.message)
           ? data.message.join(", ")
           : data.message;
-        if (typeof msg === "string" && msg.includes("No existe una cuenta")) {
-          setNoAccount(true);
-        }
         throw new Error(msg || "No se pudo iniciar sesión");
       }
 
@@ -98,11 +101,6 @@ export default function LoginPage() {
         {error && (
           <div className="text-red-600 text-xs text-center bg-red-50 border border-red-100 rounded-lg p-2">
             <p>{error}</p>
-            {noAccount && (
-              <Link href="/register" className="font-bold underline">
-                Crear una cuenta con este correo
-              </Link>
-            )}
           </div>
         )}
 

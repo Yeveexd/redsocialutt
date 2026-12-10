@@ -3,6 +3,8 @@ export interface JwtPayload {
   email?: string;
   rol_id?: number;
   rol?: number;
+  jti?: string;
+  exp?: number;
 }
 
 export interface AuthenticatedUser {
@@ -10,6 +12,8 @@ export interface AuthenticatedUser {
   email?: string;
   rolId?: number;
   rol?: string;
+  jti?: string;
+  exp?: number;
 }
 
 export function extractBearerToken(value?: string | null): string | undefined {
