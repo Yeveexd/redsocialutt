@@ -92,7 +92,8 @@ export default function SetupProfilePage() {
 
           if (uploadRes.ok) {
             const uploadData = await uploadRes.json();
-            avatarUrl = uploadData.url || uploadData.avatar_url || "";
+            // Se guarda la clave del archivo; la API la convierte en URL vigente
+            avatarUrl = uploadData.key || uploadData.url || "";
           } else {
             console.warn("Avatar upload falló, continuando sin imagen");
           }
