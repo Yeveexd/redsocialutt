@@ -95,9 +95,7 @@ export class AnnouncementsService {
       cuatrimestre,
     };
 
-    if (dto.urgente) {
-      await this.createUrgentNotifications(aviso.id, user.id, audience);
-    }
+    await this.createAnnouncementNotifications(aviso.id, user.id, audience);
 
     const mapped = this.mapAnnouncement(aviso);
     this.gateway.emitAnnouncement(mapped, audience);
@@ -262,7 +260,7 @@ export class AnnouncementsService {
     return user?.ROLES.nombre;
   }
 
-  private async createUrgentNotifications(
+  private async createAnnouncementNotifications(
     avisoId: string,
     autorId: string,
     audience: AnnouncementAudience,

@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import Avatar from "./Avatar";
+import ReportModal from "./ReportModal";
 import {
   apiFetch,
   errorMessage,
@@ -14,6 +15,7 @@ import {
   type Media,
   type Paginated,
   type Post,
+  type ReportTargetType,
 } from "@/lib/api";
 
 const COMMENTS_PAGE = 10;
@@ -68,6 +70,7 @@ const SHARE =
 export default function PostCard({
   post,
   currentUserId,
+  isAdmin = false,
   onChange,
   onDeleted,
   onShared,
@@ -75,6 +78,7 @@ export default function PostCard({
 }: {
   post: Post;
   currentUserId: string;
+  isAdmin?: boolean;
   onChange?: (post: Post) => void;
   onDeleted?: (postId: string) => void;
   onShared?: (newPost: Post) => void;
@@ -84,6 +88,11 @@ export default function PostCard({
   const [sharing, setSharing] = useState(false);
   const [deleting, setDeleting] = useState(false);
   const [actionError, setActionError] = useState("");
+  const [reportTarget, setReportTarget] = useState<{
+    tipo: ReportTargetType;
+    id: string;
+    subtitulo?: string;
+  } | null>(null);
 
   const [showComments, setShowComments] = useState(defaultShowComments);
   const [comments, setComments] = useState<Comment[]>([]);
@@ -263,15 +272,33 @@ export default function PostCard({
           </div>
         </div>
 
-        {isMine && (
-          <button
-            onClick={remove}
-            disabled={deleting}
-            className="text-xs text-gray-400 hover:text-red-600 px-2 py-1 rounded-lg hover:bg-red-50 transition disabled:opacity-50"
-          >
-            {deleting ? "Eliminando..." : "Eliminar"}
-          </button>
-        )}
+        <div className="flex items-center gap-1 shrink-0">
+          {!isMine && (
+            <button
+              type="button"
+              onClick={() =>
+                setReportTarget({
+                  tipo: "publicacion",
+                  id: post.id,
+                  subtitulo: `Publicación de ${fullName(post.autor)}`,
+                })
+              }
+              className="text-xs text-gray-400 hover:text-amber-700 px-2 py-1 rounded-lg hover:bg-amber-50 transition"
+              title="Reportar publicación"
+            >
+              Reportar
+            </button>
+          )}
+          {(isMine || isAdmin) && (
+            <button
+              onClick={remove}
+              disabled={deleting}
+              className="text-xs text-gray-400 hover:text-red-600 px-2 py-1 rounded-lg hover:bg-red-50 transition disabled:opacity-50"
+            >
+              {deleting ? "Eliminando..." : isMine ? "Eliminar" : "Eliminar (Admin)"}
+            </button>
+          )}
+        </div>
       </div>
 
       {post.contenido && (
@@ -375,7 +402,8 @@ export default function PostCard({
           )}
 
           {comments.map((c) => {
-            const canDelete = c.autor.id === currentUserId || isMine;
+            const canDelete = c.autor.id === currentUserId || isMine || isAdmin;
+            const isMyComment = c.autor.id === currentUserId;
             return (
               <div key={c.id} className="flex items-start gap-2.5 text-xs group">
                 <Link href={profileHref(c.autor.id, currentUserId)}>
@@ -396,6 +424,21 @@ export default function PostCard({
                     </Link>
                     <div className="flex items-center gap-2 shrink-0">
                       <span className="text-[10px] text-gray-400">{timeAgo(c.creado_en)}</span>
+                      {!isMyComment && (
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setReportTarget({
+                              tipo: "comentario",
+                              id: c.id,
+                              subtitulo: `Comentario de ${fullName(c.autor)}`,
+                            })
+                          }
+                          className="text-[10px] text-gray-400 hover:text-amber-700 opacity-0 group-hover:opacity-100 focus:opacity-100 transition"
+                        >
+                          Reportar
+                        </button>
+                      )}
                       {canDelete && (
                         <button
                           onClick={() => deleteComment(c.id)}
@@ -436,6 +479,14 @@ export default function PostCard({
             </button>
           </form>
         </div>
+      )}
+      {reportTarget && (
+        <ReportModal
+          tipo={reportTarget.tipo}
+          objetivoId={reportTarget.id}
+          subtitulo={reportTarget.subtitulo}
+          onClose={() => setReportTarget(null)}
+        />
       )}
     </article>
   );
