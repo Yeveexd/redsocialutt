@@ -2,12 +2,38 @@ import {
     BadRequestException,
     Body,
     Controller,
+    ForbiddenException,
     Get,
     Param,
     Post,
     Put,
+    UseGuards,
 } from "@nestjs/common";
+import { CurrentUser } from "../auth/current-user.decorator.js";
+import { JwtAuthGuard } from "../auth/jwt-auth.guard.js";
+import type { AuthenticatedUser } from "../auth/authenticated-user.js";
 import { PrismaService } from "../prisma/prisma.service.js";
+
+/** Datos del usuario que se pueden mostrar (nunca password_hash ni estado). */
+const USUARIO_PUBLICO = {
+    select: {
+        id: true,
+        nombre: true,
+        apellidos: true,
+        correo_institucional: true,
+        rol_id: true,
+    },
+} as const;
+
+type DatosPerfil = {
+    matricula?: string;
+    carrera_id?: number;
+    cuatrimestre?: number;
+    biografia?: string;
+    avatar_url?: string;
+    color_fondo_perfil?: string;
+    perfil_privado?: boolean;
+};
 
 @Controller("profiles")
 export class ProfilesController {
@@ -19,7 +45,7 @@ export class ProfilesController {
         const perfil = await this.prisma.pERFILES.findUnique({
             where: { usuario_id: userId },
             include: {
-                USUARIOS: true,
+                USUARIOS: USUARIO_PUBLICO,
                 CARRERAS: true,
             },
         });
@@ -38,37 +64,20 @@ export class ProfilesController {
         };
     }
 
-    // POST /profiles (crear perfil después del registro)
+    // POST /profiles (crear el perfil del usuario con sesión, después del registro)
     @Post()
+    @UseGuards(JwtAuthGuard)
     async create(
-        @Body()
-        body: {
-            usuario_id: string;
-            matricula: string;
-            carrera_id?: number;
-            cuatrimestre?: number;
-            biografia?: string;
-            avatar_url?: string;
-            color_fondo_perfil?: string;
-            perfil_privado?: boolean;
-        }
+        @CurrentUser() user: AuthenticatedUser,
+        @Body() body: DatosPerfil,
     ) {
-        if (!body.usuario_id?.trim() || !body.matricula?.trim()) {
-            throw new BadRequestException("usuario_id y matricula son obligatorios");
-        }
-
-        // Verificar que el usuario existe
-        const usuario = await this.prisma.uSUARIOS.findUnique({
-            where: { id: body.usuario_id },
-        });
-
-        if (!usuario) {
-            throw new BadRequestException("El usuario no existe");
+        if (!body.matricula?.trim()) {
+            throw new BadRequestException("La matrícula es obligatoria");
         }
 
         // Verificar que no tenga perfil ya
         const existe = await this.prisma.pERFILES.findUnique({
-            where: { usuario_id: body.usuario_id },
+            where: { usuario_id: user.id },
         });
 
         if (existe) {
@@ -77,7 +86,7 @@ export class ProfilesController {
 
         return this.prisma.pERFILES.create({
             data: {
-                usuario_id: body.usuario_id,
+                usuario_id: user.id,
                 matricula: body.matricula.trim(),
                 carrera_id: body.carrera_id ? Number(body.carrera_id) : undefined,
                 cuatrimestre: body.cuatrimestre ? Number(body.cuatrimestre) : undefined,
@@ -87,26 +96,23 @@ export class ProfilesController {
                 perfil_privado: body.perfil_privado === true,
             },
             include: {
-                USUARIOS: true,
+                USUARIOS: USUARIO_PUBLICO,
             },
         });
     }
 
-    // PUT /profiles/:userId
+    // PUT /profiles/:userId (solo el propio perfil)
     @Put(":userId")
+    @UseGuards(JwtAuthGuard)
     async update(
+        @CurrentUser() user: AuthenticatedUser,
         @Param("userId") userId: string,
-        @Body()
-        body: {
-            matricula?: string;
-            carrera_id?: number;
-            cuatrimestre?: number;
-            biografia?: string;
-            avatar_url?: string;
-            color_fondo_perfil?: string;
-            perfil_privado?: boolean;
-        }
+        @Body() body: DatosPerfil,
     ) {
+        if (userId !== user.id) {
+            throw new ForbiddenException("Solo puedes editar tu propio perfil");
+        }
+
         const perfil = await this.prisma.pERFILES.findUnique({
             where: { usuario_id: userId },
         });
@@ -115,7 +121,7 @@ export class ProfilesController {
             throw new BadRequestException("Perfil no encontrado");
         }
 
-        // Solo se copian los campos editables (antes se pasaba el body tal cual)
+        // Solo se copian los campos editables
         const data: Record<string, unknown> = {};
         if (body.matricula !== undefined) data.matricula = body.matricula.trim();
         if (body.carrera_id !== undefined) data.carrera_id = Number(body.carrera_id);

@@ -20,7 +20,7 @@ const PALETA_COLORES = [
   "#8338EC",
 ];
 
-import { API_URL } from "@/lib/api";
+import { apiFetch, errorMessage, UnauthorizedError } from "@/lib/api";
 
 export default function SetupProfilePage() {
   const router = useRouter();
@@ -83,25 +83,15 @@ export default function SetupProfilePage() {
       if (avatarFile) {
         const formData = new FormData();
         formData.append("file", avatarFile);
-
-        const uploadRes = await fetch(`${API_URL}/storage/upload`, {
-          method: "POST",
-          body: formData,
-        }).catch(() => null);
-
-        if (!uploadRes?.ok) {
-          const data = await uploadRes?.json().catch(() => null);
-          throw new Error(
-            data?.message || "No se pudo subir la foto. Intenta de nuevo.",
-          );
-        }
-        const uploadData = await uploadRes.json();
+        const uploadData = await apiFetch<{ key?: string; url?: string }>(
+          "/storage/upload",
+          { method: "POST", body: formData },
+        );
         // Se guarda la clave del archivo; la API la convierte en URL vigente
         avatarUrl = uploadData.key || uploadData.url || "";
       }
 
-      const body: any = {
-        usuario_id: user.id,
+      const body = {
         matricula:
           form.matricula.trim() ||
           user.correo_institucional?.split("@")[0] ||
@@ -110,45 +100,24 @@ export default function SetupProfilePage() {
         biografia: form.biografia.trim() || undefined,
         perfil_privado: form.perfil_privado,
         color_fondo_perfil: form.color_fondo_perfil,
+        avatar_url: avatarUrl || undefined,
       };
 
-      if (avatarUrl) body.avatar_url = avatarUrl;
-
-      const profileRes = await fetch(`${API_URL}/profiles`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(body),
-      });
-
-      if (!profileRes.ok) {
-        const data = await profileRes.json();
-        if (data.message?.includes("ya tiene")) {
-          const updateRes = await fetch(`${API_URL}/profiles/${user.id}`, {
-            method: "PUT",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              matricula: body.matricula,
-              cuatrimestre: body.cuatrimestre,
-              biografia: body.biografia,
-              perfil_privado: body.perfil_privado,
-              color_fondo_perfil: body.color_fondo_perfil,
-              avatar_url: avatarUrl || undefined,
-            }),
-          });
-
-          if (!updateRes.ok) {
-            throw new Error("No se pudo actualizar el perfil");
-          }
-        } else {
-          throw new Error(data.message || "Error al crear perfil");
-        }
+      try {
+        await apiFetch("/profiles", { method: "POST", json: body });
+      } catch (err) {
+        // Si ya tiene perfil, se actualiza
+        if (!(err instanceof Error) || !err.message.includes("ya tiene")) throw err;
+        await apiFetch(`/profiles/${user.id}`, { method: "PUT", json: body });
       }
 
       router.push("/home");
-    } catch (err: any) {
-      setError(err.message);
+    } catch (err) {
+      if (err instanceof UnauthorizedError) {
+        router.push("/login");
+        return;
+      }
+      setError(errorMessage(err));
     } finally {
       setLoading(false);
     }
