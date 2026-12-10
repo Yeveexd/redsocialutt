@@ -13,6 +13,7 @@ import {
   carreraNombre,
   errorMessage,
   fullName,
+  useCurrentRole,
   type Paginated,
   type Post,
   type UserSummary,
@@ -32,6 +33,7 @@ function SearchContent() {
   const q = params.get("q")?.trim() ?? "";
   const tab: Tab = params.get("tab") === "publicaciones" ? "publicaciones" : "personas";
   const { user, authenticated } = useRequireAuth();
+  const { isAdmin } = useCurrentRole();
 
   const [input, setInput] = useState(q);
   const [users, setUsers] = useState<UserResult[]>([]);
@@ -178,6 +180,7 @@ function SearchContent() {
                       key={p.id}
                       post={p}
                       currentUserId={user.id}
+                      isAdmin={isAdmin}
                       onChange={(up) => setPosts((prev) => prev.map((x) => (x.id === up.id ? up : x)))}
                       onDeleted={(id) => setPosts((prev) => prev.filter((x) => x.id !== id))}
                       onShared={() => router.push("/home")}

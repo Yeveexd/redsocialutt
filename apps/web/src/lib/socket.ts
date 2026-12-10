@@ -3,6 +3,7 @@ import { io, Socket } from "socket.io-client";
 import { API_URL } from "./api";
 
 let socket: Socket | null = null;
+let announcementsSocket: Socket | null = null;
 
 export const getSocket = (): Socket => {
     if (!socket) {
@@ -25,11 +26,11 @@ export const getSocket = (): Socket => {
             console.error("Error de WebSocket:", err.message);
         });
 
-        socket.on("chats:conectado", (data: any) => {
+        socket.on("chats:conectado", (data: { usuario_id: string }) => {
             console.log("Conectado como usuario:", data.usuario_id);
         });
 
-        socket.on("chats:error", (data: any) => {
+        socket.on("chats:error", (data: { message: string }) => {
             console.error("Error de chats:", data.message);
         });
     }
@@ -41,5 +42,24 @@ export const disconnectSocket = (): void => {
     if (socket) {
         socket.disconnect();
         socket = null;
+    }
+};
+
+export const getAnnouncementsSocket = (): Socket => {
+    if (!announcementsSocket) {
+        announcementsSocket = io(`${API_URL}/announcements`, {
+            auth: {
+                token: typeof window !== "undefined" ? localStorage.getItem("token") : null,
+            },
+            transports: ["websocket", "polling"],
+        });
+    }
+    return announcementsSocket;
+};
+
+export const disconnectAnnouncementsSocket = (): void => {
+    if (announcementsSocket) {
+        announcementsSocket.disconnect();
+        announcementsSocket = null;
     }
 };

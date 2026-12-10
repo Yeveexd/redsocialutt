@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 
 const PALETA_COLORES = [
@@ -37,6 +37,56 @@ export default function SetupProfilePage() {
   const [avatarPreview, setAvatarPreview] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  // null = aún cargando; true/false = si el usuario ya tenía perfil
+  const [tienePerfil, setTienePerfil] = useState<boolean | null>(null);
+
+  // Precargar los datos del perfil actual para no tener que escribirlos otra vez
+  useEffect(() => {
+    let userId: string | undefined;
+    try {
+      userId = JSON.parse(localStorage.getItem("user") ?? "null")?.id;
+    } catch {
+      userId = undefined;
+    }
+    if (!userId) {
+      router.replace("/login");
+      return;
+    }
+
+    let cancelado = false;
+    apiFetch<{
+      matricula?: string | null;
+      cuatrimestre?: number | null;
+      biografia?: string | null;
+      perfil_privado?: boolean | null;
+      color_fondo_perfil?: string | null;
+      avatar_url?: string | null;
+    }>(`/profiles/${userId}`)
+      .then((p) => {
+        if (cancelado) return;
+        setForm((prev) => ({
+          matricula: p.matricula ?? "",
+          cuatrimestre: p.cuatrimestre ? String(p.cuatrimestre) : "",
+          biografia: p.biografia ?? "",
+          perfil_privado: p.perfil_privado ?? false,
+          color_fondo_perfil: p.color_fondo_perfil || prev.color_fondo_perfil,
+        }));
+        if (p.avatar_url) setAvatarPreview(p.avatar_url);
+        setTienePerfil(true);
+      })
+      .catch((err) => {
+        if (cancelado) return;
+        if (err instanceof UnauthorizedError) {
+          router.replace("/login");
+          return;
+        }
+        // "Perfil no encontrado": es un usuario nuevo, el formulario empieza vacío
+        setTienePerfil(false);
+      });
+    return () => {
+      cancelado = true;
+    };
+  }, [router]);
 
   const handleChange = (
     e: React.ChangeEvent<
@@ -62,7 +112,8 @@ export default function SetupProfilePage() {
   };
 
   const handleSkip = () => {
-    router.push("/home");
+    if (tienePerfil) router.back();
+    else router.push("/home");
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -97,21 +148,27 @@ export default function SetupProfilePage() {
           user.correo_institucional?.split("@")[0] ||
           "sin-matricula",
         cuatrimestre: form.cuatrimestre ? Number(form.cuatrimestre) : undefined,
-        biografia: form.biografia.trim() || undefined,
+        // Cadena vacía = borrar la biografía al editar
+        biografia: form.biografia.trim(),
         perfil_privado: form.perfil_privado,
         color_fondo_perfil: form.color_fondo_perfil,
         avatar_url: avatarUrl || undefined,
       };
 
-      try {
-        await apiFetch("/profiles", { method: "POST", json: body });
-      } catch (err) {
-        // Si ya tiene perfil, se actualiza
-        if (!(err instanceof Error) || !err.message.includes("ya tiene")) throw err;
+      // Sin foto nueva no se manda avatar_url, así se conserva la actual
+      if (tienePerfil) {
         await apiFetch(`/profiles/${user.id}`, { method: "PUT", json: body });
+      } else {
+        try {
+          await apiFetch("/profiles", { method: "POST", json: body });
+        } catch (err) {
+          // Si ya tiene perfil, se actualiza
+          if (!(err instanceof Error) || !err.message.includes("ya tiene")) throw err;
+          await apiFetch(`/profiles/${user.id}`, { method: "PUT", json: body });
+        }
       }
 
-      router.push("/home");
+      router.push(tienePerfil ? `/profile/${user.id}` : "/home");
     } catch (err) {
       if (err instanceof UnauthorizedError) {
         router.push("/login");
@@ -149,7 +206,7 @@ export default function SetupProfilePage() {
                 </svg>
               </button>
               <h1 className="text-xl font-bold text-gray-800">
-                Termina de configurar tu perfil
+                {tienePerfil ? "Editar perfil" : "Termina de configurar tu perfil"}
               </h1>
             </div>
 
@@ -157,7 +214,7 @@ export default function SetupProfilePage() {
               onClick={handleSkip}
               className="text-sm text-[#1B4D3E] font-semibold hover:underline"
             >
-              Omitir por ahora →
+              {tienePerfil ? "Cancelar" : "Omitir por ahora →"}
             </button>
           </div>
           <div className="w-full bg-gray-200 rounded-full h-1.5">
@@ -181,7 +238,9 @@ export default function SetupProfilePage() {
               Hazlo tuyo
             </h2>
             <p className="text-gray-500">
-              Completa tu perfil ahora o hazlo más tarde.{" "}
+              {tienePerfil
+                ? "Cambia solo lo que quieras; lo demás se queda igual. "
+                : "Completa tu perfil ahora o hazlo más tarde. "}
               <span className="text-[#1B4D3E] font-semibold">
                 Todo es opcional.
               </span>
@@ -386,15 +445,21 @@ export default function SetupProfilePage() {
                   onClick={handleSkip}
                   className="w-full bg-white text-[#1B4D3E] font-bold py-3.5 rounded-lg border-2 border-[#1B4D3E] hover:bg-green-50 transition"
                 >
-                  Omitir y configurar más tarde
+                  {tienePerfil ? "Cancelar" : "Omitir y configurar más tarde"}
                 </button>
 
                 <button
                   type="submit"
-                  disabled={loading}
+                  disabled={loading || tienePerfil === null}
                   className="w-full bg-[#1B4D3E] text-white font-bold py-3.5 rounded-lg hover:bg-[#143d31] transition shadow-md hover:shadow-lg disabled:opacity-50"
                 >
-                  {loading ? "Guardando..." : "Continuar al inicio"}
+                  {tienePerfil === null
+                    ? "Cargando perfil..."
+                    : loading
+                      ? "Guardando..."
+                      : tienePerfil
+                        ? "Guardar cambios"
+                        : "Continuar al inicio"}
                 </button>
               </div>
             </div>
