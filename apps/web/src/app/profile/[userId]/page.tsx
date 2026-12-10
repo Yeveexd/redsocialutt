@@ -7,12 +7,14 @@ import Avatar from "@/components/Avatar";
 import FriendButton from "@/components/FriendButton";
 import Navbar from "@/components/Navbar";
 import PostCard from "@/components/PostCard";
+import ReportModal from "@/components/ReportModal";
 import { useRequireAuth } from "@/components/useRequireAuth";
 import {
   API_URL,
   apiFetch,
   errorMessage,
   fullName,
+  useCurrentRole,
   username,
   type FriendshipStatus,
   type Paginated,
@@ -44,6 +46,7 @@ export default function ProfilePage() {
   const params = useParams<{ userId: string }>();
   const router = useRouter();
   const { user, authenticated } = useRequireAuth();
+  const { isAdmin } = useCurrentRole();
 
   const esMiPerfil = params.userId === "me" || params.userId === user?.id;
   const userId = params.userId === "me" ? user?.id : params.userId;
@@ -57,6 +60,7 @@ export default function ProfilePage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [messageError, setMessageError] = useState("");
+  const [reportOpen, setReportOpen] = useState(false);
 
   useEffect(() => {
     if (!authenticated || !userId) return;
@@ -243,6 +247,13 @@ export default function ProfilePage() {
                   >
                     Enviar mensaje
                   </button>
+                  <button
+                    type="button"
+                    onClick={() => setReportOpen(true)}
+                    className="w-full bg-white border border-red-200 text-red-600 text-sm font-semibold py-2 rounded-lg hover:bg-red-50 transition"
+                  >
+                    Reportar cuenta
+                  </button>
                   {messageError && <p className="text-xs text-red-500">{messageError}</p>}
                 </>
               )}
@@ -284,6 +295,7 @@ export default function ProfilePage() {
                     key={post.id}
                     post={post}
                     currentUserId={user.id}
+                    isAdmin={isAdmin}
                     onChange={(up) => setPosts((prev) => prev.map((p) => (p.id === up.id ? up : p)))}
                     onDeleted={(id) => {
                       setPosts((prev) => prev.filter((p) => p.id !== id));
@@ -336,6 +348,14 @@ export default function ProfilePage() {
           </div>
         </div>
       </div>
+      {reportOpen && (
+        <ReportModal
+          tipo="cuenta"
+          objetivoId={profile.id}
+          subtitulo={`${fullName(profile)} (@${username(profile.correo)})`}
+          onClose={() => setReportOpen(false)}
+        />
+      )}
     </>,
   );
 }

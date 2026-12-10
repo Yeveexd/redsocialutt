@@ -6,12 +6,13 @@ import { useParams, useRouter } from "next/navigation";
 import Navbar from "@/components/Navbar";
 import PostCard from "@/components/PostCard";
 import { useRequireAuth } from "@/components/useRequireAuth";
-import { apiFetch, errorMessage, type Post } from "@/lib/api";
+import { apiFetch, errorMessage, useCurrentRole, type Post } from "@/lib/api";
 
 export default function PostPage() {
   const { postId } = useParams<{ postId: string }>();
   const router = useRouter();
   const { user, authenticated } = useRequireAuth();
+  const { isAdmin } = useCurrentRole();
   const [post, setPost] = useState<Post | null>(null);
   const [error, setError] = useState("");
 
@@ -45,6 +46,7 @@ export default function PostPage() {
           <PostCard
             post={post}
             currentUserId={user.id}
+            isAdmin={isAdmin}
             onChange={setPost}
             onDeleted={() => router.push("/home")}
             onShared={() => router.push("/home")}
