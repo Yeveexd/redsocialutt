@@ -1027,11 +1027,11 @@ La documentación debe mantenerse actualizada conforme evolucionen la arquitectu
 
 | Tipo                  | Descripción                                                     | Herramienta                    | Responsable      |
 | --------------------- | --------------------------------------------------------------- | ------------------------------ | ---------------- |
-| **Unitarias**         | Validan funciones/clases aisladas (hooks, servicios, utilerías) | Jest + React Testing Library   | Ángel / Santiago |
-| **Integración**       | Validan comunicación Frontend ↔ Backend ↔ BD                    | Supertest + Jest               | Joel / Carlo     |
-| **Funcionales / E2E** | Flujos completos de usuario (login → publicar → chatear)        | Playwright                     | Ángel / Santiago |
-| **Seguridad**         | JWT, RBAC, validación de dominio, XSS, CSRF, inyecciones        | Supertest + OWASP ZAP (manual) | Joel             |
-| **Rendimiento**       | Tiempo de respuesta de WebSockets (< 3s)                        | Playwright + logs de NestJS    | Carlo            |
+| **Unitarias**         | Validan funciones/clases aisladas (hooks, servicios, utilerías) | Vitest                         | Ángel / Santiago |
+| **Integración**       | Validan comunicación Frontend ↔ Backend ↔ BD                    | Supertest + Vitest             | Joel / Carlo     |
+| **Funcionales / E2E** | Flujos completos de usuario (login → publicar → chatear)        | Vitest + Supertest             | Ángel / Santiago |
+| **Seguridad**         | JWT, RBAC, validación de dominio, XSS, CSRF, inyecciones        | Supertest + Vitest             | Joel             |
+| **Rendimiento**       | Tiempo de respuesta de WebSockets (< 3s)                        | Logs de NestJS                 | Carlo            |
 
 ### 1.5 Criterios de Aceptación
 
@@ -1072,7 +1072,7 @@ La documentación debe mantenerse actualizada conforme evolucionen la arquitectu
 | **AUTH-02** | Rechazo de correo externo              | Ninguna                                                    | 1. Intentar login con `usuario@gmail.com`                                                    | Mensaje de error: "Solo se permiten correos @utt.edu.mx" | Pendiente |
 | **AUTH-03** | Contraseña incorrecta                  | Usuario registrado                                         | 1. Ingresar correo válido · 2. Contraseña errónea                                            | Error: "Credenciales inválidas" · No se genera token     | Pendiente |
 
-### Módulo: Perfil (Responsable: Ángel)
+### Módulo: Perfil
 
 | ID          | Descripción                     | Precondiciones   | Pasos                                                             | Resultado Esperado                                   | Estado    |
 | ----------- | ------------------------------- | ---------------- | ----------------------------------------------------------------- | ---------------------------------------------------- | --------- |
@@ -1080,7 +1080,7 @@ La documentación debe mantenerse actualizada conforme evolucionen la arquitectu
 | **PERF-02** | Toggle perfil público ↔ privado | Usuario logueado | 1. Ir a Perfil · 2. Activar switch "Perfil privado"               | Perfil deja de ser visible en buscador global        | Pendiente |
 | **PERF-03** | Subir avatar desde dispositivo  | Usuario logueado | 1. Click en avatar · 2. Seleccionar imagen · 3. Confirmar         | Imagen subida a Supabase Storage y visible en perfil | Pendiente |
 
-### Módulo: Chat Privado (Responsable: Ángel)
+### Módulo: Chat Privado
 
 | ID          | Descripción                            | Precondiciones                          | Pasos                                                                        | Resultado Esperado                                        | Estado    |
 | ----------- | -------------------------------------- | --------------------------------------- | ---------------------------------------------------------------------------- | --------------------------------------------------------- | --------- |
@@ -1124,22 +1124,21 @@ La documentación debe mantenerse actualizada conforme evolucionen la arquitectu
 | **Asignado a**    | Carlo (Backend WebSockets)                                             |
 | **Estado**        | En progreso                                                            |
 | **Fecha reporte** | 2026-11-19                                                             |
-| **Evidencia**     | `screenshot_bug001.png`                                                |
 
-#### BUG-002 — Toggle de perfil privado no persiste tras recargar
+#### BUG-002 — Foto de perfil no persiste
 
-| Campo             | Detalle                                                   |
-| ----------------- | --------------------------------------------------------- |
-| **Módulo**        | Perfil                                                    |
-| **Severidad**     | Media                                                     |
-| **Prioridad**     | Media                                                     |
-| **Pasos**         | 1. Usuario activa "Perfil privado" · 2. Recarga la página |
-| **Esperado**      | El switch permanece en "privado"                          |
-| **Actual**        | El switch vuelve a "público"                              |
-| **Asignado a**    | Ángel (Frontend)                                          |
-| **Estado**        | Abierto                                                   |
-| **Fecha reporte** | 2026-11-20                                                |
-| **Evidencia**     | `video_bug002.mp4`                                        |
+| Campo             | Detalle                                                    |
+| ----------------- | -----------------------------------------------------------|
+| **Módulo**        | Perfil                                                     |
+| **Severidad**     | Media                                                      |
+| **Prioridad**     | Media                                                      |
+| **Pasos**         | 1. Usuario Elegi su foto de perfil" · 2. La foto no aparece|
+| **Esperado**      | La foto debe persistir                                     |
+| **Actual**        | La foto no persiste                                        |
+| **Asignado a**    | Yeve                                                       |
+| **Estado**        | Cerrado                                                    |
+| **Fecha reporte** | 2026-12-09                                                 |
+| **Evidencia**     | `Fix en PR's`                                              |
 
 #### BUG-003 — Ortografía en mensaje de error de login
 
@@ -1151,9 +1150,8 @@ La documentación debe mantenerse actualizada conforme evolucionen la arquitectu
 | **Pasos**      | 1. Intentar login con correo externo                       |
 | **Esperado**   | "Solo se permiten correos @utt.edu.mx y @uttcampus.edu.mx" |
 | **Actual**     | "Solo se permiten correos @utt.edu.mx"                     |
-| **Asignado a** | Joel (Backend)                                             |
+| **Asignado a** | Angel (Front)                                              |
 | **Estado**     | Resuelto (2026-11-25)                                      |
-| **Evidencia**  | `fix_commit_abc123.png`                                    |
 
 ---
 
