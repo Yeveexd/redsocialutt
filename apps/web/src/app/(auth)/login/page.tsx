@@ -122,6 +122,15 @@ export default function LoginPage() {
           Regístrate
         </a>
       </p>
+
+      <p className="text-center text-sm mt-3">
+        <a
+          href="/recuperar"
+          className="text-[#1B4D3E] font-semibold hover:underline"
+        >
+          ¿Olvidaste tu contraseña?
+        </a>
+      </p>
     </div>
   );
 }

@@ -15,7 +15,12 @@ import { JwtAuthGuard } from "../auth/jwt-auth.guard.js";
 import { LoginThrottleGuard } from "../auth/login-throttle.guard.js";
 import { CurrentUser } from "../auth/current-user.decorator.js";
 import type { AuthenticatedUser } from "../auth/authenticated-user.js";
+import {
+  ForgotPasswordDto,
+  ResetPasswordDto,
+} from "./dto/password-recovery.dto.js";
 import { Create, Login } from "./dto/user.dto.js";
+import { PasswordRecoveryService } from "./password-recovery.service.js";
 import { UserService } from "./user.service.js";
 
 const PUBLIC_USER_FIELDS = {
@@ -34,6 +39,7 @@ export class UserController {
   constructor(
     private readonly prisma: PrismaService,
     private readonly userService: UserService,
+    private readonly passwordRecovery: PasswordRecoveryService,
   ) {}
 
   @Get("me")
@@ -131,5 +137,17 @@ export class UserController {
   @UseGuards(LoginThrottleGuard)
   async login(@Body() login: Login) {
     return this.userService.login(login);
+  }
+
+  @Post("password/forgot")
+  @UseGuards(LoginThrottleGuard)
+  forgotPassword(@Body() body: ForgotPasswordDto) {
+    return this.passwordRecovery.solicitar(body.correo_institucional);
+  }
+
+  @Post("password/reset")
+  @UseGuards(LoginThrottleGuard)
+  resetPassword(@Body() body: ResetPasswordDto) {
+    return this.passwordRecovery.restablecer(body);
   }
 }

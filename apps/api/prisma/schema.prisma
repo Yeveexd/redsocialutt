@@ -328,17 +328,19 @@ model USUARIOS {
   SANCIONES_SANCIONES_admin_idToUSUARIOS              SANCIONES[]      @relation("SANCIONES_admin_idToUSUARIOS")
   SANCIONES_SANCIONES_usuario_idToUSUARIOS            SANCIONES[]      @relation("SANCIONES_usuario_idToUSUARIOS")
   ROLES                                               ROLES            @relation(fields: [rol_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  VERIFICACIONES_EMAIL                                VERIFICACIONES_EMAIL[]
  EMAIL_VERIFICADO Boolean @default(false)
 }
 
 model VERIFICACIONES_EMAIL {
   id            Int      @id @default(autoincrement())
-  usuario_id    Int
+  usuario_id    String   @db.Uuid
   codigo_hash   String
-  expiracion    DateTime
+  expiracion    DateTime @db.Timestamptz(6)
   intentos      Int      @default(0)
   verificado    Boolean  @default(false)
-  creado_en     DateTime @default(now())
+  creado_en     DateTime @default(now()) @db.Timestamptz(6)
+  USUARIOS      USUARIOS @relation(fields: [usuario_id], references: [id], onDelete: Cascade, onUpdate: Cascade)
 
   @@index([usuario_id])
   @@map("verificaciones_email")
