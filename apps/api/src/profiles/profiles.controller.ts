@@ -48,6 +48,9 @@ export class ProfilesController {
             carrera_id?: number;
             cuatrimestre?: number;
             biografia?: string;
+            avatar_url?: string;
+            color_fondo_perfil?: string;
+            perfil_privado?: boolean;
         }
     ) {
         if (!body.usuario_id?.trim() || !body.matricula?.trim()) {
@@ -79,7 +82,9 @@ export class ProfilesController {
                 carrera_id: body.carrera_id ? Number(body.carrera_id) : undefined,
                 cuatrimestre: body.cuatrimestre ? Number(body.cuatrimestre) : undefined,
                 biografia: body.biografia?.trim() || undefined,
-                perfil_privado: false,
+                avatar_url: body.avatar_url?.trim() || undefined,
+                color_fondo_perfil: body.color_fondo_perfil?.trim() || undefined,
+                perfil_privado: body.perfil_privado === true,
             },
             include: {
                 USUARIOS: true,
@@ -110,9 +115,19 @@ export class ProfilesController {
             throw new BadRequestException("Perfil no encontrado");
         }
 
+        // Solo se copian los campos editables (antes se pasaba el body tal cual)
+        const data: Record<string, unknown> = {};
+        if (body.matricula !== undefined) data.matricula = body.matricula.trim();
+        if (body.carrera_id !== undefined) data.carrera_id = Number(body.carrera_id);
+        if (body.cuatrimestre !== undefined) data.cuatrimestre = Number(body.cuatrimestre);
+        if (body.biografia !== undefined) data.biografia = body.biografia.trim() || null;
+        if (body.avatar_url !== undefined) data.avatar_url = body.avatar_url.trim() || null;
+        if (body.color_fondo_perfil !== undefined) data.color_fondo_perfil = body.color_fondo_perfil;
+        if (body.perfil_privado !== undefined) data.perfil_privado = body.perfil_privado === true;
+
         return this.prisma.pERFILES.update({
             where: { usuario_id: userId },
-            data: body,
+            data,
         });
     }
 }

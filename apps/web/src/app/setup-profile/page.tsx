@@ -81,25 +81,23 @@ export default function SetupProfilePage() {
 
       let avatarUrl = "";
       if (avatarFile) {
-        try {
-          const formData = new FormData();
-          formData.append("file", avatarFile);
+        const formData = new FormData();
+        formData.append("file", avatarFile);
 
-          const uploadRes = await fetch(`${API_URL}/storage/upload`, {
-            method: "POST",
-            body: formData,
-          });
+        const uploadRes = await fetch(`${API_URL}/storage/upload`, {
+          method: "POST",
+          body: formData,
+        }).catch(() => null);
 
-          if (uploadRes.ok) {
-            const uploadData = await uploadRes.json();
-            // Se guarda la clave del archivo; la API la convierte en URL vigente
-            avatarUrl = uploadData.key || uploadData.url || "";
-          } else {
-            console.warn("Avatar upload falló, continuando sin imagen");
-          }
-        } catch (err) {
-          console.warn("Error subiendo avatar:", err);
+        if (!uploadRes?.ok) {
+          const data = await uploadRes?.json().catch(() => null);
+          throw new Error(
+            data?.message || "No se pudo subir la foto. Intenta de nuevo.",
+          );
         }
+        const uploadData = await uploadRes.json();
+        // Se guarda la clave del archivo; la API la convierte en URL vigente
+        avatarUrl = uploadData.key || uploadData.url || "";
       }
 
       const body: any = {
