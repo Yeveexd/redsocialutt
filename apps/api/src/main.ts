@@ -6,7 +6,9 @@ import { AppModule, ObserveInstrument } from "./app.module.js";
 import {
   LOCAL_UPLOADS_DIR,
   LOCAL_UPLOADS_PREFIX,
+  StorageService,
 } from "./storage/storage.services.js";
+import { AvatarUrlInterceptor } from "./storage/avatar-url.interceptor.js";
 
 async function bootstrap() {
   const app = await NestFactory.create<NestExpressApplication>(AppModule, {
@@ -40,6 +42,9 @@ async function bootstrap() {
     index: false,
     dotfiles: "deny",
   });
+
+  // Firma los avatar_url de todas las respuestas (en la base se guarda la clave)
+  app.useGlobalInterceptors(new AvatarUrlInterceptor(app.get(StorageService)));
 
   app.enableShutdownHooks();
 
