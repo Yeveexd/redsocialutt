@@ -1068,42 +1068,42 @@ La documentación debe mantenerse actualizada conforme evolucionen la arquitectu
 
 | ID          | Descripción                            | Precondiciones                                             | Pasos                                                                                        | Resultado Esperado                                       | Estado    |
 | ----------- | -------------------------------------- | ---------------------------------------------------------- | -------------------------------------------------------------------------------------------- | -------------------------------------------------------- | --------- |
-| **AUTH-01** | Login exitoso con correo institucional | Usuario registrado con `@utt.edu.mx` o `@uttcampus.edu.mx` | 1. Abrir login · 2. Ingresar correo UTT · 3. Ingresar contraseña · 4. Click "Iniciar sesión" | Redirige al Home en < 2s, token JWT almacenado           | listo     |
-| **AUTH-02** | Rechazo de correo externo              | Ninguna                                                    | 1. Intentar login con `usuario@gmail.com`                                                    | Mensaje de error: "Solo se permiten correos @utt.edu.mx" | Pendiente |
-| **AUTH-03** | Contraseña incorrecta                  | Usuario registrado                                         | 1. Ingresar correo válido · 2. Contraseña errónea                                            | Error: "Credenciales inválidas" · No se genera token     | Pendiente |
+| **AUTH-01** | Login exitoso con correo institucional | Usuario registrado con `@utt.edu.mx` o `@uttcampus.edu.mx` | 1. Abrir login · 2. Ingresar correo UTT · 3. Ingresar contraseña · 4. Click "Iniciar sesión" | Redirige al Home en < 2s, token JWT almacenado           | Completo |
+| **AUTH-02** | Rechazo de correo externo              | Ninguna                                                    | 1. Intentar login con `usuario@gmail.com`                                                    | Mensaje de error: "Solo se permiten correos @utt.edu.mx" | Completo |
+| **AUTH-03** | Contraseña incorrecta                  | Usuario registrado                                         | 1. Ingresar correo válido · 2. Contraseña errónea                                            | Error: "Credenciales inválidas" · No se genera token     | Completo |
 
 ### Módulo: Perfil
 
 | ID          | Descripción                     | Precondiciones   | Pasos                                                             | Resultado Esperado                                   | Estado    |
 | ----------- | ------------------------------- | ---------------- | ----------------------------------------------------------------- | ---------------------------------------------------- | --------- |
-| **PERF-01** | Editar biografía del perfil     | Usuario logueado | 1. Ir a Perfil · 2. Click "Editar" · 3. Escribir bio · 4. Guardar | Bio actualizada en pantalla y en BD                  | Pendiente |
-| **PERF-02** | Toggle perfil público ↔ privado | Usuario logueado | 1. Ir a Perfil · 2. Activar switch "Perfil privado"               | Perfil deja de ser visible en buscador global        | Pendiente |
-| **PERF-03** | Subir avatar desde dispositivo  | Usuario logueado | 1. Click en avatar · 2. Seleccionar imagen · 3. Confirmar         | Imagen subida a Supabase Storage y visible en perfil | Pendiente |
+| **PERF-01** | Editar biografía del perfil     | Usuario logueado | 1. Ir a Perfil · 2. Click "Editar" · 3. Escribir bio · 4. Guardar | Bio actualizada en pantalla y en BD                  | Completo |
+| **PERF-02** | Toggle perfil público ↔ privado | Usuario logueado | 1. Ir a Perfil · 2. Activar switch "Perfil privado"               | Perfil deja de ser visible en buscador global        | Completo  |
+| **PERF-03** | Subir avatar desde dispositivo  | Usuario logueado | 1. Click en avatar · 2. Seleccionar imagen · 3. Confirmar         | Imagen subida a Supabase Storage y visible en perfil | Completo  |
 
 ### Módulo: Chat Privado
 
 | ID          | Descripción                            | Precondiciones                          | Pasos                                                                        | Resultado Esperado                                        | Estado    |
 | ----------- | -------------------------------------- | --------------------------------------- | ---------------------------------------------------------------------------- | --------------------------------------------------------- | --------- |
-| **CHAT-01** | Enviar mensaje de texto                | Usuarios A y B son amigos, chat abierto | 1. Escribir "Hola" · 2. Click enviar                                         | Mensaje visible para A y B en < 3s vía WebSocket          | Pendiente |
-| **CHAT-02** | Enviar imagen en chat                  | Chat abierto                            | 1. Click adjuntar · 2. Seleccionar imagen · 3. Enviar                        | Imagen visible en ambos clientes, URL en Supabase Storage | Pendiente |
-| **CHAT-03** | Crear chat grupal con amigos           | Usuario tiene ≥ 2 amigos                | 1. Click "Nuevo grupo" · 2. Seleccionar amigos · 3. Nombrar grupo · 4. Crear | Grupo creado, solo miembros pueden ver mensajes           | Pendiente |
-| **CHAT-04** | Usuario no amigo no puede iniciar chat | Usuarios NO son amigos                  | 1. Ir al perfil de usuario no amigo · 2. Intentar abrir chat                 | Botón deshabilitado o mensaje "Deben ser amigos"          | Pendiente |
+| **CHAT-01** | Enviar mensaje de texto                | Usuarios A y B son amigos, chat abierto | 1. Escribir "Hola" · 2. Click enviar                                         | Mensaje visible para A y B en < 3s vía WebSocket          | Completo |
+| **CHAT-02** | Enviar imagen en chat                  | Chat abierto                            | 1. Click adjuntar · 2. Seleccionar imagen · 3. Enviar                        | Imagen visible en ambos clientes, URL en Supabase Storage | Completo |
+| **CHAT-03** | Crear chat grupal con amigos           | Usuario tiene ≥ 2 amigos                | 1. Click "Nuevo grupo" · 2. Seleccionar amigos · 3. Nombrar grupo · 4. Crear | Grupo creado, solo miembros pueden ver mensajes           | Completo |
+| **CHAT-04** | Usuario no amigo no puede iniciar chat | Usuarios NO son amigos                  | 1. Ir al perfil de usuario no amigo · 2. Intentar abrir chat                 | Botón deshabilitado o mensaje "Deben ser amigos"          | Completo |
 
 ### Módulo: Publicaciones y Avisos
 
 | ID          | Descripción                  | Precondiciones         | Pasos                                               | Resultado Esperado                                      | Estado    |
 | ----------- | ---------------------------- | ---------------------- | --------------------------------------------------- | ------------------------------------------------------- | --------- |
-| **POST-01** | Crear publicación con texto  | Usuario logueado       | 1. Home · 2. Escribir texto · 3. Publicar           | Post aparece en feed propio y de amigos                 | Pendiente |
-| **POST-02** | Publicar con imagen          | Usuario logueado       | 1. Click multimedia · 2. Subir imagen · 3. Publicar | Imagen visible en post, URL almacenada en BD            | Pendiente |
-| **AVIS-01** | Aviso urgente en tiempo real | Docente/Admin logueado | 1. Publicar aviso marcado como "urgente"            | Todos los usuarios activos reciben notificación en < 3s | Pendiente |
+| **POST-01** | Crear publicación con texto  | Usuario logueado       | 1. Home · 2. Escribir texto · 3. Publicar           | Post aparece en feed propio y de amigos                 | Completo  |
+| **POST-02** | Publicar con imagen          | Usuario logueado       | 1. Click multimedia · 2. Subir imagen · 3. Publicar | Imagen visible en post, URL almacenada en BD            | Completo  |
+| **AVIS-01** | Aviso urgente en tiempo real | Docente/Admin logueado | 1. Publicar aviso marcado como "urgente"            | Todos los usuarios activos reciben notificación en < 3s | Completo  |
 
 ### Módulo: Seguridad
 
 | ID         | Descripción                             | Precondiciones               | Pasos                                                    | Resultado Esperado                | Estado    |
 | ---------- | --------------------------------------- | ---------------------------- | -------------------------------------------------------- | --------------------------------- | --------- |
-| **SEC-01** | Acceso a ruta protegida sin token       | Sin sesión                   | 1. Hacer GET a `/api/profile` sin header `Authorization` | Respuesta 401 Unauthorized        | Pendiente |
-| **SEC-02** | Usuario bloqueado no ve contenido       | Usuario A bloqueó a B        | 1. A inicia sesión · 2. Busca publicaciones de B         | No se muestran publicaciones de B | Pendiente |
-| **SEC-03** | Estándar no puede acceder a panel admin | Usuario con rol "estudiante" | 1. Intentar GET a `/api/admin/users`                     | Respuesta 403 Forbidden           | Pendiente |
+| **SEC-01** | Acceso a ruta protegida sin token       | Sin sesión                   | 1. Hacer GET a `/api/profile` sin header `Authorization` | Respuesta 401 Unauthorized        | Completo  |
+| **SEC-02** | Usuario bloqueado no ve contenido       | Usuario A bloqueó a B        | 1. A inicia sesión · 2. Busca publicaciones de B         | No se muestran publicaciones de B | Completo  |
+| **SEC-03** | Estándar no puede acceder a panel admin | Usuario con rol "estudiante" | 1. Intentar GET a `/api/admin/users`                     | Respuesta 403 Forbidden           | completo  |
 
 ---
 
@@ -1165,8 +1165,8 @@ Validar que los flujos completos de usuario funcionen correctamente desde el fro
 
 ### 4.2 Herramientas Utilizadas
 
-- **Playwright**: Framework de automatización de navegadores para pruebas E2E
-- **Jest**: Runner de pruebas
+- **Vitest**: Framework de automatización de navegadores para pruebas E2E
+- **Supertest**: Cliente HTTP para probar los endpoints de la API en las pruebas E2E
 - **TypeScript**: Lenguaje de tipado estático
 
 ### 4.3 Casos de Prueba E2E Implementados
@@ -1407,7 +1407,7 @@ Garantizar que la plataforma Coyotegram proteja la información de los usuarios,
 
 **Herramienta:** Vercel. Es la que hace el CI/CD de la app y ademas donde estamos hosteando la pagina, dandonos una ventaja al tener el lugar de host a la par que un CI/CD interno por la misma herramienta, ahorrandonos tiempo y recursos, otro punto mas a agregar seria que esta misma genera logging de manera superficial, pero de igual manera nos ayuda a ver mas sobre las request que se hacen a la pagina.
 
-**El flujo:** El código está en GitHub, y cada push a la rama principal hace que Vercel instale las dependencias con pnpm, corra el build y, si pasa, despliegue solo a **redsocialutt-web.vercel.app**. Si el build falla, no se despliega y la versión anterior sigue en línea. Los pull requests generan una vista previa para probar antes de mezclar.
+**El flujo:** El código está en GitHub, y cada push a la rama principal hace que Vercel instale las dependencias con pnpm, corra el build y, si pasa, despliegue solo a **http://coyotegram.vercel.app/**. Si el build falla, no se despliega y la versión anterior sigue en línea. Los pull requests generan una vista previa para probar antes de mezclar.
 
 **Pruebas:** el API tiene pruebas automatizadas con Vitest, y el build con TypeScript valida que el código compile. Si algo falla, el despliegue se detiene.
 
