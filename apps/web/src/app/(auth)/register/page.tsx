@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { API_URL, saveSession } from "@/lib/api";
+import { API_URL } from "@/lib/api";
 
 export default function RegisterPage() {
   const router = useRouter();
@@ -70,22 +70,8 @@ export default function RegisterPage() {
         throw new Error(data.message || "Error al registrar");
       }
 
-      const loginRes = await fetch(`${API_URL}/user/login`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          correo_institucional: form.correo.toLowerCase(),
-          password_hash: form.password,
-        }),
-      });
-
-      if (loginRes.ok) {
-        const data = await loginRes.json();
-        saveSession(data.access_token, data.user);
-        router.push("/setup-profile");
-      } else {
-        router.push("/login?registered=true");
-      }
+      // La cuenta se crea sin sesión: primero hay que verificar el correo
+      router.push(`/verificar?correo=${encodeURIComponent(correo)}`);
     } catch (err: any) {
       setError(err.message);
     } finally {

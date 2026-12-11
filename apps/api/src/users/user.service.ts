@@ -55,8 +55,21 @@ export class UserService {
       );
     }
 
-    await this.prisma.uSUARIOS.update({
-      where: { id: user.id },
+    if (!user.correo_verificado) {
+      throw new ForbiddenException({
+        statusCode: 403,
+        error: "CORREO_NO_VERIFICADO",
+        message: "Debes verificar tu correo antes de iniciar sesión",
+      });
+    }
+
+    return this.emitirSesion(user.id);
+  }
+
+  /** Crea el token de sesión de un usuario ya autenticado/verificado. */
+  async emitirSesion(userId: string) {
+    const user = await this.prisma.uSUARIOS.update({
+      where: { id: userId },
       data: { ultimo_acceso: new Date() },
     });
 

@@ -34,12 +34,34 @@ describe("UserService", () => {
     vi.clearAllMocks();
   });
 
+  it("rechaza el login si el correo no está verificado", async () => {
+    prisma.uSUARIOS.findUnique.mockResolvedValue({
+      id: "user-id",
+      correo_institucional: "student@utt.edu.mx",
+      password_hash: await hashPassword("StrongPassword123"),
+      estado: "activo",
+      correo_verificado: false,
+      rol_id: 1,
+      nombre: "Estudiante",
+      apellidos: "UTT",
+    });
+
+    await expect(
+      service.login({
+        correo_institucional: "student@utt.edu.mx",
+        password_hash: "StrongPassword123",
+      }),
+    ).rejects.toMatchObject({ response: { error: "CORREO_NO_VERIFICADO" } });
+    expect(jwtService.signAsync).not.toHaveBeenCalled();
+  });
+
   it("returns a JWT for an active user with a matching password", async () => {
     const user = {
       id: "user-id",
       correo_institucional: "student@utt.edu.mx",
       password_hash: await hashPassword("StrongPassword123"),
       estado: "activo",
+      correo_verificado: true,
       rol_id: 1,
       nombre: "Estudiante",
       apellidos: "UTT",

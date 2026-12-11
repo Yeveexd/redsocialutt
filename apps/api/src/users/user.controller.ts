@@ -18,7 +18,9 @@ import type { AuthenticatedUser } from "../auth/authenticated-user.js";
 import {
   ForgotPasswordDto,
   ResetPasswordDto,
+  VerifyEmailDto,
 } from "./dto/password-recovery.dto.js";
+import { EmailVerificationService } from "./email-verification.service.js";
 import { Create, Login } from "./dto/user.dto.js";
 import { PasswordRecoveryService } from "./password-recovery.service.js";
 import { UserService } from "./user.service.js";
@@ -40,6 +42,7 @@ export class UserController {
     private readonly prisma: PrismaService,
     private readonly userService: UserService,
     private readonly passwordRecovery: PasswordRecoveryService,
+    private readonly emailVerification: EmailVerificationService,
   ) {}
 
   @Get("me")
@@ -101,7 +104,7 @@ export class UserController {
 
       const passwordHash = await hashPassword(user.password_hash);
 
-      return await this.prisma.uSUARIOS.create({
+      const creado = await this.prisma.uSUARIOS.create({
         data: {
           nombre,
           apellidos,
@@ -109,9 +112,14 @@ export class UserController {
           password_hash: passwordHash,
           rol_id: 1,
           estado: "activo",
+          correo_verificado: false,
         },
         select: PUBLIC_USER_FIELDS,
       });
+
+      // Mandar el código de verificación; la sesión se da hasta verificarlo
+      await this.emailVerification.enviar(creado.id, correo);
+      return { ...creado, verificacion_pendiente: true };
     } catch (error) {
       if (
         error instanceof ConflictException ||
@@ -137,6 +145,23 @@ export class UserController {
   @UseGuards(LoginThrottleGuard)
   async login(@Body() login: Login) {
     return this.userService.login(login);
+  }
+
+  /** Verifica el código del registro y, si es correcto, inicia sesión. */
+  @Post("verificar")
+  @UseGuards(LoginThrottleGuard)
+  async verificar(@Body() body: VerifyEmailDto) {
+    const userId = await this.emailVerification.verificar(
+      body.correo_institucional,
+      body.codigo,
+    );
+    return this.userService.emitirSesion(userId);
+  }
+
+  @Post("verificar/reenviar")
+  @UseGuards(LoginThrottleGuard)
+  reenviarVerificacion(@Body() body: ForgotPasswordDto) {
+    return this.emailVerification.reenviar(body.correo_institucional);
   }
 
   @Post("password/forgot")

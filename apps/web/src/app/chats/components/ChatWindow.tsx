@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
-import type { Chat, Mensaje } from "../types";
+import { remitenteDe, type Chat, type Mensaje } from "../types";
 import { getSocket } from "@/lib/socket";
 import ReportModal from "@/components/ReportModal";
 
@@ -73,7 +73,7 @@ export default function ChatWindow({
 
   useEffect(() => {
     if (scrollRef.current) {
-      scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
+      scrollRef.current.scrollTo({ top: scrollRef.current.scrollHeight, behavior: "smooth" });
     }
   }, [chat.mensajes]);
 
@@ -198,41 +198,44 @@ export default function ChatWindow({
         </div>
       </div>
 
-      <div ref={scrollRef} className="flex-1 overflow-y-auto p-4">
+      <div ref={scrollRef} className="flex-1 overflow-y-auto px-4 py-3 bg-[#EFEAE2]/60">
         {chat.mensajes.length === 0 ? (
           <div className="flex items-center justify-center h-full text-gray-400 text-sm">
             No hay mensajes aún. ¡Inicia la conversación!
           </div>
         ) : (
-          chat.mensajes.map((m: Mensaje) => {
-            const esPropio = m.remitente_id === getRealUserId();
+          chat.mensajes.map((m: Mensaje, idx: number) => {
+            const miId = getRealUserId();
+            const autor = remitenteDe(m);
+            const esPropio = autor === miId;
+            // Agrupar mensajes seguidos del mismo autor (como WhatsApp)
+            const anterior = idx > 0 ? chat.mensajes[idx - 1] : null;
+            const mismoAutorQueAntes = !!anterior && remitenteDe(anterior) === autor;
             return (
               <div
                 key={m.id}
-                className={`flex ${esPropio ? "justify-end" : "justify-start"} mb-2`}
+                className={`flex items-end gap-2 ${esPropio ? "justify-end" : "justify-start"} ${
+                  mismoAutorQueAntes ? "mt-0.5" : "mt-3"
+                } ${esPropio ? "animate-msg-out" : "animate-msg-in"}`}
               >
                 <div
-                  className={`max-w-[70%] px-4 py-2 rounded-2xl text-sm shadow-sm ${
+                  className={`relative max-w-[75%] sm:max-w-[65%] px-3 py-1.5 text-sm shadow-sm rounded-2xl ${
                     esPropio
-                      ? "bg-[#1B4D3E] text-white rounded-br-sm"
-                      : "bg-white text-gray-800 rounded-bl-sm border border-gray-200"
+                      ? `bg-[#1B4D3E] text-white ${mismoAutorQueAntes ? "" : "rounded-tr-sm"}`
+                      : `bg-white text-gray-800 border border-gray-200 ${mismoAutorQueAntes ? "" : "rounded-tl-sm"}`
                   }`}
                 >
-                  <p className="break-words whitespace-pre-wrap">
-                    {m.contenido}
-                  </p>
-                  <div
-                    className={`flex items-center gap-1 mt-1 ${esPropio ? "justify-end" : ""}`}
+                  <p className="break-words whitespace-pre-wrap pr-12">{m.contenido}</p>
+                  <span
+                    className={`absolute bottom-1 right-2.5 text-[10px] ${
+                      esPropio ? "text-white/60" : "text-gray-400"
+                    }`}
                   >
-                    <span
-                      className={`text-[10px] ${esPropio ? "text-white/60" : "text-gray-400"}`}
-                    >
-                      {new Date(m.enviado_en).toLocaleTimeString("es-MX", {
-                        hour: "2-digit",
-                        minute: "2-digit",
-                      })}
-                    </span>
-                  </div>
+                    {new Date(m.enviado_en).toLocaleTimeString("es-MX", {
+                      hour: "2-digit",
+                      minute: "2-digit",
+                    })}
+                  </span>
                 </div>
               </div>
             );

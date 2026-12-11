@@ -7,3 +7,84 @@
   --background: #ffffff;
   --foreground: #171717;
 }
+
+/* ---------- Animaciones ---------- */
+@theme {
+  --animate-fade-up: fade-up 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-fade-in: fade-in 0.25s ease-out both;
+  --animate-scale-in: scale-in 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-shake: shake 0.35s ease-in-out;
+  --animate-msg-in: msg-in 0.25s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-msg-out: msg-out 0.25s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-page: page-in 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes scale-in {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-6px); }
+    75% { transform: translateX(6px); }
+  }
+  @keyframes msg-in {
+    from { opacity: 0; transform: translateX(-10px) scale(0.97); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes msg-out {
+    from { opacity: 0; transform: translateX(10px) scale(0.97); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes page-in {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: none; }
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Transiciones suaves en todo lo que se puede tocar */
+a, button, input, textarea, select, [role="button"] {
+  transition-property: color, background-color, border-color, box-shadow, opacity, transform;
+  transition-duration: 180ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+button:not(:disabled):active, [role="button"]:active {
+  transform: scale(0.97);
+}
+
+/* Tarjetas, publicaciones y menús aparecen con un desliz suave */
+article {
+  animation: var(--animate-fade-up);
+}
+main > * {
+  animation: var(--animate-fade-up);
+}
+main > *:nth-child(2) { animation-delay: 40ms; }
+main > *:nth-child(3) { animation-delay: 80ms; }
+.absolute.shadow-lg, .fixed.inset-0 > * {
+  animation: var(--animate-scale-in);
+}
+.fixed.inset-0 {
+  animation: var(--animate-fade-in);
+}
+
+/* Respetar a quien pide menos movimiento en su sistema */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

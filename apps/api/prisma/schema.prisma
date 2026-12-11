@@ -307,6 +307,7 @@ model USUARIOS {
   rol_id                                              Int
   nombre                                              String           @db.VarChar
   apellidos                                           String           @db.VarChar
+  correo_verificado                                   Boolean          @default(false)
   AVISOS                                              AVISOS[]
   BLOQUEOS_BLOQUEOS_bloqueado_idToUSUARIOS            BLOQUEOS[]       @relation("BLOQUEOS_bloqueado_idToUSUARIOS")
   BLOQUEOS_BLOQUEOS_bloqueador_idToUSUARIOS           BLOQUEOS[]       @relation("BLOQUEOS_bloqueador_idToUSUARIOS")
@@ -335,6 +336,7 @@ model USUARIOS {
 model VERIFICACIONES_EMAIL {
   id            Int      @id @default(autoincrement())
   usuario_id    String   @db.Uuid
+  proposito     String   @default("recuperacion") @db.VarChar(20)
   codigo_hash   String
   expiracion    DateTime @db.Timestamptz(6)
   intentos      Int      @default(0)

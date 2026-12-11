@@ -33,13 +33,14 @@ export class PasswordRecoveryService {
 
     if (user) {
       await this.prisma.vERIFICACIONES_EMAIL.updateMany({
-        where: { usuario_id: user.id, verificado: false },
+        where: { usuario_id: user.id, verificado: false, proposito: "recuperacion" },
         data: { verificado: true },
       });
 
       await this.prisma.vERIFICACIONES_EMAIL.create({
         data: {
           usuario_id: user.id,
+          proposito: "recuperacion",
           codigo_hash: codigoHash,
           expiracion: new Date(Date.now() + CODIGO_VIGENCIA_MS),
         },
@@ -63,7 +64,7 @@ export class PasswordRecoveryService {
     }
 
     const registro = await this.prisma.vERIFICACIONES_EMAIL.findFirst({
-      where: { usuario_id: user.id, verificado: false },
+      where: { usuario_id: user.id, verificado: false, proposito: "recuperacion" },
       orderBy: { creado_en: "desc" },
     });
 
