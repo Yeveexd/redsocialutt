@@ -11,8 +11,24 @@ import {
   Min,
 } from "class-validator";
 
-export const SANCTION_TYPES = ["advertencia", "suspension", "veto"] as const;
+export const SANCTION_TYPES = [
+  "advertencia",
+  "suspension",
+  "veto",
+  // Nombres tal como están en la base (sanciones_tipo_chk)
+  "suspension_temporal",
+  "veto_permanente",
+] as const;
 export type SanctionType = (typeof SANCTION_TYPES)[number];
+
+/** Valor que acepta la columna SANCIONES.tipo. */
+export type SanctionTypeDb = "advertencia" | "suspension_temporal" | "veto_permanente";
+
+export function sanctionTypeDb(tipo: SanctionType): SanctionTypeDb {
+  if (tipo === "suspension" || tipo === "suspension_temporal") return "suspension_temporal";
+  if (tipo === "veto" || tipo === "veto_permanente") return "veto_permanente";
+  return "advertencia";
+}
 
 export class CreateSanctionDto {
   @IsUUID()

@@ -1,6 +1,6 @@
 "use client";
 
-import type { Mensaje } from "../types";
+import { remitenteDe, type Mensaje } from "../types";
 
 interface Props {
   mensaje: Mensaje;
@@ -13,7 +13,7 @@ export default function MessageBubble({ mensaje }: Props) {
     return user ? JSON.parse(user).id : "";
   };
 
-  const esPropio = mensaje.remitente_id === getRealUserId();
+  const esPropio = remitenteDe(mensaje) === getRealUserId();
 
   const horaFormateada = new Date(mensaje.enviado_en).toLocaleTimeString(
     "es-MX",

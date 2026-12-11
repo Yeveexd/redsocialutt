@@ -13,9 +13,14 @@ export interface Mensaje {
     id: string;
     contenido: string;
     enviado_en: string;
-    remitente_id: string;
+    /** Algunos endpoints mandan remitente_id; los de mensajes mandan remitente.id */
+    remitente_id?: string;
+    remitente?: { id: string; nombre: string; apellidos: string; avatar_url: string | null } | null;
     tipo?: string;
 }
+
+/** Id de quien envió el mensaje, venga en el formato que venga. */
+export const remitenteDe = (m: Mensaje) => m.remitente_id ?? m.remitente?.id ?? "";
 
 export interface Chat {
     // Campos del backend

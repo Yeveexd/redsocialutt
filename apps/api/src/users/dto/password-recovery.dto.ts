@@ -37,3 +37,16 @@ export class ResetPasswordDto {
   @Matches(/\S/)
   password_nueva: string;
 }
+
+export class VerifyEmailDto {
+  @IsString()
+  @IsNotEmpty()
+  @IsEmail({})
+  @MaxLength(254)
+  @Matches(CORREO_INSTITUCIONAL)
+  correo_institucional: string;
+
+  @IsString()
+  @Matches(/^[0-9]{6}$/)
+  codigo: string;
+}

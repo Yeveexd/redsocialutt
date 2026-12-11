@@ -6,7 +6,11 @@ import {
 import type { Prisma } from "../../generated/prisma/client.js";
 import type { AuthenticatedUser } from "../auth/authenticated-user.js";
 import { PrismaService } from "../prisma/prisma.service.js";
-import { CreateSanctionDto, QueryUsersAdminDto } from "./dto/sanction.dto.js";
+import {
+  CreateSanctionDto,
+  QueryUsersAdminDto,
+  sanctionTypeDb,
+} from "./dto/sanction.dto.js";
 
 @Injectable()
 export class SanctionsService {
@@ -116,40 +120,46 @@ export class SanctionsService {
       );
     }
 
+    const tipo = sanctionTypeDb(dto.tipo);
     const terminaEn =
-      dto.dias && dto.tipo === "suspension"
+      dto.dias && tipo === "suspension_temporal"
         ? new Date(Date.now() + dto.dias * 86400 * 1000)
         : null;
 
-    const sancion = await this.prisma.sANCIONES.create({
-      data: {
-        usuario_id: dto.usuario_id,
-        admin_id: admin.id,
-        reporte_id: dto.reporte_id ?? null,
-        tipo: dto.tipo,
-        motivo: dto.motivo.trim(),
-        termina_en: terminaEn,
-        activa: true,
-      },
-    });
-
-    if (dto.tipo !== "advertencia") {
-      await this.prisma.uSUARIOS.update({
-        where: { id: dto.usuario_id },
-        data: { estado: "suspendido" },
-      });
-    }
-
-    if (dto.reporte_id) {
-      await this.prisma.rEPORTES.updateMany({
-        where: { id: dto.reporte_id },
+    // Todo junto: si algo falla no queda la sanción a medias
+    const [sancion] = await this.prisma.$transaction([
+      this.prisma.sANCIONES.create({
         data: {
-          estado: "resuelto",
-          revisado_por: admin.id,
-          resuelto_en: new Date(),
+          usuario_id: dto.usuario_id,
+          admin_id: admin.id,
+          reporte_id: dto.reporte_id ?? null,
+          tipo,
+          motivo: dto.motivo.trim(),
+          termina_en: terminaEn,
+          activa: true,
         },
-      });
-    }
+      }),
+      ...(tipo !== "advertencia"
+        ? [
+            this.prisma.uSUARIOS.update({
+              where: { id: dto.usuario_id },
+              data: { estado: tipo === "veto_permanente" ? "vetado" : "suspendido" },
+            }),
+          ]
+        : []),
+      ...(dto.reporte_id
+        ? [
+            this.prisma.rEPORTES.updateMany({
+              where: { id: dto.reporte_id },
+              data: {
+                estado: "resuelto",
+                revisado_por: admin.id,
+                resuelto_en: new Date(),
+              },
+            }),
+          ]
+        : []),
+    ]);
 
     return sancion;
   }

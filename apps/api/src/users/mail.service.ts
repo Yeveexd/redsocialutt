@@ -1,13 +1,24 @@
 import { Injectable } from "@nestjs/common";
 
-const ASUNTO = "Recuperación de contraseña - Coyotegram";
+export type TipoCorreo = "recuperacion" | "verificacion";
 
-const html = (codigo: string) =>
-  `<p>Tu código para restablecer la contraseña es <b>${codigo}</b>.</p><p>Vence en 15 minutos. Si no lo solicitaste, ignora este correo.</p>`;
+const PLANTILLAS: Record<TipoCorreo, { asunto: string; html: (codigo: string) => string }> = {
+  recuperacion: {
+    asunto: "Recuperación de contraseña - Coyotegram",
+    html: (codigo) =>
+      `<p>Tu código para restablecer la contraseña es <b>${codigo}</b>.</p><p>Vence en 15 minutos. Si no lo solicitaste, ignora este correo.</p>`,
+  },
+  verificacion: {
+    asunto: "Verifica tu correo - Coyotegram",
+    html: (codigo) =>
+      `<p>¡Bienvenido a Coyotegram!</p><p>Tu código de verificación es <b style="font-size:20px;letter-spacing:3px">${codigo}</b>.</p><p>Vence en 15 minutos. Si no creaste una cuenta, ignora este correo.</p>`,
+  },
+};
 
 @Injectable()
 export class MailService {
-  async enviarCodigo(correo: string, codigo: string) {
+  async enviarCodigo(correo: string, codigo: string, tipo: TipoCorreo = "recuperacion") {
+    const plantilla = PLANTILLAS[tipo];
     const from = process.env.MAIL_FROM ?? "Coyotegram <onboarding@resend.dev>";
     const remitente = this.parsearRemitente(from);
 
@@ -20,22 +31,22 @@ export class MailService {
 
     const brevoKey = process.env.BREVO_API_KEY;
     if (brevoKey) {
-      await this.enviarBrevo(brevoKey, remitente, correo, codigo);
+      await this.enviarBrevo(brevoKey, remitente, correo, plantilla.asunto, plantilla.html(codigo));
       return;
     }
 
     const resendKey = process.env.RESEND_API_KEY;
     if (resendKey) {
-      await this.enviarResend(resendKey, remitente, correo, codigo);
+      await this.enviarResend(resendKey, remitente, correo, plantilla.asunto, plantilla.html(codigo));
       return;
     }
 
     if (process.env.NODE_ENV === "production") {
       console.error(
-        "Falta BREVO_API_KEY o RESEND_API_KEY: no se pudo enviar el código de recuperación",
+        "Falta BREVO_API_KEY o RESEND_API_KEY: no se pudo enviar el código por correo",
       );
     } else {
-      console.warn(`Código de recuperación para ${correo}: ${codigo}`);
+      console.warn(`Código de ${tipo} para ${correo}: ${codigo}`);
     }
   }
 
@@ -58,7 +69,8 @@ export class MailService {
     key: string,
     remitente: { name: string; email: string },
     correo: string,
-    codigo: string,
+    asunto: string,
+    contenido: string,
   ) {
     await this.post(
       "https://api.resend.com/emails",
@@ -66,8 +78,8 @@ export class MailService {
       {
         from: `${remitente.name} <${remitente.email}>`,
         to: correo,
-        subject: ASUNTO,
-        html: html(codigo),
+        subject: asunto,
+        html: contenido,
       },
       "Resend",
     );
@@ -77,7 +89,8 @@ export class MailService {
     key: string,
     remitente: { name: string; email: string },
     correo: string,
-    codigo: string,
+    asunto: string,
+    contenido: string,
   ) {
     await this.post(
       "https://api.brevo.com/v3/smtp/email",
@@ -85,8 +98,8 @@ export class MailService {
       {
         sender: { name: remitente.name, email: remitente.email },
         to: [{ email: correo }],
-        subject: ASUNTO,
-        htmlContent: html(codigo),
+        subject: asunto,
+        htmlContent: contenido,
       },
       "Brevo",
     );

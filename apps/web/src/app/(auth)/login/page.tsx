@@ -55,6 +55,11 @@ export default function LoginPage() {
 
       const data = await res.json().catch(() => ({}));
 
+      if (res.status === 403 && data.error === "CORREO_NO_VERIFICADO") {
+        router.push(`/verificar?correo=${encodeURIComponent(email)}&reenviar=1`);
+        return;
+      }
+
       if (!res.ok) {
         const msg = Array.isArray(data.message)
           ? data.message.join(", ")

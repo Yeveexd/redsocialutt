@@ -70,6 +70,13 @@ jobs:
             # hacía que el pull respondiera "denied".
             docker logout ghcr.io >/dev/null 2>&1 || true
             docker pull "$IMG"
+
+            # Aplicar migraciones pendientes con la imagen nueva ANTES de cambiar la api,
+            # así el código nuevo nunca arranca sin sus columnas. Si fallan, el deploy se detiene
+            # y sigue corriendo la versión anterior.
+            docker run --rm --env-file /opt/coyotegram/.env -w /repo/apps/api "$IMG" \
+              npx prisma migrate deploy
+
             /opt/coyotegram/pull.sh
 
             # Si existe un docker compose, recrear el contenedor con la imagen nueva

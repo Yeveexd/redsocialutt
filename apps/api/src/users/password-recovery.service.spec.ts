@@ -74,7 +74,7 @@ describe("PasswordRecoveryService", () => {
     await service.solicitar("alumno@utt.edu.mx");
 
     expect(prisma.vERIFICACIONES_EMAIL.updateMany).toHaveBeenCalledWith({
-      where: { usuario_id: "u1", verificado: false },
+      where: { usuario_id: "u1", verificado: false, proposito: "recuperacion" },
       data: { verificado: true },
     });
   });
